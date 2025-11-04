@@ -161,9 +161,15 @@ async def index(request: Request):
     return templates.TemplateResponse("signals.html", {"request": request})
 
 
+@app.get("/rating-rules", response_class=HTMLResponse)
+async def rating_rules_page(request: Request):
+    """ABC评级规则说明页面"""
+    return templates.TemplateResponse("rating_rules.html", {"request": request})
+
+
 @app.get("/rules", response_class=HTMLResponse)
 async def rules_page(request: Request):
-    """过滤规则管理页面"""
+    """HTF过滤规则管理页面"""
     conn = get_db_connection()
     cursor = conn.cursor(cursor_factory=RealDictCursor)
     
@@ -272,6 +278,51 @@ async def get_rule_detail(rule_id: int):
         raise
     except Exception as e:
         logger.error(f"❌ 获取规则详情失败: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.put("/rules/{rule_id}")
+async def update_rule(
+    rule_id: int,
+    name: str = Form(...),
+    description: str = Form(""),
+    direction: str = Form(...),
+    conditions: str = Form(...),
+    priority: int = Form(100),
+    result: str = Form(...),
+    is_active: bool = Form(True)
+):
+    """更新规则"""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        
+        conditions_data = json.loads(conditions)
+        
+        cursor.execute("""
+            UPDATE filter_rules 
+            SET name = %s, description = %s, direction = %s, 
+                conditions = %s, priority = %s, result = %s, is_active = %s
+            WHERE id = %s
+            RETURNING id
+        """, (name, description, direction, Json(conditions_data), priority, result, is_active, rule_id))
+        
+        updated_id = cursor.fetchone()
+        if not updated_id:
+            raise HTTPException(status_code=404, detail="Rule not found")
+            
+        conn.commit()
+        cursor.close()
+        conn.close()
+        
+        logger.info(f"✅ 规则已更新: ID={rule_id}, Name={name}")
+        
+        return JSONResponse({"status": "success", "rule_id": rule_id})
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"❌ 更新规则失败: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 

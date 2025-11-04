@@ -220,7 +220,7 @@ class SignalProcessor:
         try:
             # 获取与信号方向匹配的所有活跃规则
             cursor.execute("""
-                SELECT rule_name, conditions, pass_level, description
+                SELECT name, conditions, pass_level, description
                 FROM filter_rules
                 WHERE direction = %s AND is_active = true
                 ORDER BY 
@@ -243,7 +243,7 @@ class SignalProcessor:
                 }
             
             # 按优先级（strong_pass > pass）检查每条规则
-            for rule_name, conditions_json, pass_level, description in rules:
+            for name, conditions_json, pass_level, description in rules:
                 # conditions_json可能已经是list类型（psycopg2自动解析JSON）
                 if isinstance(conditions_json, str):
                     import json
@@ -251,7 +251,7 @@ class SignalProcessor:
                 else:
                     conditions = conditions_json
                 
-                logger.info(f"   检查规则: {rule_name} ({pass_level}) - {len(conditions)}个条件")
+                logger.info(f"   检查规则: {name} ({pass_level}) - {len(conditions)}个条件")
                 
                 # 检查所有条件是否满足
                 all_conditions_met = True
@@ -280,14 +280,14 @@ class SignalProcessor:
                 if all_conditions_met:
                     # 找到匹配的规则
                     decision = 'strongpass' if pass_level == 'strong_pass' else 'pass'
-                    reason = f"匹配规则'{rule_name}' ({description or ''})"
-                    logger.info(f"   ✅ 规则匹配成功: {rule_name} → {decision}")
+                    reason = f"匹配规则'{name}' ({description or ''})"
+                    logger.info(f"   ✅ 规则匹配成功: {name} → {decision}")
                     logger.info("=" * 60)
                     
                     return {
                         'decision': decision,
                         'reason': reason,
-                        'matched_rule': rule_name
+                        'matched_rule': name
                     }
                 else:
                     logger.debug(f"   ❌ 规则不匹配: {', '.join(failed_conditions)}")
@@ -938,7 +938,6 @@ class SignalProcessor:
                 UPDATE signal_events 
                 SET final_decision = %s, 
                     decision_reason = %s,
-                    decision_at = %s
                 WHERE id = %s
             """, (decision, reason, datetime.utcnow(), signal_id))
             

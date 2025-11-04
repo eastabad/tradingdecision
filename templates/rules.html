@@ -46,6 +46,7 @@
                 <td><small>{{ rule.created_at.strftime('%Y-%m-%d %H:%M') }}</small></td>
                 <td>
                     <button class="btn btn-sm btn-info" onclick="viewRule({{ rule.id }})">查看</button>
+                    <button class="btn btn-sm btn-warning" onclick="editRule({{ rule.id }})">编辑</button>
                     <button class="btn btn-sm btn-danger" onclick="deleteRule({{ rule.id }})">删除</button>
                 </td>
             </tr>
@@ -162,6 +163,69 @@
     </div>
 </div>
 
+<div id="editRuleModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeEditRuleModal()">&times;</span>
+        <h3>✏️ 编辑规则</h3>
+        <form id="editRuleForm" onsubmit="submitEditRule(event)">
+            <input type="hidden" id="edit-rule-id" name="rule_id">
+            
+            <div class="form-group">
+                <label for="edit-name">规则名称 *</label>
+                <input type="text" id="edit-name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-description">描述</label>
+                <textarea id="edit-description" name="description" rows="2"></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="edit-direction">方向 *</label>
+                    <select id="edit-direction" name="direction" required>
+                        <option value="long">Long (做多)</option>
+                        <option value="short">Short (做空)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-priority">优先级</label>
+                    <input type="number" id="edit-priority" name="priority" min="1">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-result">结果 *</label>
+                <select id="edit-result" name="result" required>
+                    <option value="pass">Pass (通过)</option>
+                    <option value="strongpass">Strong Pass (强通过)</option>
+                    <option value="reject">Reject (拒绝)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-conditions">条件 (JSON格式) *</label>
+                <textarea id="edit-conditions" name="conditions" rows="6" required></textarea>
+                <small class="text-muted">
+                    示例: [{"field": "Final_maintrendScore", "operator": "&lt;=", "value": -4}]
+                </small>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="edit-is-active" name="is_active"> 启用此规则
+                </label>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeEditRuleModal()">取消</button>
+                <button type="submit" class="btn btn-primary">保存更改</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 {% endblock %}
 
 {% block scripts %}
@@ -269,14 +333,74 @@ async function viewRule(ruleId) {
     }
 }
 
+async function editRule(ruleId) {
+    try {
+        const response = await fetch(`/api/rules/${ruleId}`);
+        
+        if (!response.ok) {
+            alert('❌ 获取规则详情失败');
+            return;
+        }
+        
+        const rule = await response.json();
+        
+        document.getElementById('edit-rule-id').value = rule.id;
+        document.getElementById('edit-name').value = rule.name;
+        document.getElementById('edit-description').value = rule.description || '';
+        document.getElementById('edit-direction').value = rule.direction;
+        document.getElementById('edit-priority').value = rule.priority;
+        document.getElementById('edit-result').value = rule.result;
+        document.getElementById('edit-conditions').value = JSON.stringify(rule.conditions, null, 2);
+        document.getElementById('edit-is-active').checked = rule.is_active;
+        
+        document.getElementById('editRuleModal').style.display = 'block';
+        
+    } catch (error) {
+        alert('❌ 请求失败: ' + error.message);
+    }
+}
+
+function closeEditRuleModal() {
+    document.getElementById('editRuleModal').style.display = 'none';
+    document.getElementById('editRuleForm').reset();
+}
+
+async function submitEditRule(event) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+    const ruleId = formData.get('rule_id');
+    
+    try {
+        const response = await fetch(`/rules/${ruleId}`, {
+            method: 'PUT',
+            body: formData
+        });
+        
+        if (response.ok) {
+            alert('✅ 规则已更新！');
+            window.location.reload();
+        } else {
+            const error = await response.text();
+            alert('❌ 更新失败: ' + error);
+        }
+    } catch (error) {
+        alert('❌ 请求失败: ' + error.message);
+    }
+}
+
 window.onclick = function(event) {
     const addModal = document.getElementById('addRuleModal');
     const viewModal = document.getElementById('viewRuleModal');
+    const editModal = document.getElementById('editRuleModal');
     if (event.target == addModal) {
         closeAddRuleModal();
     }
     if (event.target == viewModal) {
         closeViewRuleModal();
+    }
+    if (event.target == editModal) {
+        closeEditRuleModal();
     }
 }
 </script>

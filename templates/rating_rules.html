@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}ABC评级规则 - Webhook Signal Filter{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📊 当前级别ABC自我评级规则</h2>
+</div>
+
+<div class="rules-container" style="max-width: 900px; margin: 0 auto;">
+    
+    <div class="rule-section">
+        <h3>🎯 评级体系说明</h3>
+        <p>所有信号都会获得ABC评级，<strong>无硬性过滤</strong>，仅用于信号质量分级。</p>
+    </div>
+
+    <div class="rule-section">
+        <h3>📋 评级计算规则</h3>
+        
+        <h4>1️⃣ 动能指标一致性检查</h4>
+        <p>至少2个以下指标需与信号方向一致：</p>
+        <ul>
+            <li><strong>TSIHA</strong>: 1=看涨, -1=看跌</li>
+            <li><strong>TSIMASTATUS</strong>: 1=看涨, -1=看跌</li>
+            <li><strong>RSIHA</strong>: 1=看涨, -1=看跌</li>
+        </ul>
+
+        <h4>2️⃣ TSI阈值检查</h4>
+        <ul>
+            <li><strong>买入信号</strong>: TSI < 40（避免超买区域）</li>
+            <li><strong>卖出信号</strong>: TSI > -38.5（避免超卖区域）</li>
+        </ul>
+
+        <h4>3️⃣ 归一化总分计算</h4>
+        <p>加权评分系统（-1.0 到 +1.0）：</p>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>组件</th>
+                    <th>范围</th>
+                    <th>权重</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>主图趋势分</td>
+                    <td>-6 到 +6</td>
+                    <td>50%</td>
+                    <td>Final_maintrendScore（归一化后）</td>
+                </tr>
+                <tr>
+                    <td>Wave动能分</td>
+                    <td>-5 到 +5</td>
+                    <td>40%</td>
+                    <td>Final_WAVEScore（归一化后）</td>
+                </tr>
+                <tr>
+                    <td>结构位置分</td>
+                    <td>0 到 +2</td>
+                    <td>10%</td>
+                    <td>基于POC位置（归一化后）</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="rule-section">
+        <h3>🏆 评级阈值</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="rating-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 8px;">
+                <h4 style="color: white; margin-top: 0;">买入信号 (Long)</h4>
+                <table class="data-table" style="background: rgba(255,255,255,0.1); color: white;">
+                    <thead>
+                        <tr style="background: rgba(0,0,0,0.2);">
+                            <th>评级</th>
+                            <th>归一化总分</th>
+                            <th>额外条件</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A+</strong></td>
+                            <td>≥ 0.6</td>
+                            <td>动能✅ + TSI✅</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A</strong></td>
+                            <td>≥ 0.6</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B</strong></td>
+                            <td>≥ 0.25</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C</strong></td>
+                            <td>< 0.25</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="rating-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 20px; border-radius: 8px;">
+                <h4 style="color: white; margin-top: 0;">卖出信号 (Short)</h4>
+                <table class="data-table" style="background: rgba(255,255,255,0.1); color: white;">
+                    <thead>
+                        <tr style="background: rgba(0,0,0,0.2);">
+                            <th>评级</th>
+                            <th>归一化总分</th>
+                            <th>额外条件</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A+</strong></td>
+                            <td>≤ -0.6</td>
+                            <td>动能✅ + TSI✅</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A</strong></td>
+                            <td>≤ -0.6</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B</strong></td>
+                            <td>≤ -0.25</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C</strong></td>
+                            <td>> -0.25</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="rule-section">
+        <h3>💡 重要说明</h3>
+        <ul>
+            <li>✅ <strong>所有信号都会获得ABC评级</strong>（无拒绝）</li>
+            <li>🎯 <strong>A+评级最严格</strong>：需要总分优秀 + 动能一致性 + TSI阈值全部通过</li>
+            <li>📊 <strong>归一化总分范围</strong>：-1.0（强烈看跌）到 +1.0（强烈看涨）</li>
+            <li>🔄 <strong>评级仅作参考</strong>：最终决策还需结合HTF验证</li>
+        </ul>
+    </div>
+
+    <div class="rule-section" style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+        <h3>🔍 完整流程示例</h3>
+        <div style="font-family: monospace; font-size: 0.9em;">
+            <p><strong>买入信号示例：</strong></p>
+            <ol>
+                <li>归一化总分 = 0.65 （> 0.6）→ 基础评级：A</li>
+                <li>动能一致性：TSIHA=1, TSIMASTATUS=1, RSIHA=1 → ✅ 3/3通过</li>
+                <li>TSI阈值：TSI=25 < 40 → ✅ 通过</li>
+                <li><strong>最终评级：A+</strong> ⭐（满足所有条件）</li>
+            </ol>
+        </div>
+    </div>
+
+</div>
+
+<style>
+.rules-container {
+    padding: 20px;
+}
+
+.rule-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.rule-section h3 {
+    color: #5e72e4;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.rule-section h4 {
+    color: #32325d;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.rule-section ul {
+    line-height: 1.8;
+}
+
+.rule-section li {
+    margin-bottom: 8px;
+}
+
+.rating-card h4 {
+    margin-bottom: 15px;
+}
+
+.rating-card .data-table {
+    margin-top: 10px;
+}
+
+.rating-card .data-table th,
+.rating-card .data-table td {
+    color: white !important;
+    border-color: rgba(255,255,255,0.2) !important;
+}
+</style>
+
+{% endblock %}
