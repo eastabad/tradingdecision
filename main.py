@@ -225,6 +225,36 @@ async def toggle_rule(rule_id: int):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.get("/api/rules/{rule_id}")
+async def get_rule_detail(rule_id: int):
+    """获取规则详情（API）"""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor(cursor_factory=RealDictCursor)
+        
+        cursor.execute("SELECT * FROM filter_rules WHERE id = %s", (rule_id,))
+        rule = cursor.fetchone()
+        
+        cursor.close()
+        conn.close()
+        
+        if not rule:
+            raise HTTPException(status_code=404, detail="Rule not found")
+        
+        if rule.get('created_at'):
+            rule['created_at'] = rule['created_at'].isoformat()
+        if rule.get('updated_at') and rule['updated_at']:
+            rule['updated_at'] = rule['updated_at'].isoformat()
+        
+        return JSONResponse(dict(rule))
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"❌ 获取规则详情失败: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @app.delete("/rules/{rule_id}")
 async def delete_rule(rule_id: int):
     """删除规则"""

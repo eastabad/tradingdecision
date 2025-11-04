@@ -122,6 +122,46 @@
     </div>
 </div>
 
+<div id="viewRuleModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeViewRuleModal()">&times;</span>
+        <h3>📋 规则详情</h3>
+        <div id="ruleDetails" class="rule-details">
+            <div class="detail-item">
+                <strong>ID:</strong> <span id="detail-id"></span>
+            </div>
+            <div class="detail-item">
+                <strong>规则名称:</strong> <span id="detail-name"></span>
+            </div>
+            <div class="detail-item">
+                <strong>描述:</strong> <span id="detail-description"></span>
+            </div>
+            <div class="detail-item">
+                <strong>方向:</strong> <span id="detail-direction"></span>
+            </div>
+            <div class="detail-item">
+                <strong>优先级:</strong> <span id="detail-priority"></span>
+            </div>
+            <div class="detail-item">
+                <strong>结果:</strong> <span id="detail-result"></span>
+            </div>
+            <div class="detail-item">
+                <strong>状态:</strong> <span id="detail-active"></span>
+            </div>
+            <div class="detail-item">
+                <strong>条件 (存储在数据库):</strong>
+                <pre id="detail-conditions" style="background: #f5f5f5; padding: 10px; border-radius: 4px; margin-top: 8px;"></pre>
+            </div>
+            <div class="detail-item">
+                <strong>创建时间:</strong> <span id="detail-created"></span>
+            </div>
+        </div>
+        <div class="form-actions" style="margin-top: 20px;">
+            <button type="button" class="btn btn-secondary" onclick="closeViewRuleModal()">关闭</button>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
 
 {% block scripts %}
@@ -133,6 +173,10 @@ function showAddRuleModal() {
 function closeAddRuleModal() {
     document.getElementById('addRuleModal').style.display = 'none';
     document.getElementById('addRuleForm').reset();
+}
+
+function closeViewRuleModal() {
+    document.getElementById('viewRuleModal').style.display = 'none';
 }
 
 async function addRule(event) {
@@ -197,14 +241,42 @@ async function deleteRule(ruleId) {
     }
 }
 
-function viewRule(ruleId) {
-    window.location.href = '/signals';
+async function viewRule(ruleId) {
+    try {
+        const response = await fetch(`/api/rules/${ruleId}`);
+        
+        if (!response.ok) {
+            alert('❌ 获取规则详情失败');
+            return;
+        }
+        
+        const rule = await response.json();
+        
+        document.getElementById('detail-id').textContent = rule.id;
+        document.getElementById('detail-name').textContent = rule.name;
+        document.getElementById('detail-description').textContent = rule.description || '无';
+        document.getElementById('detail-direction').textContent = rule.direction;
+        document.getElementById('detail-priority').textContent = rule.priority;
+        document.getElementById('detail-result').textContent = rule.result;
+        document.getElementById('detail-active').textContent = rule.is_active ? '✅ 启用' : '❌ 禁用';
+        document.getElementById('detail-conditions').textContent = JSON.stringify(rule.conditions, null, 2);
+        document.getElementById('detail-created').textContent = new Date(rule.created_at).toLocaleString('zh-CN');
+        
+        document.getElementById('viewRuleModal').style.display = 'block';
+        
+    } catch (error) {
+        alert('❌ 请求失败: ' + error.message);
+    }
 }
 
 window.onclick = function(event) {
-    const modal = document.getElementById('addRuleModal');
-    if (event.target == modal) {
+    const addModal = document.getElementById('addRuleModal');
+    const viewModal = document.getElementById('viewRuleModal');
+    if (event.target == addModal) {
         closeAddRuleModal();
+    }
+    if (event.target == viewModal) {
+        closeViewRuleModal();
     }
 }
 </script>
