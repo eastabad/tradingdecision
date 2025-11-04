@@ -1,0 +1,532 @@
+id,stock_code,company_name,industry,exchange,is_active,created_at,updated_at
+1,ADBE,Adobe Inc.,Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+4,GOOG,Alphabet Inc.,Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+5,INTU,Intuit Inc.,Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+6,NFLX,"Netflix, Inc.",Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+9,PLTR,Palantir Technologies Inc.,Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+10,SMCI,"Super Micro Computer, Inc.",Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:56:01.786798
+11,SNOW,Snowflake Inc.,AI,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+12,SPOT,Spotify,AI,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+15,ISRG,"Intuitive Surgical, Inc.",Health technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+16,APP,Applovin Corporation,Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+17,RBLX,Roblox Corporation,AI、广告与游戏,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+18,TM,Toyota Motor Corporation,Automotive,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+23,CLSK,CleanSpark Inc.,Crypto,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+24,COIN,"Coinbase Global, Inc.",Finance,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:48.415243
+25,CRCL,,Crypto,NYSE,True,2025-10-26 18:08:47.846037,2025-10-30 00:34:20.848204
+26,MSTR,Strategy Inc,Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:44:05.267169
+30,CVX,Chevron Corporation,Energy minerals,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+31,SHEL,Shell plc,Energy,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+32,TTE,TotalEnergies SE,Energy,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+33,VST,Vistra Corp.,Utilities,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:51.743411
+34,XOM,Exxon Mobil Corporation,Energy minerals,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+35,BAC,Bank of America Corporation,Finance,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+36,JPM,JP Morgan Chase & Co.,Finance,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+37,MA,Mastercard Incorporated,Finance,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+38,V,Visa Inc.,Finance,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+39,WFC,Wells Fargo & Company,Finance,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+46,AAPL,Apple Inc.,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+47,AMZN,"Amazon.com, Inc.",Retail trade,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+48,GOOGL,Alphabet Inc.,Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+49,META,"Meta Platforms, Inc.",Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+51,NVDA,NVIDIA Corporation,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+52,TSLA,"Tesla, Inc.",Consumer durables,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+54,LIN,Linde plc,Process industries,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+56,SCCO,Southern Copper Corporation,Materials,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+58,CEG,Constellation Energy Corporation,Utilities,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+61,OKLO,Oklo Inc,Nuclear Power,NYSE,True,2025-10-26 18:08:47.846037,2025-10-30 00:33:21.086861
+63,CRML,Critical Metals Corp,Rare Earth,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+64,LAC,Lithium Americas Corp.,Rare Earth,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-26 18:08:47.846037
+65,MP,MP Materials Corp.,Rare Earth,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 03:31:25.063467
+66,COST,Costco Wholesale Corporation,Retail trade,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+69,ADI,"Analog Devices, Inc.",Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+70,AMD,"Advanced Micro Devices, Inc.",Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+71,AVGO,Broadcom Inc.,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+72,GFS,GlobalFoundries Inc.,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:44:05.267169
+73,INTC,Intel Corporation,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+74,MU,"Micron Technology, Inc.",Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:41.682194
+75,NXPI,NXP Semiconductors N.V.,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:51.743411
+76,QCOM,QUALCOMM Incorporated,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+77,TSM,TSMC,Semiconductor,NYSE,True,2025-10-26 18:08:47.846037,2025-10-26 20:48:36.343437
+78,TXN,Texas Instruments Incorporated,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+79,UMC,United Microelectronics,Semiconductor,NYSE,True,2025-10-26 18:08:47.846037,2025-10-26 20:48:46.644694
+80,AMAT,"Applied Materials, Inc.",Producer manufacturing,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+81,ASML,ASML Holding NV Sponsored ADR,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:44:05.267169
+82,KLAC,KLA Corporation,Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+83,LRCX,Lam Research Corporation,Producer manufacturing,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+84,TER,"Teradyne, Inc.",Electronic technology,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:56:05.192178
+89,DASH,"DoorDash, Inc.",Transportation,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:48.415243
+97,ABNB,"Airbnb, Inc.",Consumer services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:48.415243
+98,BKNG,Booking Holdings Inc. Common Stock,Consumer services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+99,EXPE,"Expedia Group, Inc.",Consumer services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:56:01.786798
+104,MELI,"MercadoLibre, Inc.",Retail trade,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:44:05.267169
+105,PDD,PDD Holdings Inc. Sponsored ADR Class A,Retail trade,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:44:05.267169
+107,SHOP,Shopify Inc.,Commercial services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:44:05.267169
+109,CRWD,"CrowdStrike Holdings, Inc.",Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+110,FTNT,"Fortinet, Inc.",Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:51.743411
+111,PANW,"Palo Alto Networks, Inc.",Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+112,ZS,"Zscaler, Inc.",Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:44:05.267169
+113,SNPS,"Synopsys, Inc.",Technology services,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:48.415243
+115,FDX,FedEx Corporation,Transportation,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:51.743411
+116,UPS,"United Parcel Service, Inc.",Transportation,NYSE,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:48.415243
+117,HOOD,"Robinhood Markets, Inc.",Finance,NASDAQ,True,2025-10-26 18:08:47.846037,2025-10-27 01:55:45.034061
+123,MSFT,Microsoft Corporation,Technology services,NASDAQ,True,2025-10-27 01:31:21.947425,2025-10-27 01:55:41.682194
+138,CSCO,"Cisco Systems, Inc.",Electronic technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:41.682194
+139,AZN,AstraZeneca PLC Sponsored ADR,Health technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:44:05.267169
+141,TMUS,"T-Mobile US, Inc.",Communications,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:41.682194
+145,PEP,"PepsiCo, Inc.",Consumer non-durables,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:41.682194
+152,ARM,ARM Holdings PLC Sponsored ADR,Electronic technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:44:05.267169
+155,AMGN,Amgen Inc.,Health technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:45.034061
+158,GILD,"Gilead Sciences, Inc.",Health technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:45.034061
+161,HON,Honeywell International Inc.,Electronic technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:45.034061
+165,ADP,"Automatic Data Processing, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:45.034061
+168,CMCSA,Comcast Corporation,Consumer services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:48.415243
+169,VRTX,Vertex Pharmaceuticals Incorporated,Health technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:48.415243
+170,SBUX,Starbucks Corporation,Consumer services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:48.415243
+171,CDNS,"Cadence Design Systems, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:48.415243
+173,ORLY,"O'Reilly Automotive, Inc.",Retail trade,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:48.415243
+176,MDLZ,"Mondelez International, Inc.",Consumer non-durables,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:48.415243
+177,CTAS,Cintas Corporation,Consumer services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:48.415243
+178,MAR,Marriott International,Consumer services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:48.415243
+179,TRI,Thomson Reuters Corp,Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:44:05.267169
+180,MRVL,"Marvell Technology, Inc.",Electronic technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:44:05.267169
+181,MNST,Monster Beverage Corporation,Consumer non-durables,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:51.743411
+182,CSX,CSX Corporation,Transportation,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:51.743411
+183,PYPL,"PayPal Holdings, Inc.",Commercial services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:51.743411
+184,ADSK,"Autodesk, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:51.743411
+186,WDAY,"Workday, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:51.743411
+187,AEP,"American Electric Power Company, Inc.",Utilities,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:51.743411
+188,REGN,"Regeneron Pharmaceuticals, Inc.",Health technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:51.743411
+189,AXON,"Axon Enterprise, Inc.",Electronic technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:51.743411
+191,DDOG,"Datadog, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:51.743411
+192,PCAR,PACCAR Inc.,Producer manufacturing,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+193,WBD,"Warner Bros. Discovery, Inc. - Series A",Consumer services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+194,ROP,"Roper Technologies, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+195,IDXX,"IDEXX Laboratories, Inc.",Health technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+197,ROST,"Ross Stores, Inc.",Retail trade,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+198,EA,Electronic Arts Inc.,Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+199,FAST,Fastenal Company,Distribution services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+200,EXC,Exelon Corporation,Utilities,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+201,XEL,Xcel Energy Inc.,Utilities,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+202,TTWO,"Take-Two Interactive Software, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+203,BKR,Baker Hughes Company,Industrial services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+204,PAYX,"Paychex, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+205,CPRT,"Copart, Inc.",Retail trade,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+206,TEAM,Atlassian Corporation,Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:44:05.267169
+207,FANG,"Diamondback Energy, Inc.",Energy minerals,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:55.069912
+208,CCEP,Coca-Cola Europacific Partners plc,Consumer non-durables,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:44:05.267169
+209,CHTR,"Charter Communications, Inc.",Consumer services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:58.461409
+210,KDP,Keurig Dr Pepper Inc.,Consumer non-durables,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:58.461409
+211,GEHC,GE HealthCare Technologies Inc.,Health technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:58.461409
+212,MCHP,Microchip Technology Incorporated,Electronic technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:58.461409
+213,CTSH,Cognizant Technology Solutions Corporation,Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:58.461409
+214,CSGP,"CoStar Group, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:58.461409
+215,VRSK,"Verisk Analytics, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:58.461409
+216,KHC,The Kraft Heinz Company,Consumer non-durables,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:55:58.461409
+217,ODFL,"Old Dominion Freight Line, Inc.",Transportation,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:56:01.786798
+218,DXCM,"DexCom, Inc.",Health technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:56:01.786798
+219,TTD,"The Trade Desk, Inc.",Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:56:01.786798
+220,LULU,lululemon athletica inc.,Consumer non-durables,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:56:05.192178
+221,BIIB,Biogen Inc.,Health technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:56:05.192178
+222,ON,ON Semiconductor Corporation,Electronic technology,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:56:05.192178
+223,CDW,CDW Corporation,Technology services,NASDAQ,True,2025-10-27 01:44:05.267169,2025-10-27 01:56:05.192178
+655,BRK.B,Berkshire Hathaway Inc. New,Finance,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+656,WMT,Walmart Inc.,Retail trade,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+658,ORCL,Oracle Corporation,Technology services,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+659,LLY,Eli Lilly and Company,Health technology,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+664,JNJ,Johnson & Johnson,Health technology,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+668,ABBV,AbbVie Inc.,Health technology,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+670,HD,"Home Depot, Inc. (The)",Retail trade,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+671,PG,Procter & Gamble Company (The),Consumer non-durables,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+672,UNH,UnitedHealth Group Incorporated,Health services,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+673,GE,GE Aerospace,Electronic technology,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+675,KO,Coca-Cola Company (The),Consumer non-durables,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+676,IBM,International Business Machines Corporation,Technology services,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+679,MS,Morgan Stanley,Finance,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+680,AXP,American Express Company,Finance,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+682,PM,Philip Morris International Inc,Consumer non-durables,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+683,CAT,"Caterpillar, Inc.",Producer manufacturing,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+685,CRM,"Salesforce, Inc.",Technology services,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+686,RTX,RTX Corporation,Electronic technology,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+687,GS,"Goldman Sachs Group, Inc. (The)",Finance,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+688,ABT,Abbott Laboratories,Health technology,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+689,MRK,"Merck & Company, Inc.",Health technology,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+690,MCD,McDonald's Corporation,Consumer services,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+691,TMO,Thermo Fisher Scientific Inc,Health technology,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+695,DIS,Walt Disney Company (The),Consumer services,NYSE,True,2025-10-27 01:55:41.682194,2025-10-27 01:55:41.682194
+696,UBER,"Uber Technologies, Inc.",Transportation,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+698,NOW,"ServiceNow, Inc.",Technology services,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+699,ANET,"Arista Networks, Inc.",Electronic technology,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+702,BX,Blackstone Inc.,Finance,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+703,BLK,"BlackRock, Inc.",Finance,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+706,C,"Citigroup, Inc.",Finance,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+707,T,AT&T Inc.,Communications,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+709,NEE,"NextEra Energy, Inc.",Utilities,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+710,SCHW,Charles Schwab Corporation (The),Finance,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+711,BA,Boeing Company (The),Electronic technology,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+713,VZ,Verizon Communications Inc.,Communications,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+714,APH,Amphenol Corporation,Electronic technology,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+715,GEV,GE Vernova Inc.,Producer manufacturing,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+716,TJX,"TJX Companies, Inc. (The)",Retail trade,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+717,DHR,Danaher Corporation,Health technology,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+721,ACN,Accenture plc,Technology services,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+723,BSX,Boston Scientific Corporation,Health technology,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+724,SPGI,S&P Global Inc.,Commercial services,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+727,ETN,"Eaton Corporation, PLC",Producer manufacturing,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+728,SYK,Stryker Corporation,Health technology,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+729,COF,Capital One Financial Corporation,Finance,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+730,PFE,"Pfizer, Inc.",Health technology,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+732,LOW,"Lowe's Companies, Inc.",Retail trade,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+734,UNP,Union Pacific Corporation,Transportation,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+735,PGR,Progressive Corporation (The),Finance,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+736,DE,Deere & Company,Producer manufacturing,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+739,PLD,"Prologis, Inc.",Finance,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+740,MDT,Medtronic plc.,Health technology,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+741,WELL,Welltower Inc.,Finance,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+744,CB,Chubb Limited,Finance,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+745,LMT,Lockheed Martin Corporation,Electronic technology,NYSE,True,2025-10-27 01:55:45.034061,2025-10-27 01:55:45.034061
+747,COP,ConocoPhillips,Energy minerals,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+748,MO,"Altria Group, Inc.",Consumer non-durables,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+751,KKR,KKR & Co. Inc.,Finance,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+752,DELL,Dell Technologies Inc.,Electronic technology,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+753,SO,Southern Company (The),Utilities,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+754,HCA,"HCA Healthcare, Inc.",Health services,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+755,CVS,CVS Health Corporation,Retail trade,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+756,NKE,"Nike, Inc.",Consumer non-durables,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+757,MCK,McKesson Corporation,Distribution services,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+758,DUK,Duke Energy Corporation (Holding Company),Utilities,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+760,PH,Parker-Hannifin Corporation,Producer manufacturing,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+761,CME,CME Group Inc.,Finance,NASDAQ,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+762,TT,Trane Technologies plc,Producer manufacturing,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+763,GD,General Dynamics Corporation,Electronic technology,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+765,MMC,"Marsh & McLennan Companies, Inc.",Finance,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+767,NEM,Newmont Corporation,Non-energy minerals,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+768,ICE,Intercontinental Exchange Inc.,Finance,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+769,AMT,American Tower Corporation,Finance,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+770,MMM,3M Company,Producer manufacturing,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+771,BMY,Bristol-Myers Squibb Company,Health technology,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+772,MCO,Moody's Corporation,Commercial services,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+773,WM,"Waste Management, Inc.",Industrial services,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+774,NOC,Northrop Grumman Corporation,Electronic technology,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+776,RCL,Royal Caribbean Cruises Ltd.,Consumer services,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+777,SHW,Sherwin-Williams Company (The),Process industries,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+779,EQIX,"Equinix, Inc.",Finance,NASDAQ,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+780,CI,The Cigna Group,Health services,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+781,HWM,Howmet Aerospace Inc.,Electronic technology,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+784,ECL,Ecolab Inc.,Process industries,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+786,TDG,Transdigm Group Inc.,Electronic technology,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+787,ELV,"Elevance Health, Inc.",Health services,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+788,BK,The Bank of New York Mellon Corporation,Finance,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+789,USB,U.S. Bancorp,Finance,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+790,GLW,Corning Incorporated,Electronic technology,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+791,EMR,Emerson Electric Company,Electronic technology,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+793,JCI,Johnson Controls International plc,Producer manufacturing,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+795,PNC,"PNC Financial Services Group, Inc. (The)",Finance,NYSE,True,2025-10-27 01:55:48.415243,2025-10-27 01:55:48.415243
+796,MSI,"Motorola Solutions, Inc.",Electronic technology,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+797,AON,Aon plc,Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+798,AJG,Arthur J. Gallagher & Co.,Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+799,APO,"Apollo Global Management, Inc. (New)",Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+800,ITW,Illinois Tool Works Inc.,Producer manufacturing,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+801,WMB,"Williams Companies, Inc. (The)",Industrial services,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+802,RSG,"Republic Services, Inc.",Industrial services,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+803,TEL,TE Connectivity plc,Electronic technology,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+806,FI,"Fiserv, Inc.",Commercial services,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+811,GM,General Motors Company,Consumer durables,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+812,PWR,"Quanta Services, Inc.",Industrial services,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+814,ZTS,Zoetis Inc.,Health technology,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+815,COR,"Cencora, Inc.",Distribution services,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+816,AZO,"AutoZone, Inc.",Retail trade,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+817,CL,Colgate-Palmolive Company,Consumer non-durables,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+818,NSC,Norfolk Southern Corporation,Transportation,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+819,HLT,Hilton Worldwide Holdings Inc.,Consumer services,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+822,DLR,"Digital Realty Trust, Inc.",Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+823,SRE,DBA Sempra,Utilities,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+824,TRV,"The Travelers Companies, Inc.",Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+825,MPC,Marathon Petroleum Corporation,Energy minerals,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+826,FCX,"Freeport-McMoRan, Inc.",Non-energy minerals,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+827,SPG,"Simon Property Group, Inc.",Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+828,URI,"United Rentals, Inc.",Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+829,EOG,"EOG Resources, Inc.",Energy minerals,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+830,CMI,Cummins Inc.,Producer manufacturing,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+832,KMI,"Kinder Morgan, Inc.",Industrial services,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+833,AFL,AFLAC Incorporated,Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+834,TFC,Truist Financial Corporation,Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+836,APD,"Air Products and Chemicals, Inc.",Process industries,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+838,CMG,"Chipotle Mexican Grill, Inc.",Consumer services,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+839,F,Ford Motor Company,Consumer durables,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+840,LHX,"L3Harris Technologies, Inc.",Electronic technology,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+841,O,Realty Income Corporation,Finance,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+843,PSX,Phillips 66,Energy minerals,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+844,SLB,SLB Limited,Industrial services,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+845,BDX,"Becton, Dickinson and Company",Health technology,NYSE,True,2025-10-27 01:55:51.743411,2025-10-27 01:55:51.743411
+846,PSA,Public Storage,Finance,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+849,MET,"MetLife, Inc.",Finance,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+850,VLO,Valero Energy Corporation,Energy minerals,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+851,D,"Dominion Energy, Inc.",Utilities,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+853,MPWR,"Monolithic Power Systems, Inc.",Electronic technology,NASDAQ,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+856,ALL,Allstate Corporation (The),Finance,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+857,NDAQ,"Nasdaq, Inc.",Finance,NASDAQ,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+859,STX,Seagate Technology Holdings PLC,Electronic technology,NASDAQ,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+860,CARR,Carrier Global Corporation,Producer manufacturing,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+863,CBRE,CBRE Group Inc,Finance,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+864,XYZ,"Block, Inc.",Commercial services,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+865,GRMN,Garmin Ltd.,Electronic technology,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+867,DHI,"D.R. Horton, Inc.",Consumer durables,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+870,GWW,"W.W. Grainger, Inc.",Distribution services,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+871,AMP,"Ameriprise Financial, Inc.",Finance,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+873,EW,Edwards Lifesciences Corporation,Health technology,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+874,KR,Kroger Company (The),Retail trade,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+875,EBAY,eBay Inc.,Retail trade,NASDAQ,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+876,WDC,Western Digital Corporation,Electronic technology,NASDAQ,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+877,AIG,"American International Group, Inc. New",Finance,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+878,CTVA,"Corteva, Inc.",Process industries,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+879,AME,"AMETEK, Inc.",Producer manufacturing,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+881,OKE,"ONEOK, Inc.",Industrial services,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+882,ETR,Entergy Corporation,Utilities,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+883,CCI,Crown Castle Inc.,Finance,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+884,TGT,Target Corporation,Retail trade,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+886,A,"Agilent Technologies, Inc.",Health technology,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+887,MSCI,MSCI Inc.,Technology services,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+888,OXY,Occidental Petroleum Corporation,Energy minerals,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+889,PEG,Public Service Enterprise Group Incorporated,Utilities,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+890,ROK,"Rockwell Automation, Inc.",Producer manufacturing,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+891,FICO,Fair Isaac Corporation,Commercial services,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+892,DAL,"Delta Air Lines, Inc.",Transportation,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+893,YUM,"Yum! Brands, Inc.",Consumer services,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+894,LVS,Las Vegas Sands Corp.,Consumer services,NYSE,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+895,KMB,Kimberly-Clark Corporation,Consumer non-durables,NASDAQ,True,2025-10-27 01:55:55.069912,2025-10-27 01:55:55.069912
+896,VMC,Vulcan Materials Company (Holding Company),Non-energy minerals,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+897,CAH,"Cardinal Health, Inc.",Distribution services,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+898,CCL,Carnival Corporation,Consumer services,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+899,RMD,ResMed Inc.,Health technology,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+900,IQV,"IQVIA Holdings, Inc.",Health technology,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+901,MLM,"Martin Marietta Materials, Inc.",Non-energy minerals,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+902,WEC,"WEC Energy Group, Inc.",Utilities,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+904,TKO,"TKO Group Holdings, Inc.",Consumer services,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+905,SYY,Sysco Corporation,Distribution services,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+907,EL,"Estee Lauder Companies, Inc. (The)",Consumer non-durables,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+908,HSY,The Hershey Company,Consumer non-durables,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+909,OTIS,Otis Worldwide Corporation,Industrial services,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+910,XYL,Xylem Inc.,Producer manufacturing,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+911,ED,"Consolidated Edison, Inc.",Utilities,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+912,PCG,Pacific Gas & Electric Co.,Utilities,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+913,PRU,"Prudential Financial, Inc.",Finance,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+915,LYV,"Live Nation Entertainment, Inc.",Consumer services,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+916,FIS,"Fidelity National Information Services, Inc.",Technology services,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+917,HIG,"The Hartford Insurance Group, Inc.",Finance,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+918,HUM,Humana Inc.,Health services,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+920,DD,"DuPont de Nemours, Inc.",Process industries,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+921,WAB,Westinghouse Air Brake Technologies Corporation,Producer manufacturing,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+922,EQT,EQT Corporation,Energy minerals,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+923,EME,"EMCOR Group, Inc.",Industrial services,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+924,VICI,VICI Properties Inc,Finance,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+926,TRGP,"Targa Resources, Inc.",Utilities,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+928,NRG,"NRG Energy, Inc.",Utilities,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+930,VTR,"Ventas, Inc.",Finance,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+931,STT,State Street Corporation,Finance,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+932,ACGL,Arch Capital Group Ltd.,Finance,NASDAQ,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+933,RJF,"Raymond James Financial, Inc.",Finance,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+934,LEN,Lennar Corporation,Consumer durables,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+935,UAL,"United Airlines Holdings, Inc.",Transportation,NASDAQ,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+936,WTW,Willis Towers Watson Public Limited Company,Finance,NASDAQ,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+937,EXR,Extra Space Storage Inc.,Finance,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+938,NUE,Nucor Corporation,Non-energy minerals,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+939,IR,Ingersoll Rand Inc.,Producer manufacturing,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+940,IRM,"Iron Mountain, Inc.",Finance,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+941,HPE,Hewlett Packard Enterprise Company,Electronic technology,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+942,IBKR,"Interactive Brokers Group, Inc.",Finance,NASDAQ,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+943,ADM,Archer-Daniels-Midland Company,Process industries,NYSE,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+945,TSCO,Tractor Supply Company,Retail trade,NASDAQ,True,2025-10-27 01:55:58.461409,2025-10-27 01:55:58.461409
+946,MTD,"Mettler-Toledo International, Inc.",Health technology,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+947,DTE,DTE Energy Company,Utilities,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+948,KEYS,Keysight Technologies Inc.,Electronic technology,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+949,BRO,"Brown & Brown, Inc.",Finance,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+950,MTB,M&T Bank Corporation,Finance,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+951,K,Kellanova,Consumer non-durables,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+952,KVUE,Kenvue Inc.,Consumer non-durables,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+954,AWK,"American Water Works Company, Inc.",Utilities,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+955,EFX,"Equifax, Inc.",Commercial services,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+957,WRB,W.R. Berkley Corporation,Finance,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+958,ATO,Atmos Energy Corporation,Utilities,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+959,FITB,Fifth Third Bancorp,Finance,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+960,AEE,Ameren Corporation,Utilities,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+961,ES,Eversource Energy (D/B/A),Utilities,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+962,PPL,PPL Corporation,Utilities,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+964,ROL,"Rollins, Inc.",Commercial services,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+965,BR,"Broadridge Financial Solutions, Inc.",Technology services,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+967,AVB,"AvalonBay Communities, Inc.",Finance,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+968,SYF,Synchrony Financial,Finance,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+969,FE,FirstEnergy Corp.,Utilities,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+970,REG,Regency Centers Corporation,Finance,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+971,VLTO,Veralto Corp,Producer manufacturing,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+972,FSLR,"First Solar, Inc.",Electronic technology,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+973,HPQ,HP Inc.,Technology services,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+974,CNP,"CenterPoint Energy, Inc (Holding Co)",Utilities,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+975,IP,International Paper Company,Process industries,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+977,GIS,"General Mills, Inc.",Consumer non-durables,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+978,HBAN,Huntington Bancshares Incorporated,Finance,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+979,CBOE,"Cboe Global Markets, Inc.",Finance,CBOE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+980,FOX,Fox Corporation,Consumer services,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+981,FOXA,Fox Corporation,Consumer services,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+982,TDY,Teledyne Technologies Incorporated,Electronic technology,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+983,EXE,Expand Energy Corporation,Energy minerals,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+984,PTC,PTC Inc.,Technology services,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+985,CINF,Cincinnati Financial Corporation,Finance,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+986,STZ,"Constellation Brands, Inc.",Consumer non-durables,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+987,LDOS,"Leidos Holdings, Inc.",Technology services,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+988,DOV,Dover Corporation,Producer manufacturing,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+989,EQR,Equity Residential,Finance,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+990,NTRS,Northern Trust Corporation,Finance,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+991,TPR,"Tapestry, Inc.",Retail trade,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+992,STE,STERIS plc (Ireland),Health technology,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+993,PHM,"PulteGroup, Inc.",Consumer durables,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+994,PPG,"PPG Industries, Inc.",Process industries,NYSE,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+995,NTAP,"NetApp, Inc.",Electronic technology,NASDAQ,True,2025-10-27 01:56:01.786798,2025-10-27 01:56:01.786798
+996,LH,Labcorp Holdings Inc.,Health services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+997,ULTA,"Ulta Beauty, Inc.",Retail trade,NASDAQ,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+998,HUBB,Hubbell Inc,Producer manufacturing,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+999,WSM,"Williams-Sonoma, Inc.",Retail trade,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1001,VRSN,"VeriSign, Inc.",Technology services,NASDAQ,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1002,TROW,"T. Rowe Price Group, Inc.",Finance,NASDAQ,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1003,JBL,Jabil Inc.,Producer manufacturing,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1004,HAL,Halliburton Company,Industrial services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1005,PODD,Insulet Corporation,Health technology,NASDAQ,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1006,STLD,"Steel Dynamics, Inc.",Non-energy minerals,NASDAQ,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1007,CFG,"Citizens Financial Group, Inc.",Finance,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1008,DG,Dollar General Corporation,Retail trade,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1009,SW,Smurfit WestRock plc,Process industries,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1010,CMS,CMS Energy Corporation,Utilities,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1011,EIX,Edison International,Utilities,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1013,TYL,"Tyler Technologies, Inc.",Technology services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1015,RF,Regions Financial Corporation,Finance,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1016,DRI,"Darden Restaurants, Inc.",Consumer services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1017,WST,"West Pharmaceutical Services, Inc.",Health technology,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1018,WAT,Waters Corporation,Health technology,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1019,TPL,Texas Pacific Land Corporation,Miscellaneous,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1020,SBAC,SBA Communications Corp. Class A,Finance,NASDAQ,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1021,NVR,"NVR, Inc.",Consumer durables,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1022,GPN,Global Payments Inc.,Commercial services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1023,DVN,Devon Energy Corporation,Energy minerals,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1024,CHD,"Church & Dwight Company, Inc.",Consumer non-durables,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1025,L,Loews Corporation,Finance,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1028,NI,NiSource Inc,Utilities,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1029,ZBH,"Zimmer Biomet Holdings, Inc.",Health technology,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1030,RL,Ralph Lauren Corporation,Consumer non-durables,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1031,DGX,Quest Diagnostics Incorporated,Health services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1032,DLTR,"Dollar Tree, Inc.",Retail trade,NASDAQ,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1033,CPAY,"Corpay, Inc.",Commercial services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1034,BG,Bunge Limited,Process industries,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1035,KEY,KeyCorp,Finance,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1036,TRMB,Trimble Inc.,Technology services,NASDAQ,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1037,J,Jacobs Solutions Inc.,Technology services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1038,IT,"Gartner, Inc.",Technology services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1039,AMCR,Amcor plc,Process industries,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1040,APTV,Aptiv PLC,Producer manufacturing,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1041,PKG,Packaging Corporation of America,Process industries,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1042,GPC,Genuine Parts Company,Distribution services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1043,GDDY,GoDaddy Inc.,Technology services,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1044,CTRA,Coterra Energy Inc.,Energy minerals,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1045,PNR,Pentair plc.,Producer manufacturing,NYSE,True,2025-10-27 01:56:05.192178,2025-10-27 01:56:05.192178
+1046,EVRG,"Evergy, Inc.",Utilities,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1047,MKC,"McCormick & Company, Incorporated",Consumer non-durables,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1048,TSN,"Tyson Foods, Inc.",Consumer non-durables,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1049,SNA,Snap-On Incorporated,Consumer durables,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1050,INCY,Incyte Corporation,Health technology,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1051,PSKY,Paramount Skydance Corporation,Consumer services,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1052,PFG,Principal Financial Group Inc,Finance,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1053,LNT,Alliant Energy Corporation,Utilities,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1054,INVH,"Invitation Homes, Inc.",Finance,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1055,DOW,Dow Inc.,Process industries,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1056,BBY,"Best Buy Co., Inc.",Retail trade,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1057,LII,"Lennox International, Inc.",Producer manufacturing,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1058,WY,Weyerhaeuser Company,Finance,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1059,FFIV,"F5, Inc.",Technology services,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1060,ESS,"Essex Property Trust, Inc.",Finance,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1061,IFF,"International Flavors & Fragrances, Inc.",Consumer non-durables,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1062,GEN,Gen Digital Inc.,Technology services,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1063,FTV,Fortive Corporation,Electronic technology,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1064,CNC,Centene Corporation,Health services,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1065,LUV,Southwest Airlines Company,Transportation,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1066,HOLX,"Hologic, Inc.",Health technology,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1067,EXPD,"Expeditors International of Washington, Inc.",Transportation,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1068,JBHT,"J.B. Hunt Transport Services, Inc.",Transportation,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1069,ZBRA,Zebra Technologies Corporation,Electronic technology,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1070,MAA,"Mid-America Apartment Communities, Inc.",Finance,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1071,NWS,News Corporation,Consumer services,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1072,NWSA,News Corporation,Consumer services,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1073,LYB,LyondellBasell Industries NV,Process industries,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1074,OMC,Omnicom Group Inc.,Commercial services,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1075,KIM,Kimco Realty Corporation,Finance,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1076,ERIE,Erie Indemnity Company,Finance,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1077,CHRW,"C.H. Robinson Worldwide, Inc.",Transportation,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1078,CPT,Camden Property Trust,Finance,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1079,EG,"Everest Group, Ltd.",Finance,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1080,COO,"The Cooper Companies, Inc.",Health technology,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1081,ALLE,Allegion plc,Consumer durables,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1082,TXT,Textron Inc.,Electronic technology,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1083,MAS,Masco Corporation,Producer manufacturing,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1084,AVY,Avery Dennison Corporation,Process industries,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1085,CLX,Clorox Company (The),Consumer non-durables,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1086,DPZ,Domino's Pizza Inc,Consumer services,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1087,CF,"CF Industries Holdings, Inc.",Process industries,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1088,BLDR,"Builders FirstSource, Inc.",Retail trade,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1089,BALL,Ball Corporation,Process industries,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1090,UHS,"Universal Health Services, Inc.",Health services,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1091,ARE,"Alexandria Real Estate Equities, Inc.",Finance,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1092,DOC,"Healthpeak Properties, Inc.",Finance,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1093,NDSN,Nordson Corporation,Producer manufacturing,NASDAQ,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1094,BF.B,Brown Forman Inc,Consumer non-durables,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1095,HRL,Hormel Foods Corporation,Consumer non-durables,NYSE,True,2025-10-27 01:56:08.534945,2025-10-27 01:56:08.534945
+1096,WYNN,"Wynn Resorts, Limited",Consumer services,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1097,DECK,Deckers Outdoor Corporation,Consumer non-durables,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1098,IEX,IDEX Corporation,Producer manufacturing,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1099,ALB,Albemarle Corporation,Process industries,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1100,SOLV,Solventum Corporation,Health services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1101,VTRS,Viatris Inc.,Health technology,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1102,UDR,"UDR, Inc.",Finance,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1103,BEN,"Franklin Resources, Inc.",Finance,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1104,BAX,Baxter International Inc.,Health technology,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1105,HII,"Huntington Ingalls Industries, Inc.",Electronic technology,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1106,BXP,BXP Inc,Finance,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1107,PAYC,"Paycom Software, Inc.",Technology services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1108,RVTY,"Revvity, Inc.",Health technology,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1109,HST,"Host Hotels & Resorts, Inc.",Finance,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1110,JKHY,"Jack Henry & Associates, Inc.",Technology services,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1111,GNRC,Generac Holdings Inc.,Producer manufacturing,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1112,PNW,Pinnacle West Capital Corporation,Utilities,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1113,SWKS,"Skyworks Solutions, Inc.",Electronic technology,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1114,POOL,Pool Corporation,Distribution services,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1115,SJM,The J.M. Smucker Company,Consumer non-durables,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1116,SWK,"Stanley Black & Decker, Inc.",Consumer durables,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1117,GL,Globe Life Inc.,Finance,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1118,DAY,"Dayforce, Inc.",Technology services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1119,AKAM,"Akamai Technologies, Inc.",Technology services,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1120,HAS,"Hasbro, Inc.",Consumer durables,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1121,AIZ,"Assurant, Inc.",Finance,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1122,FDS,FactSet Research Systems Inc.,Technology services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1123,NCLH,Norwegian Cruise Line Holdings Ltd.,Consumer services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1124,MRNA,"Moderna, Inc.",Health technology,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1125,AES,The AES Corporation,Utilities,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1126,TECH,Bio-Techne Corp,Health technology,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1127,IVZ,Invesco Ltd,Finance,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1128,IPG,"Interpublic Group of Companies, Inc. (The)",Commercial services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1129,ALGN,"Align Technology, Inc.",Health technology,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1130,CRL,"Charles River Laboratories International, Inc.",Commercial services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1131,AOS,A.O. Smith Corporation,Producer manufacturing,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1132,MOS,Mosaic Company (The),Process industries,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1133,LW,"Lamb Weston Holdings, Inc.",Consumer non-durables,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1134,DVA,DaVita Inc.,Health services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1135,CPB,The Campbell's Company,Consumer non-durables,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1136,TAP,Molson Coors Beverage Company,Consumer non-durables,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1137,MGM,MGM Resorts International,Consumer services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1138,EPAM,"EPAM Systems, Inc.",Technology services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1139,FRT,Federal Realty Investment Trust,Finance,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1140,CAG,"ConAgra Brands, Inc.",Consumer non-durables,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1141,APA,APA Corporation,Energy minerals,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1142,MOH,Molina Healthcare Inc,Health services,NYSE,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1143,LKQ,LKQ Corporation,Consumer durables,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1144,MTCH,"Match Group, Inc.",Technology services,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1145,HSIC,"Henry Schein, Inc.",Distribution services,NASDAQ,True,2025-10-27 01:56:11.865242,2025-10-27 01:56:11.865242
+1146,MHK,"Mohawk Industries, Inc.",Producer manufacturing,NYSE,True,2025-10-27 01:56:15.194662,2025-10-27 01:56:15.194662
+1147,EMN,Eastman Chemical Company,Process industries,NYSE,True,2025-10-27 01:56:15.194662,2025-10-27 01:56:15.194662
+1148,KMX,CarMax Inc,Retail trade,NYSE,True,2025-10-27 01:56:15.194662,2025-10-27 01:56:15.194662

@@ -1,0 +1,1283 @@
+{
+  "1": [
+    {
+      "stock_code": "SMCI",
+      "company_name": "Super Micro Computer",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "COIN",
+      "company_name": "Coinbase Global Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CRCL",
+      "company_name": "CRCL",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MSTR",
+      "company_name": "MicroStrategy Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "VST",
+      "company_name": "Vistra Corp",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "MA",
+      "company_name": "Mastercard Incorporated",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "TSLA",
+      "company_name": "Tesla, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AMZN",
+      "company_name": "Amazon.com, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AAPL",
+      "company_name": "Apple Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MSFT",
+      "company_name": "Microsoft Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "META",
+      "company_name": "Meta Platforms, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "GOOG",
+      "company_name": "Alphabet Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NVDA",
+      "company_name": "NVIDIA Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AMD",
+      "company_name": "Advanced Micro Devices, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MU",
+      "company_name": "Micron Technology, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AMAT",
+      "company_name": "Applied Materials, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AVGO",
+      "company_name": "Broadcom Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ARM",
+      "company_name": "ARM Holdings PLC Sponsored ADR",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TSM",
+      "company_name": "TSMC",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "ASML",
+      "company_name": "ASML Holding NV Sponsored ADR",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TXN",
+      "company_name": "Texas Instruments Incorporated",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "INTC",
+      "company_name": "Intel Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "QCOM",
+      "company_name": "QUALCOMM Incorporated",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "SHOP",
+      "company_name": "Shopify Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CCL",
+      "company_name": "Carnival Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "DIS",
+      "company_name": "Walt Disney Company (The)",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "EXPE",
+      "company_name": "Expedia Group, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NCLH",
+      "company_name": "Norwegian Cruise Line Holdings Ltd.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "SBUX",
+      "company_name": "Starbucks Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "WBD",
+      "company_name": "Warner Bros. Discovery, Inc. - Series A",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CLSK",
+      "company_name": "CleanSpark Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "FAST",
+      "company_name": "Fastenal Company",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "BA",
+      "company_name": "Boeing Company (The)",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "DELL",
+      "company_name": "Dell Technologies Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "FSLR",
+      "company_name": "First Solar, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "GFS",
+      "company_name": "GlobalFoundries Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "COST",
+      "company_name": "Costco Wholesale Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NEE",
+      "company_name": "NextEra Energy, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "ETR",
+      "company_name": "Entergy Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "ORCL",
+      "company_name": "Oracle Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "OXY",
+      "company_name": "Occidental Petroleum Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "XOM",
+      "company_name": "Exxon Mobil Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "BAC",
+      "company_name": "Bank of America Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "HOOD",
+      "company_name": "Robinhood Markets, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "IBKR",
+      "company_name": "Interactive Brokers Group, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "UNH",
+      "company_name": "UnitedHealth Group Incorporated",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "ISRG",
+      "company_name": "Intuitive Surgical, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "OKLO",
+      "company_name": "Oklo Inc",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PDD",
+      "company_name": "PDD Holdings Inc. Sponsored ADR Class A",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CRM",
+      "company_name": "Salesforce, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "CRWD",
+      "company_name": "CrowdStrike Holdings, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NOW",
+      "company_name": "ServiceNow, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "DAL",
+      "company_name": "Delta Air Lines, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "DASH",
+      "company_name": "DoorDash, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "UBER",
+      "company_name": "Uber Technologies, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "SNPS",
+      "company_name": "Synopsys, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PLTR",
+      "company_name": "Palantir Technologies Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "INTU",
+      "company_name": "Intuit Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "IBM",
+      "company_name": "International Business Machines Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "ADBE",
+      "company_name": "Adobe Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "WMT",
+      "company_name": "Walmart Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "CVS",
+      "company_name": "CVS Health Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "MP",
+      "company_name": "MP Materials Corp.",
+      "exchange": "NYSE"
+    }
+  ],
+  "10": [
+    {
+      "stock_code": "APA",
+      "company_name": "APA Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "COP",
+      "company_name": "ConocoPhillips",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "CTRA",
+      "company_name": "Coterra Energy Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "CVX",
+      "company_name": "Chevron Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "DVN",
+      "company_name": "Devon Energy Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "OXY",
+      "company_name": "Occidental Petroleum Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "XOM",
+      "company_name": "Exxon Mobil Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "PSX",
+      "company_name": "Phillips 66",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "EOG",
+      "company_name": "EOG Resources, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "EQT",
+      "company_name": "EQT Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "EXE",
+      "company_name": "Expand Energy Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "FANG",
+      "company_name": "Diamondback Energy, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MPC",
+      "company_name": "Marathon Petroleum Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "VLO",
+      "company_name": "Valero Energy Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "OKLO",
+      "company_name": "Oklo Inc",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "FCX",
+      "company_name": "Freeport-McMoRan, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "MLM",
+      "company_name": "Martin Marietta Materials, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "NEM",
+      "company_name": "Newmont Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "NUE",
+      "company_name": "Nucor Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "STLD",
+      "company_name": "Steel Dynamics, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "VMC",
+      "company_name": "Vulcan Materials Company (Holding Company)",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "SCCO",
+      "company_name": "Southern Copper Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "XEL",
+      "company_name": "Xcel Energy Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "WEC",
+      "company_name": "WEC Energy Group, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "VST",
+      "company_name": "Vistra Corp.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "TRGP",
+      "company_name": "Targa Resources, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "SRE",
+      "company_name": "DBA Sempra",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "SO",
+      "company_name": "Southern Company (The)",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "PPL",
+      "company_name": "PPL Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "PNW",
+      "company_name": "Pinnacle West Capital Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "PEG",
+      "company_name": "Public Service Enterprise Group Incorporated",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "PCG",
+      "company_name": "Pacific Gas & Electric Co.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "NRG",
+      "company_name": "NRG Energy, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "NI",
+      "company_name": "NiSource Inc",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "NEE",
+      "company_name": "NextEra Energy, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "LNT",
+      "company_name": "Alliant Energy Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "FE",
+      "company_name": "FirstEnergy Corp.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "EXC",
+      "company_name": "Exelon Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "EVRG",
+      "company_name": "Evergy, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ETR",
+      "company_name": "Entergy Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "ES",
+      "company_name": "Eversource Energy (D/B/A)",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "EIX",
+      "company_name": "Edison International",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "ED",
+      "company_name": "Consolidated Edison, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "DUK",
+      "company_name": "Duke Energy Corporation (Holding Company)",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "DTE",
+      "company_name": "DTE Energy Company",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "D",
+      "company_name": "Dominion Energy, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "CNP",
+      "company_name": "CenterPoint Energy, Inc (Holding Co)",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "CMS",
+      "company_name": "CMS Energy Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "CEG",
+      "company_name": "Constellation Energy Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AWK",
+      "company_name": "American Water Works Company, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "AEE",
+      "company_name": "Ameren Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "AEP",
+      "company_name": "American Electric Power Company, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AES",
+      "company_name": "The AES Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "ATO",
+      "company_name": "Atmos Energy Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "TM",
+      "company_name": "Toyota Motor Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "GE",
+      "company_name": "GE Aerospace",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "MPWR",
+      "company_name": "Monolithic Power Systems, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MSI",
+      "company_name": "Motorola Solutions, Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "TEL",
+      "company_name": "TE Connectivity plc",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "TDY",
+      "company_name": "Teledyne Technologies Incorporated",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "TDG",
+      "company_name": "Transdigm Group Inc.",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "SWKS",
+      "company_name": "Skyworks Solutions, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TER",
+      "company_name": "Teradyne, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MRVL",
+      "company_name": "Marvell Technology, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "LMT",
+      "company_name": "Lockheed Martin Corporation",
+      "exchange": "NYSE"
+    },
+    {
+      "stock_code": "KLAC",
+      "company_name": "KLA Corporation",
+      "exchange": "NASDAQ"
+    }
+  ],
+  "11": [
+    {
+      "stock_code": "ABNB",
+      "company_name": "Airbnb, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ACGL",
+      "company_name": "Arch Capital Group Ltd.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ADI",
+      "company_name": "Analog Devices, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ADP",
+      "company_name": "Automatic Data Processing, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ADSK",
+      "company_name": "Autodesk, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AKAM",
+      "company_name": "Akamai Technologies, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ALGN",
+      "company_name": "Align Technology, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AMGN",
+      "company_name": "Amgen Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "APP",
+      "company_name": "Applovin Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AXON",
+      "company_name": "Axon Enterprise, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "AZN",
+      "company_name": "AstraZeneca PLC Sponsored ADR",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "BIIB",
+      "company_name": "Biogen Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "BKNG",
+      "company_name": "Booking Holdings Inc. Common Stock",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "BKR",
+      "company_name": "Baker Hughes Company",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CCEP",
+      "company_name": "Coca-Cola Europacific Partners plc",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CDNS",
+      "company_name": "Cadence Design Systems, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CDW",
+      "company_name": "CDW Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CHRW",
+      "company_name": "C.H. Robinson Worldwide, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CHTR",
+      "company_name": "Charter Communications, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CINF",
+      "company_name": "Cincinnati Financial Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CMCSA",
+      "company_name": "Comcast Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CME",
+      "company_name": "CME Group Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "COO",
+      "company_name": "The Cooper Companies, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CPB",
+      "company_name": "The Campbell's Company",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CPRT",
+      "company_name": "Copart, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CRML",
+      "company_name": "Critical Metals Corp",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CSCO",
+      "company_name": "Cisco Systems, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CSGP",
+      "company_name": "CoStar Group, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CSX",
+      "company_name": "CSX Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CTAS",
+      "company_name": "Cintas Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "CTSH",
+      "company_name": "Cognizant Technology Solutions Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "DDOG",
+      "company_name": "Datadog, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "DLTR",
+      "company_name": "Dollar Tree, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "DPZ",
+      "company_name": "Domino's Pizza Inc",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "DXCM",
+      "company_name": "DexCom, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "EA",
+      "company_name": "Electronic Arts Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "EBAY",
+      "company_name": "eBay Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "EQIX",
+      "company_name": "Equinix, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ERIE",
+      "company_name": "Erie Indemnity Company",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "FFIV",
+      "company_name": "F5, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "FITB",
+      "company_name": "Fifth Third Bancorp",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "FOX",
+      "company_name": "Fox Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "FOXA",
+      "company_name": "Fox Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "FTNT",
+      "company_name": "Fortinet, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "GEHC",
+      "company_name": "GE HealthCare Technologies Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "GEN",
+      "company_name": "Gen Digital Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "GILD",
+      "company_name": "Gilead Sciences, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "GOOGL",
+      "company_name": "Alphabet Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "HAS",
+      "company_name": "Hasbro, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "HBAN",
+      "company_name": "Huntington Bancshares Incorporated",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "HOLX",
+      "company_name": "Hologic, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "HON",
+      "company_name": "Honeywell International Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "HSIC",
+      "company_name": "Henry Schein, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "HST",
+      "company_name": "Host Hotels & Resorts, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "IDXX",
+      "company_name": "IDEXX Laboratories, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "INCY",
+      "company_name": "Incyte Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "JBHT",
+      "company_name": "J.B. Hunt Transport Services, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "KDP",
+      "company_name": "Keurig Dr Pepper Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "KHC",
+      "company_name": "The Kraft Heinz Company",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "KMB",
+      "company_name": "Kimberly-Clark Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "LAC",
+      "company_name": "Lithium Americas Corp.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "LIN",
+      "company_name": "Linde plc",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "LKQ",
+      "company_name": "LKQ Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "LRCX",
+      "company_name": "Lam Research Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "LULU",
+      "company_name": "lululemon athletica inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MAR",
+      "company_name": "Marriott International",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MCHP",
+      "company_name": "Microchip Technology Incorporated",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MDLZ",
+      "company_name": "Mondelez International, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MELI",
+      "company_name": "MercadoLibre, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MNST",
+      "company_name": "Monster Beverage Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MRNA",
+      "company_name": "Moderna, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "MTCH",
+      "company_name": "Match Group, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NDAQ",
+      "company_name": "Nasdaq, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NDSN",
+      "company_name": "Nordson Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NFLX",
+      "company_name": "Netflix, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NTAP",
+      "company_name": "NetApp, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NTRS",
+      "company_name": "Northern Trust Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NWS",
+      "company_name": "News Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NWSA",
+      "company_name": "News Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "NXPI",
+      "company_name": "NXP Semiconductors N.V.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ODFL",
+      "company_name": "Old Dominion Freight Line, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ON",
+      "company_name": "ON Semiconductor Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ORLY",
+      "company_name": "O'Reilly Automotive, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PANW",
+      "company_name": "Palo Alto Networks, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PAYX",
+      "company_name": "Paychex, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PCAR",
+      "company_name": "PACCAR Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PEP",
+      "company_name": "PepsiCo, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PFG",
+      "company_name": "Principal Financial Group Inc",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PODD",
+      "company_name": "Insulet Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "POOL",
+      "company_name": "Pool Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PSKY",
+      "company_name": "Paramount Skydance Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PTC",
+      "company_name": "PTC Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "PYPL",
+      "company_name": "PayPal Holdings, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "RBLX",
+      "company_name": "Roblox Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "REG",
+      "company_name": "Regency Centers Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "REGN",
+      "company_name": "Regeneron Pharmaceuticals, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ROP",
+      "company_name": "Roper Technologies, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ROST",
+      "company_name": "Ross Stores, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "SBAC",
+      "company_name": "SBA Communications Corp. Class A",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "SHEL",
+      "company_name": "Shell plc",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "SNOW",
+      "company_name": "Snowflake Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "SPOT",
+      "company_name": "Spotify",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "STX",
+      "company_name": "Seagate Technology Holdings PLC",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TEAM",
+      "company_name": "Atlassian Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TECH",
+      "company_name": "Bio-Techne Corp",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TMUS",
+      "company_name": "T-Mobile US, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TRI",
+      "company_name": "Thomson Reuters Corp",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TRMB",
+      "company_name": "Trimble Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TROW",
+      "company_name": "T. Rowe Price Group, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TSCO",
+      "company_name": "Tractor Supply Company",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TTD",
+      "company_name": "The Trade Desk, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TTE",
+      "company_name": "TotalEnergies SE",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "TTWO",
+      "company_name": "Take-Two Interactive Software, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "UAL",
+      "company_name": "United Airlines Holdings, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ULTA",
+      "company_name": "Ulta Beauty, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "VRSK",
+      "company_name": "Verisk Analytics, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "VRSN",
+      "company_name": "VeriSign, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "VRTX",
+      "company_name": "Vertex Pharmaceuticals Incorporated",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "VTRS",
+      "company_name": "Viatris Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "WDAY",
+      "company_name": "Workday, Inc.",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "WDC",
+      "company_name": "Western Digital Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "WTW",
+      "company_name": "Willis Towers Watson Public Limited Company",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "WYNN",
+      "company_name": "Wynn Resorts, Limited",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ZBRA",
+      "company_name": "Zebra Technologies Corporation",
+      "exchange": "NASDAQ"
+    },
+    {
+      "stock_code": "ZS",
+      "company_name": "Zscaler, Inc.",
+      "exchange": "NASDAQ"
+    }
+  ]
+}

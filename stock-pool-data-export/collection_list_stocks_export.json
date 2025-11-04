@@ -1,0 +1,2042 @@
+[
+  {
+    "id": 1,
+    "list_id": 1,
+    "stock_code": "SMCI",
+    "company_name": "Super Micro Computer",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 00:05:39.764698"
+  },
+  {
+    "id": 2,
+    "list_id": 1,
+    "stock_code": "COIN",
+    "company_name": "Coinbase Global Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 00:05:40.369592"
+  },
+  {
+    "id": 3,
+    "list_id": 1,
+    "stock_code": "CRCL",
+    "company_name": "CRCL",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 00:05:40.967120"
+  },
+  {
+    "id": 4,
+    "list_id": 1,
+    "stock_code": "MSTR",
+    "company_name": "MicroStrategy Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 00:05:41.553608"
+  },
+  {
+    "id": 5,
+    "list_id": 1,
+    "stock_code": "VST",
+    "company_name": "Vistra Corp",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 00:05:42.141000"
+  },
+  {
+    "id": 6,
+    "list_id": 1,
+    "stock_code": "MA",
+    "company_name": "Mastercard Incorporated",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 00:05:42.733238"
+  },
+  {
+    "id": 8,
+    "list_id": 1,
+    "stock_code": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:11:10.698755"
+  },
+  {
+    "id": 9,
+    "list_id": 1,
+    "stock_code": "AMZN",
+    "company_name": "Amazon.com, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:11:11.294227"
+  },
+  {
+    "id": 10,
+    "list_id": 1,
+    "stock_code": "AAPL",
+    "company_name": "Apple Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:11:11.886289"
+  },
+  {
+    "id": 11,
+    "list_id": 1,
+    "stock_code": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:11:12.478023"
+  },
+  {
+    "id": 12,
+    "list_id": 1,
+    "stock_code": "META",
+    "company_name": "Meta Platforms, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:11:13.070363"
+  },
+  {
+    "id": 13,
+    "list_id": 1,
+    "stock_code": "GOOG",
+    "company_name": "Alphabet Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:11:13.657593"
+  },
+  {
+    "id": 14,
+    "list_id": 1,
+    "stock_code": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:11:14.242934"
+  },
+  {
+    "id": 15,
+    "list_id": 1,
+    "stock_code": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:11:14.831957"
+  },
+  {
+    "id": 16,
+    "list_id": 1,
+    "stock_code": "MU",
+    "company_name": "Micron Technology, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:11:15.418991"
+  },
+  {
+    "id": 17,
+    "list_id": 1,
+    "stock_code": "AMAT",
+    "company_name": "Applied Materials, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:13:09.693243"
+  },
+  {
+    "id": 18,
+    "list_id": 1,
+    "stock_code": "AVGO",
+    "company_name": "Broadcom Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:13:10.282204"
+  },
+  {
+    "id": 19,
+    "list_id": 1,
+    "stock_code": "ARM",
+    "company_name": "ARM Holdings PLC Sponsored ADR",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:13:10.875338"
+  },
+  {
+    "id": 20,
+    "list_id": 1,
+    "stock_code": "TSM",
+    "company_name": "TSMC",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:13:11.478425"
+  },
+  {
+    "id": 21,
+    "list_id": 1,
+    "stock_code": "ASML",
+    "company_name": "ASML Holding NV Sponsored ADR",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:13:12.069078"
+  },
+  {
+    "id": 22,
+    "list_id": 1,
+    "stock_code": "TXN",
+    "company_name": "Texas Instruments Incorporated",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:13:12.661121"
+  },
+  {
+    "id": 23,
+    "list_id": 1,
+    "stock_code": "INTC",
+    "company_name": "Intel Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:13:13.256003"
+  },
+  {
+    "id": 24,
+    "list_id": 1,
+    "stock_code": "QCOM",
+    "company_name": "QUALCOMM Incorporated",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:13:13.847907"
+  },
+  {
+    "id": 25,
+    "list_id": 1,
+    "stock_code": "SHOP",
+    "company_name": "Shopify Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:16:47.513115"
+  },
+  {
+    "id": 26,
+    "list_id": 1,
+    "stock_code": "CCL",
+    "company_name": "Carnival Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:16:48.106327"
+  },
+  {
+    "id": 27,
+    "list_id": 1,
+    "stock_code": "DIS",
+    "company_name": "Walt Disney Company (The)",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:16:48.700591"
+  },
+  {
+    "id": 28,
+    "list_id": 1,
+    "stock_code": "EXPE",
+    "company_name": "Expedia Group, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:16:49.293514"
+  },
+  {
+    "id": 29,
+    "list_id": 1,
+    "stock_code": "NCLH",
+    "company_name": "Norwegian Cruise Line Holdings Ltd.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:16:49.882047"
+  },
+  {
+    "id": 30,
+    "list_id": 1,
+    "stock_code": "SBUX",
+    "company_name": "Starbucks Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:16:50.474980"
+  },
+  {
+    "id": 31,
+    "list_id": 1,
+    "stock_code": "WBD",
+    "company_name": "Warner Bros. Discovery, Inc. - Series A",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:16:51.059488"
+  },
+  {
+    "id": 32,
+    "list_id": 1,
+    "stock_code": "CLSK",
+    "company_name": "CleanSpark Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:16:51.654032"
+  },
+  {
+    "id": 33,
+    "list_id": 1,
+    "stock_code": "FAST",
+    "company_name": "Fastenal Company",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:16:52.246026"
+  },
+  {
+    "id": 34,
+    "list_id": 1,
+    "stock_code": "BA",
+    "company_name": "Boeing Company (The)",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:16:52.841751"
+  },
+  {
+    "id": 35,
+    "list_id": 1,
+    "stock_code": "DELL",
+    "company_name": "Dell Technologies Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:16:53.440569"
+  },
+  {
+    "id": 36,
+    "list_id": 1,
+    "stock_code": "FSLR",
+    "company_name": "First Solar, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:16:54.033668"
+  },
+  {
+    "id": 37,
+    "list_id": 1,
+    "stock_code": "GFS",
+    "company_name": "GlobalFoundries Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:16:54.619580"
+  },
+  {
+    "id": 38,
+    "list_id": 1,
+    "stock_code": "COST",
+    "company_name": "Costco Wholesale Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:16:55.211788"
+  },
+  {
+    "id": 39,
+    "list_id": 1,
+    "stock_code": "NEE",
+    "company_name": "NextEra Energy, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:10.355864"
+  },
+  {
+    "id": 40,
+    "list_id": 1,
+    "stock_code": "ETR",
+    "company_name": "Entergy Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:10.949691"
+  },
+  {
+    "id": 41,
+    "list_id": 1,
+    "stock_code": "ORCL",
+    "company_name": "Oracle Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:11.553166"
+  },
+  {
+    "id": 42,
+    "list_id": 1,
+    "stock_code": "OXY",
+    "company_name": "Occidental Petroleum Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:12.154519"
+  },
+  {
+    "id": 43,
+    "list_id": 1,
+    "stock_code": "XOM",
+    "company_name": "Exxon Mobil Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:12.739802"
+  },
+  {
+    "id": 44,
+    "list_id": 1,
+    "stock_code": "BAC",
+    "company_name": "Bank of America Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:13.330805"
+  },
+  {
+    "id": 45,
+    "list_id": 1,
+    "stock_code": "HOOD",
+    "company_name": "Robinhood Markets, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:23:13.914904"
+  },
+  {
+    "id": 46,
+    "list_id": 1,
+    "stock_code": "IBKR",
+    "company_name": "Interactive Brokers Group, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:23:14.509316"
+  },
+  {
+    "id": 47,
+    "list_id": 1,
+    "stock_code": "UNH",
+    "company_name": "UnitedHealth Group Incorporated",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:15.106637"
+  },
+  {
+    "id": 48,
+    "list_id": 1,
+    "stock_code": "ISRG",
+    "company_name": "Intuitive Surgical, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:23:15.696043"
+  },
+  {
+    "id": 49,
+    "list_id": 1,
+    "stock_code": "OKLO",
+    "company_name": "Oklo Inc",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:23:16.293517"
+  },
+  {
+    "id": 50,
+    "list_id": 1,
+    "stock_code": "PDD",
+    "company_name": "PDD Holdings Inc. Sponsored ADR Class A",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:23:16.885144"
+  },
+  {
+    "id": 51,
+    "list_id": 1,
+    "stock_code": "CRM",
+    "company_name": "Salesforce, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:17.486393"
+  },
+  {
+    "id": 52,
+    "list_id": 1,
+    "stock_code": "CRWD",
+    "company_name": "CrowdStrike Holdings, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:23:18.084733"
+  },
+  {
+    "id": 53,
+    "list_id": 1,
+    "stock_code": "NOW",
+    "company_name": "ServiceNow, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:18.678954"
+  },
+  {
+    "id": 54,
+    "list_id": 1,
+    "stock_code": "DAL",
+    "company_name": "Delta Air Lines, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:19.264309"
+  },
+  {
+    "id": 55,
+    "list_id": 1,
+    "stock_code": "DASH",
+    "company_name": "DoorDash, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:23:19.846739"
+  },
+  {
+    "id": 56,
+    "list_id": 1,
+    "stock_code": "UBER",
+    "company_name": "Uber Technologies, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:23:20.440266"
+  },
+  {
+    "id": 57,
+    "list_id": 1,
+    "stock_code": "SNPS",
+    "company_name": "Synopsys, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:25:40.765548"
+  },
+  {
+    "id": 58,
+    "list_id": 1,
+    "stock_code": "PLTR",
+    "company_name": "Palantir Technologies Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:25:41.351848"
+  },
+  {
+    "id": 59,
+    "list_id": 1,
+    "stock_code": "INTU",
+    "company_name": "Intuit Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:25:41.935462"
+  },
+  {
+    "id": 60,
+    "list_id": 1,
+    "stock_code": "IBM",
+    "company_name": "International Business Machines Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:25:42.524356"
+  },
+  {
+    "id": 61,
+    "list_id": 1,
+    "stock_code": "ADBE",
+    "company_name": "Adobe Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-27 02:25:43.118265"
+  },
+  {
+    "id": 62,
+    "list_id": 1,
+    "stock_code": "WMT",
+    "company_name": "Walmart Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:25:43.713419"
+  },
+  {
+    "id": 63,
+    "list_id": 1,
+    "stock_code": "CVS",
+    "company_name": "CVS Health Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:25:44.300883"
+  },
+  {
+    "id": 64,
+    "list_id": 1,
+    "stock_code": "MP",
+    "company_name": "MP Materials Corp.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-27 02:25:44.949866"
+  },
+  {
+    "id": 65,
+    "list_id": 10,
+    "stock_code": "APA",
+    "company_name": "APA Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:18:45.589537"
+  },
+  {
+    "id": 66,
+    "list_id": 10,
+    "stock_code": "COP",
+    "company_name": "ConocoPhillips",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:46.191771"
+  },
+  {
+    "id": 67,
+    "list_id": 10,
+    "stock_code": "CTRA",
+    "company_name": "Coterra Energy Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:46.790625"
+  },
+  {
+    "id": 68,
+    "list_id": 10,
+    "stock_code": "CVX",
+    "company_name": "Chevron Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:47.398302"
+  },
+  {
+    "id": 69,
+    "list_id": 10,
+    "stock_code": "DVN",
+    "company_name": "Devon Energy Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:48.004307"
+  },
+  {
+    "id": 70,
+    "list_id": 10,
+    "stock_code": "OXY",
+    "company_name": "Occidental Petroleum Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:48.593861"
+  },
+  {
+    "id": 71,
+    "list_id": 10,
+    "stock_code": "XOM",
+    "company_name": "Exxon Mobil Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:49.182106"
+  },
+  {
+    "id": 72,
+    "list_id": 10,
+    "stock_code": "PSX",
+    "company_name": "Phillips 66",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:49.785163"
+  },
+  {
+    "id": 73,
+    "list_id": 10,
+    "stock_code": "EOG",
+    "company_name": "EOG Resources, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:50.380482"
+  },
+  {
+    "id": 74,
+    "list_id": 10,
+    "stock_code": "EQT",
+    "company_name": "EQT Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:50.981610"
+  },
+  {
+    "id": 75,
+    "list_id": 10,
+    "stock_code": "EXE",
+    "company_name": "Expand Energy Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:18:51.576670"
+  },
+  {
+    "id": 76,
+    "list_id": 10,
+    "stock_code": "FANG",
+    "company_name": "Diamondback Energy, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:18:52.173948"
+  },
+  {
+    "id": 77,
+    "list_id": 10,
+    "stock_code": "MPC",
+    "company_name": "Marathon Petroleum Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:52.762289"
+  },
+  {
+    "id": 78,
+    "list_id": 10,
+    "stock_code": "VLO",
+    "company_name": "Valero Energy Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:18:53.366645"
+  },
+  {
+    "id": 79,
+    "list_id": 10,
+    "stock_code": "OKLO",
+    "company_name": "Oklo Inc",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:19:31.628540"
+  },
+  {
+    "id": 80,
+    "list_id": 10,
+    "stock_code": "FCX",
+    "company_name": "Freeport-McMoRan, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:20:12.560886"
+  },
+  {
+    "id": 81,
+    "list_id": 10,
+    "stock_code": "MLM",
+    "company_name": "Martin Marietta Materials, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:20:13.150729"
+  },
+  {
+    "id": 82,
+    "list_id": 10,
+    "stock_code": "NEM",
+    "company_name": "Newmont Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:20:13.749332"
+  },
+  {
+    "id": 83,
+    "list_id": 10,
+    "stock_code": "NUE",
+    "company_name": "Nucor Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:20:14.352696"
+  },
+  {
+    "id": 84,
+    "list_id": 10,
+    "stock_code": "STLD",
+    "company_name": "Steel Dynamics, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:20:14.945918"
+  },
+  {
+    "id": 85,
+    "list_id": 10,
+    "stock_code": "VMC",
+    "company_name": "Vulcan Materials Company (Holding Company)",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:20:15.534106"
+  },
+  {
+    "id": 86,
+    "list_id": 10,
+    "stock_code": "SCCO",
+    "company_name": "Southern Copper Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:20:54.552770"
+  },
+  {
+    "id": 87,
+    "list_id": 10,
+    "stock_code": "XEL",
+    "company_name": "Xcel Energy Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:22:08.445822"
+  },
+  {
+    "id": 88,
+    "list_id": 10,
+    "stock_code": "WEC",
+    "company_name": "WEC Energy Group, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:09.044999"
+  },
+  {
+    "id": 89,
+    "list_id": 10,
+    "stock_code": "VST",
+    "company_name": "Vistra Corp.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:09.654500"
+  },
+  {
+    "id": 90,
+    "list_id": 10,
+    "stock_code": "TRGP",
+    "company_name": "Targa Resources, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:10.260212"
+  },
+  {
+    "id": 91,
+    "list_id": 10,
+    "stock_code": "SRE",
+    "company_name": "DBA Sempra",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:10.856979"
+  },
+  {
+    "id": 92,
+    "list_id": 10,
+    "stock_code": "SO",
+    "company_name": "Southern Company (The)",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:11.465504"
+  },
+  {
+    "id": 93,
+    "list_id": 10,
+    "stock_code": "PPL",
+    "company_name": "PPL Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:12.067641"
+  },
+  {
+    "id": 94,
+    "list_id": 10,
+    "stock_code": "PNW",
+    "company_name": "Pinnacle West Capital Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:12.669102"
+  },
+  {
+    "id": 95,
+    "list_id": 10,
+    "stock_code": "PEG",
+    "company_name": "Public Service Enterprise Group Incorporated",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:13.401466"
+  },
+  {
+    "id": 96,
+    "list_id": 10,
+    "stock_code": "PCG",
+    "company_name": "Pacific Gas & Electric Co.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:13.995893"
+  },
+  {
+    "id": 97,
+    "list_id": 10,
+    "stock_code": "NRG",
+    "company_name": "NRG Energy, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:14.609442"
+  },
+  {
+    "id": 98,
+    "list_id": 10,
+    "stock_code": "NI",
+    "company_name": "NiSource Inc",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:15.199887"
+  },
+  {
+    "id": 99,
+    "list_id": 10,
+    "stock_code": "NEE",
+    "company_name": "NextEra Energy, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:15.810415"
+  },
+  {
+    "id": 100,
+    "list_id": 10,
+    "stock_code": "LNT",
+    "company_name": "Alliant Energy Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:22:16.412862"
+  },
+  {
+    "id": 101,
+    "list_id": 10,
+    "stock_code": "FE",
+    "company_name": "FirstEnergy Corp.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:17.017599"
+  },
+  {
+    "id": 102,
+    "list_id": 10,
+    "stock_code": "EXC",
+    "company_name": "Exelon Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:22:17.623109"
+  },
+  {
+    "id": 103,
+    "list_id": 10,
+    "stock_code": "EVRG",
+    "company_name": "Evergy, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:22:18.211070"
+  },
+  {
+    "id": 104,
+    "list_id": 10,
+    "stock_code": "ETR",
+    "company_name": "Entergy Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:18.836381"
+  },
+  {
+    "id": 105,
+    "list_id": 10,
+    "stock_code": "ES",
+    "company_name": "Eversource Energy (D/B/A)",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:19.435572"
+  },
+  {
+    "id": 106,
+    "list_id": 10,
+    "stock_code": "EIX",
+    "company_name": "Edison International",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:20.026475"
+  },
+  {
+    "id": 107,
+    "list_id": 10,
+    "stock_code": "ED",
+    "company_name": "Consolidated Edison, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:20.638785"
+  },
+  {
+    "id": 108,
+    "list_id": 10,
+    "stock_code": "DUK",
+    "company_name": "Duke Energy Corporation (Holding Company)",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:21.223937"
+  },
+  {
+    "id": 109,
+    "list_id": 10,
+    "stock_code": "DTE",
+    "company_name": "DTE Energy Company",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:21.813699"
+  },
+  {
+    "id": 110,
+    "list_id": 10,
+    "stock_code": "D",
+    "company_name": "Dominion Energy, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:22.424596"
+  },
+  {
+    "id": 111,
+    "list_id": 10,
+    "stock_code": "CNP",
+    "company_name": "CenterPoint Energy, Inc (Holding Co)",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:23.149637"
+  },
+  {
+    "id": 112,
+    "list_id": 10,
+    "stock_code": "CMS",
+    "company_name": "CMS Energy Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:23.741824"
+  },
+  {
+    "id": 113,
+    "list_id": 10,
+    "stock_code": "CEG",
+    "company_name": "Constellation Energy Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:22:24.395453"
+  },
+  {
+    "id": 114,
+    "list_id": 10,
+    "stock_code": "AWK",
+    "company_name": "American Water Works Company, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:24.983502"
+  },
+  {
+    "id": 115,
+    "list_id": 10,
+    "stock_code": "AEE",
+    "company_name": "Ameren Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:25.568230"
+  },
+  {
+    "id": 116,
+    "list_id": 10,
+    "stock_code": "AEP",
+    "company_name": "American Electric Power Company, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:22:26.156797"
+  },
+  {
+    "id": 117,
+    "list_id": 10,
+    "stock_code": "AES",
+    "company_name": "The AES Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:26.752789"
+  },
+  {
+    "id": 118,
+    "list_id": 10,
+    "stock_code": "ATO",
+    "company_name": "Atmos Energy Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:22:27.336758"
+  },
+  {
+    "id": 119,
+    "list_id": 10,
+    "stock_code": "TM",
+    "company_name": "Toyota Motor Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:23:07.879020"
+  },
+  {
+    "id": 120,
+    "list_id": 10,
+    "stock_code": "GE",
+    "company_name": "GE Aerospace",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:25:30.560595"
+  },
+  {
+    "id": 121,
+    "list_id": 10,
+    "stock_code": "MPWR",
+    "company_name": "Monolithic Power Systems, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:25:31.146408"
+  },
+  {
+    "id": 122,
+    "list_id": 10,
+    "stock_code": "MSI",
+    "company_name": "Motorola Solutions, Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:25:31.748308"
+  },
+  {
+    "id": 123,
+    "list_id": 10,
+    "stock_code": "TEL",
+    "company_name": "TE Connectivity plc",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:25:32.337540"
+  },
+  {
+    "id": 124,
+    "list_id": 10,
+    "stock_code": "TDY",
+    "company_name": "Teledyne Technologies Incorporated",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:25:32.930910"
+  },
+  {
+    "id": 125,
+    "list_id": 10,
+    "stock_code": "TDG",
+    "company_name": "Transdigm Group Inc.",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:25:33.524381"
+  },
+  {
+    "id": 126,
+    "list_id": 10,
+    "stock_code": "SWKS",
+    "company_name": "Skyworks Solutions, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:25:34.119657"
+  },
+  {
+    "id": 127,
+    "list_id": 10,
+    "stock_code": "TER",
+    "company_name": "Teradyne, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:25:34.734556"
+  },
+  {
+    "id": 128,
+    "list_id": 10,
+    "stock_code": "MRVL",
+    "company_name": "Marvell Technology, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:25:35.332385"
+  },
+  {
+    "id": 129,
+    "list_id": 10,
+    "stock_code": "LMT",
+    "company_name": "Lockheed Martin Corporation",
+    "exchange": "NYSE",
+    "created_at": "2025-10-28 15:25:35.934389"
+  },
+  {
+    "id": 130,
+    "list_id": 10,
+    "stock_code": "KLAC",
+    "company_name": "KLA Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 15:25:36.519226"
+  },
+  {
+    "id": 131,
+    "list_id": 11,
+    "stock_code": "ABNB",
+    "company_name": "Airbnb, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 132,
+    "list_id": 11,
+    "stock_code": "ACGL",
+    "company_name": "Arch Capital Group Ltd.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 133,
+    "list_id": 11,
+    "stock_code": "ADI",
+    "company_name": "Analog Devices, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 134,
+    "list_id": 11,
+    "stock_code": "ADP",
+    "company_name": "Automatic Data Processing, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 135,
+    "list_id": 11,
+    "stock_code": "ADSK",
+    "company_name": "Autodesk, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 136,
+    "list_id": 11,
+    "stock_code": "AKAM",
+    "company_name": "Akamai Technologies, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 137,
+    "list_id": 11,
+    "stock_code": "ALGN",
+    "company_name": "Align Technology, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 138,
+    "list_id": 11,
+    "stock_code": "AMGN",
+    "company_name": "Amgen Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 139,
+    "list_id": 11,
+    "stock_code": "APP",
+    "company_name": "Applovin Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 140,
+    "list_id": 11,
+    "stock_code": "AXON",
+    "company_name": "Axon Enterprise, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 141,
+    "list_id": 11,
+    "stock_code": "AZN",
+    "company_name": "AstraZeneca PLC Sponsored ADR",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 142,
+    "list_id": 11,
+    "stock_code": "BIIB",
+    "company_name": "Biogen Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 143,
+    "list_id": 11,
+    "stock_code": "BKNG",
+    "company_name": "Booking Holdings Inc. Common Stock",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 144,
+    "list_id": 11,
+    "stock_code": "BKR",
+    "company_name": "Baker Hughes Company",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 145,
+    "list_id": 11,
+    "stock_code": "CCEP",
+    "company_name": "Coca-Cola Europacific Partners plc",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 146,
+    "list_id": 11,
+    "stock_code": "CDNS",
+    "company_name": "Cadence Design Systems, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 147,
+    "list_id": 11,
+    "stock_code": "CDW",
+    "company_name": "CDW Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 148,
+    "list_id": 11,
+    "stock_code": "CHRW",
+    "company_name": "C.H. Robinson Worldwide, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 149,
+    "list_id": 11,
+    "stock_code": "CHTR",
+    "company_name": "Charter Communications, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 150,
+    "list_id": 11,
+    "stock_code": "CINF",
+    "company_name": "Cincinnati Financial Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 151,
+    "list_id": 11,
+    "stock_code": "CMCSA",
+    "company_name": "Comcast Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 152,
+    "list_id": 11,
+    "stock_code": "CME",
+    "company_name": "CME Group Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 153,
+    "list_id": 11,
+    "stock_code": "COO",
+    "company_name": "The Cooper Companies, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 154,
+    "list_id": 11,
+    "stock_code": "CPB",
+    "company_name": "The Campbell's Company",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 155,
+    "list_id": 11,
+    "stock_code": "CPRT",
+    "company_name": "Copart, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 156,
+    "list_id": 11,
+    "stock_code": "CRML",
+    "company_name": "Critical Metals Corp",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 157,
+    "list_id": 11,
+    "stock_code": "CSCO",
+    "company_name": "Cisco Systems, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 158,
+    "list_id": 11,
+    "stock_code": "CSGP",
+    "company_name": "CoStar Group, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 159,
+    "list_id": 11,
+    "stock_code": "CSX",
+    "company_name": "CSX Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 160,
+    "list_id": 11,
+    "stock_code": "CTAS",
+    "company_name": "Cintas Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 161,
+    "list_id": 11,
+    "stock_code": "CTSH",
+    "company_name": "Cognizant Technology Solutions Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 162,
+    "list_id": 11,
+    "stock_code": "DDOG",
+    "company_name": "Datadog, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 163,
+    "list_id": 11,
+    "stock_code": "DLTR",
+    "company_name": "Dollar Tree, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 164,
+    "list_id": 11,
+    "stock_code": "DPZ",
+    "company_name": "Domino's Pizza Inc",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 165,
+    "list_id": 11,
+    "stock_code": "DXCM",
+    "company_name": "DexCom, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 166,
+    "list_id": 11,
+    "stock_code": "EA",
+    "company_name": "Electronic Arts Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 167,
+    "list_id": 11,
+    "stock_code": "EBAY",
+    "company_name": "eBay Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 168,
+    "list_id": 11,
+    "stock_code": "EQIX",
+    "company_name": "Equinix, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 169,
+    "list_id": 11,
+    "stock_code": "ERIE",
+    "company_name": "Erie Indemnity Company",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 170,
+    "list_id": 11,
+    "stock_code": "FFIV",
+    "company_name": "F5, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 171,
+    "list_id": 11,
+    "stock_code": "FITB",
+    "company_name": "Fifth Third Bancorp",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 172,
+    "list_id": 11,
+    "stock_code": "FOX",
+    "company_name": "Fox Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 173,
+    "list_id": 11,
+    "stock_code": "FOXA",
+    "company_name": "Fox Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 174,
+    "list_id": 11,
+    "stock_code": "FTNT",
+    "company_name": "Fortinet, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 175,
+    "list_id": 11,
+    "stock_code": "GEHC",
+    "company_name": "GE HealthCare Technologies Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 176,
+    "list_id": 11,
+    "stock_code": "GEN",
+    "company_name": "Gen Digital Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 177,
+    "list_id": 11,
+    "stock_code": "GILD",
+    "company_name": "Gilead Sciences, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 178,
+    "list_id": 11,
+    "stock_code": "GOOGL",
+    "company_name": "Alphabet Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 179,
+    "list_id": 11,
+    "stock_code": "HAS",
+    "company_name": "Hasbro, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 180,
+    "list_id": 11,
+    "stock_code": "HBAN",
+    "company_name": "Huntington Bancshares Incorporated",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 181,
+    "list_id": 11,
+    "stock_code": "HOLX",
+    "company_name": "Hologic, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 182,
+    "list_id": 11,
+    "stock_code": "HON",
+    "company_name": "Honeywell International Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 183,
+    "list_id": 11,
+    "stock_code": "HSIC",
+    "company_name": "Henry Schein, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 184,
+    "list_id": 11,
+    "stock_code": "HST",
+    "company_name": "Host Hotels & Resorts, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 185,
+    "list_id": 11,
+    "stock_code": "IDXX",
+    "company_name": "IDEXX Laboratories, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 186,
+    "list_id": 11,
+    "stock_code": "INCY",
+    "company_name": "Incyte Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 187,
+    "list_id": 11,
+    "stock_code": "JBHT",
+    "company_name": "J.B. Hunt Transport Services, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 188,
+    "list_id": 11,
+    "stock_code": "JKHY",
+    "company_name": "Jack Henry & Associates, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 189,
+    "list_id": 11,
+    "stock_code": "KDP",
+    "company_name": "Keurig Dr Pepper Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 190,
+    "list_id": 11,
+    "stock_code": "KHC",
+    "company_name": "The Kraft Heinz Company",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 191,
+    "list_id": 11,
+    "stock_code": "KMB",
+    "company_name": "Kimberly-Clark Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 192,
+    "list_id": 11,
+    "stock_code": "LAC",
+    "company_name": "Lithium Americas Corp.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 193,
+    "list_id": 11,
+    "stock_code": "LIN",
+    "company_name": "Linde plc",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 194,
+    "list_id": 11,
+    "stock_code": "LKQ",
+    "company_name": "LKQ Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 195,
+    "list_id": 11,
+    "stock_code": "LRCX",
+    "company_name": "Lam Research Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 196,
+    "list_id": 11,
+    "stock_code": "LULU",
+    "company_name": "lululemon athletica inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 197,
+    "list_id": 11,
+    "stock_code": "MAR",
+    "company_name": "Marriott International",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 198,
+    "list_id": 11,
+    "stock_code": "MCHP",
+    "company_name": "Microchip Technology Incorporated",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 199,
+    "list_id": 11,
+    "stock_code": "MDLZ",
+    "company_name": "Mondelez International, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 200,
+    "list_id": 11,
+    "stock_code": "MELI",
+    "company_name": "MercadoLibre, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 201,
+    "list_id": 11,
+    "stock_code": "MNST",
+    "company_name": "Monster Beverage Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 202,
+    "list_id": 11,
+    "stock_code": "MRNA",
+    "company_name": "Moderna, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 203,
+    "list_id": 11,
+    "stock_code": "MTCH",
+    "company_name": "Match Group, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 204,
+    "list_id": 11,
+    "stock_code": "NDAQ",
+    "company_name": "Nasdaq, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 205,
+    "list_id": 11,
+    "stock_code": "NDSN",
+    "company_name": "Nordson Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 206,
+    "list_id": 11,
+    "stock_code": "NFLX",
+    "company_name": "Netflix, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 207,
+    "list_id": 11,
+    "stock_code": "NTAP",
+    "company_name": "NetApp, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 208,
+    "list_id": 11,
+    "stock_code": "NTRS",
+    "company_name": "Northern Trust Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 209,
+    "list_id": 11,
+    "stock_code": "NWS",
+    "company_name": "News Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 210,
+    "list_id": 11,
+    "stock_code": "NWSA",
+    "company_name": "News Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 211,
+    "list_id": 11,
+    "stock_code": "NXPI",
+    "company_name": "NXP Semiconductors N.V.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 212,
+    "list_id": 11,
+    "stock_code": "ODFL",
+    "company_name": "Old Dominion Freight Line, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 213,
+    "list_id": 11,
+    "stock_code": "ON",
+    "company_name": "ON Semiconductor Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 214,
+    "list_id": 11,
+    "stock_code": "ORLY",
+    "company_name": "O'Reilly Automotive, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 215,
+    "list_id": 11,
+    "stock_code": "PANW",
+    "company_name": "Palo Alto Networks, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 216,
+    "list_id": 11,
+    "stock_code": "PAYX",
+    "company_name": "Paychex, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 217,
+    "list_id": 11,
+    "stock_code": "PCAR",
+    "company_name": "PACCAR Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 218,
+    "list_id": 11,
+    "stock_code": "PEP",
+    "company_name": "PepsiCo, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 219,
+    "list_id": 11,
+    "stock_code": "PFG",
+    "company_name": "Principal Financial Group Inc",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 220,
+    "list_id": 11,
+    "stock_code": "PODD",
+    "company_name": "Insulet Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 221,
+    "list_id": 11,
+    "stock_code": "POOL",
+    "company_name": "Pool Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 222,
+    "list_id": 11,
+    "stock_code": "PSKY",
+    "company_name": "Paramount Skydance Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 223,
+    "list_id": 11,
+    "stock_code": "PTC",
+    "company_name": "PTC Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 224,
+    "list_id": 11,
+    "stock_code": "PYPL",
+    "company_name": "PayPal Holdings, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 225,
+    "list_id": 11,
+    "stock_code": "RBLX",
+    "company_name": "Roblox Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 226,
+    "list_id": 11,
+    "stock_code": "REG",
+    "company_name": "Regency Centers Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 227,
+    "list_id": 11,
+    "stock_code": "REGN",
+    "company_name": "Regeneron Pharmaceuticals, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 228,
+    "list_id": 11,
+    "stock_code": "ROP",
+    "company_name": "Roper Technologies, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 229,
+    "list_id": 11,
+    "stock_code": "ROST",
+    "company_name": "Ross Stores, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 230,
+    "list_id": 11,
+    "stock_code": "SBAC",
+    "company_name": "SBA Communications Corp. Class A",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 231,
+    "list_id": 11,
+    "stock_code": "SHEL",
+    "company_name": "Shell plc",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 232,
+    "list_id": 11,
+    "stock_code": "SNOW",
+    "company_name": "Snowflake Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 233,
+    "list_id": 11,
+    "stock_code": "SPOT",
+    "company_name": "Spotify",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 234,
+    "list_id": 11,
+    "stock_code": "STX",
+    "company_name": "Seagate Technology Holdings PLC",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 235,
+    "list_id": 11,
+    "stock_code": "TEAM",
+    "company_name": "Atlassian Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 236,
+    "list_id": 11,
+    "stock_code": "TECH",
+    "company_name": "Bio-Techne Corp",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 237,
+    "list_id": 11,
+    "stock_code": "TMUS",
+    "company_name": "T-Mobile US, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 238,
+    "list_id": 11,
+    "stock_code": "TRI",
+    "company_name": "Thomson Reuters Corp",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 239,
+    "list_id": 11,
+    "stock_code": "TRMB",
+    "company_name": "Trimble Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 240,
+    "list_id": 11,
+    "stock_code": "TROW",
+    "company_name": "T. Rowe Price Group, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 241,
+    "list_id": 11,
+    "stock_code": "TSCO",
+    "company_name": "Tractor Supply Company",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 242,
+    "list_id": 11,
+    "stock_code": "TTD",
+    "company_name": "The Trade Desk, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 243,
+    "list_id": 11,
+    "stock_code": "TTE",
+    "company_name": "TotalEnergies SE",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 244,
+    "list_id": 11,
+    "stock_code": "TTWO",
+    "company_name": "Take-Two Interactive Software, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 245,
+    "list_id": 11,
+    "stock_code": "UAL",
+    "company_name": "United Airlines Holdings, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 246,
+    "list_id": 11,
+    "stock_code": "ULTA",
+    "company_name": "Ulta Beauty, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 247,
+    "list_id": 11,
+    "stock_code": "VRSK",
+    "company_name": "Verisk Analytics, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 248,
+    "list_id": 11,
+    "stock_code": "VRSN",
+    "company_name": "VeriSign, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 249,
+    "list_id": 11,
+    "stock_code": "VRTX",
+    "company_name": "Vertex Pharmaceuticals Incorporated",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 250,
+    "list_id": 11,
+    "stock_code": "VTRS",
+    "company_name": "Viatris Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 251,
+    "list_id": 11,
+    "stock_code": "WDAY",
+    "company_name": "Workday, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 252,
+    "list_id": 11,
+    "stock_code": "WDC",
+    "company_name": "Western Digital Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 253,
+    "list_id": 11,
+    "stock_code": "WTW",
+    "company_name": "Willis Towers Watson Public Limited Company",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 254,
+    "list_id": 11,
+    "stock_code": "WYNN",
+    "company_name": "Wynn Resorts, Limited",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 255,
+    "list_id": 11,
+    "stock_code": "ZBRA",
+    "company_name": "Zebra Technologies Corporation",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  },
+  {
+    "id": 256,
+    "list_id": 11,
+    "stock_code": "ZS",
+    "company_name": "Zscaler, Inc.",
+    "exchange": "NASDAQ",
+    "created_at": "2025-10-28 19:52:17.650558"
+  }
+]

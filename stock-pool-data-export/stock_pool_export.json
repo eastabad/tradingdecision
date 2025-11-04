@@ -1,0 +1,5312 @@
+[
+  {
+    "id": 1,
+    "stock_code": "ADBE",
+    "company_name": "Adobe Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 4,
+    "stock_code": "GOOG",
+    "company_name": "Alphabet Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 5,
+    "stock_code": "INTU",
+    "company_name": "Intuit Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 6,
+    "stock_code": "NFLX",
+    "company_name": "Netflix, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 9,
+    "stock_code": "PLTR",
+    "company_name": "Palantir Technologies Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 10,
+    "stock_code": "SMCI",
+    "company_name": "Super Micro Computer, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 11,
+    "stock_code": "SNOW",
+    "company_name": "Snowflake Inc.",
+    "industry": "AI",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 12,
+    "stock_code": "SPOT",
+    "company_name": "Spotify",
+    "industry": "AI",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 15,
+    "stock_code": "ISRG",
+    "company_name": "Intuitive Surgical, Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 16,
+    "stock_code": "APP",
+    "company_name": "Applovin Corporation",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 17,
+    "stock_code": "RBLX",
+    "company_name": "Roblox Corporation",
+    "industry": "AI、广告与游戏",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 18,
+    "stock_code": "TM",
+    "company_name": "Toyota Motor Corporation",
+    "industry": "Automotive",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 23,
+    "stock_code": "CLSK",
+    "company_name": "CleanSpark Inc.",
+    "industry": "Crypto",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 24,
+    "stock_code": "COIN",
+    "company_name": "Coinbase Global, Inc.",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 25,
+    "stock_code": "CRCL",
+    "company_name": null,
+    "industry": "Crypto",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-30 00:34:20.848204"
+  },
+  {
+    "id": 26,
+    "stock_code": "MSTR",
+    "company_name": "Strategy Inc",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 30,
+    "stock_code": "CVX",
+    "company_name": "Chevron Corporation",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 31,
+    "stock_code": "SHEL",
+    "company_name": "Shell plc",
+    "industry": "Energy",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 32,
+    "stock_code": "TTE",
+    "company_name": "TotalEnergies SE",
+    "industry": "Energy",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 33,
+    "stock_code": "VST",
+    "company_name": "Vistra Corp.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 34,
+    "stock_code": "XOM",
+    "company_name": "Exxon Mobil Corporation",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 35,
+    "stock_code": "BAC",
+    "company_name": "Bank of America Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 36,
+    "stock_code": "JPM",
+    "company_name": "JP Morgan Chase & Co.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 37,
+    "stock_code": "MA",
+    "company_name": "Mastercard Incorporated",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 38,
+    "stock_code": "V",
+    "company_name": "Visa Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 39,
+    "stock_code": "WFC",
+    "company_name": "Wells Fargo & Company",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 46,
+    "stock_code": "AAPL",
+    "company_name": "Apple Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 47,
+    "stock_code": "AMZN",
+    "company_name": "Amazon.com, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 48,
+    "stock_code": "GOOGL",
+    "company_name": "Alphabet Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 49,
+    "stock_code": "META",
+    "company_name": "Meta Platforms, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 51,
+    "stock_code": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 52,
+    "stock_code": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "industry": "Consumer durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 54,
+    "stock_code": "LIN",
+    "company_name": "Linde plc",
+    "industry": "Process industries",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 56,
+    "stock_code": "SCCO",
+    "company_name": "Southern Copper Corporation",
+    "industry": "Materials",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 58,
+    "stock_code": "CEG",
+    "company_name": "Constellation Energy Corporation",
+    "industry": "Utilities",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 61,
+    "stock_code": "OKLO",
+    "company_name": "Oklo Inc",
+    "industry": "Nuclear Power",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-30 00:33:21.086861"
+  },
+  {
+    "id": 63,
+    "stock_code": "CRML",
+    "company_name": "Critical Metals Corp",
+    "industry": "Rare Earth",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 64,
+    "stock_code": "LAC",
+    "company_name": "Lithium Americas Corp.",
+    "industry": "Rare Earth",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 18:08:47.846037"
+  },
+  {
+    "id": 65,
+    "stock_code": "MP",
+    "company_name": "MP Materials Corp.",
+    "industry": "Rare Earth",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 03:31:25.063467"
+  },
+  {
+    "id": 66,
+    "stock_code": "COST",
+    "company_name": "Costco Wholesale Corporation",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 69,
+    "stock_code": "ADI",
+    "company_name": "Analog Devices, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 70,
+    "stock_code": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 71,
+    "stock_code": "AVGO",
+    "company_name": "Broadcom Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 72,
+    "stock_code": "GFS",
+    "company_name": "GlobalFoundries Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 73,
+    "stock_code": "INTC",
+    "company_name": "Intel Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 74,
+    "stock_code": "MU",
+    "company_name": "Micron Technology, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 75,
+    "stock_code": "NXPI",
+    "company_name": "NXP Semiconductors N.V.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 76,
+    "stock_code": "QCOM",
+    "company_name": "QUALCOMM Incorporated",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 77,
+    "stock_code": "TSM",
+    "company_name": "TSMC",
+    "industry": "Semiconductor",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 20:48:36.343437"
+  },
+  {
+    "id": 78,
+    "stock_code": "TXN",
+    "company_name": "Texas Instruments Incorporated",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 79,
+    "stock_code": "UMC",
+    "company_name": "United Microelectronics",
+    "industry": "Semiconductor",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-26 20:48:46.644694"
+  },
+  {
+    "id": 80,
+    "stock_code": "AMAT",
+    "company_name": "Applied Materials, Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 81,
+    "stock_code": "ASML",
+    "company_name": "ASML Holding NV Sponsored ADR",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 82,
+    "stock_code": "KLAC",
+    "company_name": "KLA Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 83,
+    "stock_code": "LRCX",
+    "company_name": "Lam Research Corporation",
+    "industry": "Producer manufacturing",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 84,
+    "stock_code": "TER",
+    "company_name": "Teradyne, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 89,
+    "stock_code": "DASH",
+    "company_name": "DoorDash, Inc.",
+    "industry": "Transportation",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 97,
+    "stock_code": "ABNB",
+    "company_name": "Airbnb, Inc.",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 98,
+    "stock_code": "BKNG",
+    "company_name": "Booking Holdings Inc. Common Stock",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 99,
+    "stock_code": "EXPE",
+    "company_name": "Expedia Group, Inc.",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 104,
+    "stock_code": "MELI",
+    "company_name": "MercadoLibre, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 105,
+    "stock_code": "PDD",
+    "company_name": "PDD Holdings Inc. Sponsored ADR Class A",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 107,
+    "stock_code": "SHOP",
+    "company_name": "Shopify Inc.",
+    "industry": "Commercial services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 109,
+    "stock_code": "CRWD",
+    "company_name": "CrowdStrike Holdings, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 110,
+    "stock_code": "FTNT",
+    "company_name": "Fortinet, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 111,
+    "stock_code": "PANW",
+    "company_name": "Palo Alto Networks, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 112,
+    "stock_code": "ZS",
+    "company_name": "Zscaler, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 113,
+    "stock_code": "SNPS",
+    "company_name": "Synopsys, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 115,
+    "stock_code": "FDX",
+    "company_name": "FedEx Corporation",
+    "industry": "Transportation",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 116,
+    "stock_code": "UPS",
+    "company_name": "United Parcel Service, Inc.",
+    "industry": "Transportation",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 117,
+    "stock_code": "HOOD",
+    "company_name": "Robinhood Markets, Inc.",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-26 18:08:47.846037",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 123,
+    "stock_code": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:31:21.947425",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 138,
+    "stock_code": "CSCO",
+    "company_name": "Cisco Systems, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 139,
+    "stock_code": "AZN",
+    "company_name": "AstraZeneca PLC Sponsored ADR",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 141,
+    "stock_code": "TMUS",
+    "company_name": "T-Mobile US, Inc.",
+    "industry": "Communications",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 145,
+    "stock_code": "PEP",
+    "company_name": "PepsiCo, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 152,
+    "stock_code": "ARM",
+    "company_name": "ARM Holdings PLC Sponsored ADR",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 155,
+    "stock_code": "AMGN",
+    "company_name": "Amgen Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 158,
+    "stock_code": "GILD",
+    "company_name": "Gilead Sciences, Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 161,
+    "stock_code": "HON",
+    "company_name": "Honeywell International Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 165,
+    "stock_code": "ADP",
+    "company_name": "Automatic Data Processing, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 168,
+    "stock_code": "CMCSA",
+    "company_name": "Comcast Corporation",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 169,
+    "stock_code": "VRTX",
+    "company_name": "Vertex Pharmaceuticals Incorporated",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 170,
+    "stock_code": "SBUX",
+    "company_name": "Starbucks Corporation",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 171,
+    "stock_code": "CDNS",
+    "company_name": "Cadence Design Systems, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 173,
+    "stock_code": "ORLY",
+    "company_name": "O'Reilly Automotive, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 176,
+    "stock_code": "MDLZ",
+    "company_name": "Mondelez International, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 177,
+    "stock_code": "CTAS",
+    "company_name": "Cintas Corporation",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 178,
+    "stock_code": "MAR",
+    "company_name": "Marriott International",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 179,
+    "stock_code": "TRI",
+    "company_name": "Thomson Reuters Corp",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 180,
+    "stock_code": "MRVL",
+    "company_name": "Marvell Technology, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 181,
+    "stock_code": "MNST",
+    "company_name": "Monster Beverage Corporation",
+    "industry": "Consumer non-durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 182,
+    "stock_code": "CSX",
+    "company_name": "CSX Corporation",
+    "industry": "Transportation",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 183,
+    "stock_code": "PYPL",
+    "company_name": "PayPal Holdings, Inc.",
+    "industry": "Commercial services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 184,
+    "stock_code": "ADSK",
+    "company_name": "Autodesk, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 186,
+    "stock_code": "WDAY",
+    "company_name": "Workday, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 187,
+    "stock_code": "AEP",
+    "company_name": "American Electric Power Company, Inc.",
+    "industry": "Utilities",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 188,
+    "stock_code": "REGN",
+    "company_name": "Regeneron Pharmaceuticals, Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 189,
+    "stock_code": "AXON",
+    "company_name": "Axon Enterprise, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 191,
+    "stock_code": "DDOG",
+    "company_name": "Datadog, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 192,
+    "stock_code": "PCAR",
+    "company_name": "PACCAR Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 193,
+    "stock_code": "WBD",
+    "company_name": "Warner Bros. Discovery, Inc. - Series A",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 194,
+    "stock_code": "ROP",
+    "company_name": "Roper Technologies, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 195,
+    "stock_code": "IDXX",
+    "company_name": "IDEXX Laboratories, Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 197,
+    "stock_code": "ROST",
+    "company_name": "Ross Stores, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 198,
+    "stock_code": "EA",
+    "company_name": "Electronic Arts Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 199,
+    "stock_code": "FAST",
+    "company_name": "Fastenal Company",
+    "industry": "Distribution services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 200,
+    "stock_code": "EXC",
+    "company_name": "Exelon Corporation",
+    "industry": "Utilities",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 201,
+    "stock_code": "XEL",
+    "company_name": "Xcel Energy Inc.",
+    "industry": "Utilities",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 202,
+    "stock_code": "TTWO",
+    "company_name": "Take-Two Interactive Software, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 203,
+    "stock_code": "BKR",
+    "company_name": "Baker Hughes Company",
+    "industry": "Industrial services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 204,
+    "stock_code": "PAYX",
+    "company_name": "Paychex, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 205,
+    "stock_code": "CPRT",
+    "company_name": "Copart, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 206,
+    "stock_code": "TEAM",
+    "company_name": "Atlassian Corporation",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 207,
+    "stock_code": "FANG",
+    "company_name": "Diamondback Energy, Inc.",
+    "industry": "Energy minerals",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 208,
+    "stock_code": "CCEP",
+    "company_name": "Coca-Cola Europacific Partners plc",
+    "industry": "Consumer non-durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:44:05.267169"
+  },
+  {
+    "id": 209,
+    "stock_code": "CHTR",
+    "company_name": "Charter Communications, Inc.",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 210,
+    "stock_code": "KDP",
+    "company_name": "Keurig Dr Pepper Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 211,
+    "stock_code": "GEHC",
+    "company_name": "GE HealthCare Technologies Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 212,
+    "stock_code": "MCHP",
+    "company_name": "Microchip Technology Incorporated",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 213,
+    "stock_code": "CTSH",
+    "company_name": "Cognizant Technology Solutions Corporation",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 214,
+    "stock_code": "CSGP",
+    "company_name": "CoStar Group, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 215,
+    "stock_code": "VRSK",
+    "company_name": "Verisk Analytics, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 216,
+    "stock_code": "KHC",
+    "company_name": "The Kraft Heinz Company",
+    "industry": "Consumer non-durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 217,
+    "stock_code": "ODFL",
+    "company_name": "Old Dominion Freight Line, Inc.",
+    "industry": "Transportation",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 218,
+    "stock_code": "DXCM",
+    "company_name": "DexCom, Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 219,
+    "stock_code": "TTD",
+    "company_name": "The Trade Desk, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 220,
+    "stock_code": "LULU",
+    "company_name": "lululemon athletica inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 221,
+    "stock_code": "BIIB",
+    "company_name": "Biogen Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 222,
+    "stock_code": "ON",
+    "company_name": "ON Semiconductor Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 223,
+    "stock_code": "CDW",
+    "company_name": "CDW Corporation",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:44:05.267169",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 655,
+    "stock_code": "BRK.B",
+    "company_name": "Berkshire Hathaway Inc. New",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 656,
+    "stock_code": "WMT",
+    "company_name": "Walmart Inc.",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 658,
+    "stock_code": "ORCL",
+    "company_name": "Oracle Corporation",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 659,
+    "stock_code": "LLY",
+    "company_name": "Eli Lilly and Company",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 664,
+    "stock_code": "JNJ",
+    "company_name": "Johnson & Johnson",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 668,
+    "stock_code": "ABBV",
+    "company_name": "AbbVie Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 670,
+    "stock_code": "HD",
+    "company_name": "Home Depot, Inc. (The)",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 671,
+    "stock_code": "PG",
+    "company_name": "Procter & Gamble Company (The)",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 672,
+    "stock_code": "UNH",
+    "company_name": "UnitedHealth Group Incorporated",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 673,
+    "stock_code": "GE",
+    "company_name": "GE Aerospace",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 675,
+    "stock_code": "KO",
+    "company_name": "Coca-Cola Company (The)",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 676,
+    "stock_code": "IBM",
+    "company_name": "International Business Machines Corporation",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 679,
+    "stock_code": "MS",
+    "company_name": "Morgan Stanley",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 680,
+    "stock_code": "AXP",
+    "company_name": "American Express Company",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 682,
+    "stock_code": "PM",
+    "company_name": "Philip Morris International Inc",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 683,
+    "stock_code": "CAT",
+    "company_name": "Caterpillar, Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 685,
+    "stock_code": "CRM",
+    "company_name": "Salesforce, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 686,
+    "stock_code": "RTX",
+    "company_name": "RTX Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 687,
+    "stock_code": "GS",
+    "company_name": "Goldman Sachs Group, Inc. (The)",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 688,
+    "stock_code": "ABT",
+    "company_name": "Abbott Laboratories",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 689,
+    "stock_code": "MRK",
+    "company_name": "Merck & Company, Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 690,
+    "stock_code": "MCD",
+    "company_name": "McDonald's Corporation",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 691,
+    "stock_code": "TMO",
+    "company_name": "Thermo Fisher Scientific Inc",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 695,
+    "stock_code": "DIS",
+    "company_name": "Walt Disney Company (The)",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:41.682194",
+    "updated_at": "2025-10-27 01:55:41.682194"
+  },
+  {
+    "id": 696,
+    "stock_code": "UBER",
+    "company_name": "Uber Technologies, Inc.",
+    "industry": "Transportation",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 698,
+    "stock_code": "NOW",
+    "company_name": "ServiceNow, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 699,
+    "stock_code": "ANET",
+    "company_name": "Arista Networks, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 702,
+    "stock_code": "BX",
+    "company_name": "Blackstone Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 703,
+    "stock_code": "BLK",
+    "company_name": "BlackRock, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 706,
+    "stock_code": "C",
+    "company_name": "Citigroup, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 707,
+    "stock_code": "T",
+    "company_name": "AT&T Inc.",
+    "industry": "Communications",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 709,
+    "stock_code": "NEE",
+    "company_name": "NextEra Energy, Inc.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 710,
+    "stock_code": "SCHW",
+    "company_name": "Charles Schwab Corporation (The)",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 711,
+    "stock_code": "BA",
+    "company_name": "Boeing Company (The)",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 713,
+    "stock_code": "VZ",
+    "company_name": "Verizon Communications Inc.",
+    "industry": "Communications",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 714,
+    "stock_code": "APH",
+    "company_name": "Amphenol Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 715,
+    "stock_code": "GEV",
+    "company_name": "GE Vernova Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 716,
+    "stock_code": "TJX",
+    "company_name": "TJX Companies, Inc. (The)",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 717,
+    "stock_code": "DHR",
+    "company_name": "Danaher Corporation",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 721,
+    "stock_code": "ACN",
+    "company_name": "Accenture plc",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 723,
+    "stock_code": "BSX",
+    "company_name": "Boston Scientific Corporation",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 724,
+    "stock_code": "SPGI",
+    "company_name": "S&P Global Inc.",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 727,
+    "stock_code": "ETN",
+    "company_name": "Eaton Corporation, PLC",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 728,
+    "stock_code": "SYK",
+    "company_name": "Stryker Corporation",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 729,
+    "stock_code": "COF",
+    "company_name": "Capital One Financial Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 730,
+    "stock_code": "PFE",
+    "company_name": "Pfizer, Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 732,
+    "stock_code": "LOW",
+    "company_name": "Lowe's Companies, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 734,
+    "stock_code": "UNP",
+    "company_name": "Union Pacific Corporation",
+    "industry": "Transportation",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 735,
+    "stock_code": "PGR",
+    "company_name": "Progressive Corporation (The)",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 736,
+    "stock_code": "DE",
+    "company_name": "Deere & Company",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 739,
+    "stock_code": "PLD",
+    "company_name": "Prologis, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 740,
+    "stock_code": "MDT",
+    "company_name": "Medtronic plc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 741,
+    "stock_code": "WELL",
+    "company_name": "Welltower Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 744,
+    "stock_code": "CB",
+    "company_name": "Chubb Limited",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 745,
+    "stock_code": "LMT",
+    "company_name": "Lockheed Martin Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:45.034061",
+    "updated_at": "2025-10-27 01:55:45.034061"
+  },
+  {
+    "id": 747,
+    "stock_code": "COP",
+    "company_name": "ConocoPhillips",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 748,
+    "stock_code": "MO",
+    "company_name": "Altria Group, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 751,
+    "stock_code": "KKR",
+    "company_name": "KKR & Co. Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 752,
+    "stock_code": "DELL",
+    "company_name": "Dell Technologies Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 753,
+    "stock_code": "SO",
+    "company_name": "Southern Company (The)",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 754,
+    "stock_code": "HCA",
+    "company_name": "HCA Healthcare, Inc.",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 755,
+    "stock_code": "CVS",
+    "company_name": "CVS Health Corporation",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 756,
+    "stock_code": "NKE",
+    "company_name": "Nike, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 757,
+    "stock_code": "MCK",
+    "company_name": "McKesson Corporation",
+    "industry": "Distribution services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 758,
+    "stock_code": "DUK",
+    "company_name": "Duke Energy Corporation (Holding Company)",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 760,
+    "stock_code": "PH",
+    "company_name": "Parker-Hannifin Corporation",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 761,
+    "stock_code": "CME",
+    "company_name": "CME Group Inc.",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 762,
+    "stock_code": "TT",
+    "company_name": "Trane Technologies plc",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 763,
+    "stock_code": "GD",
+    "company_name": "General Dynamics Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 765,
+    "stock_code": "MMC",
+    "company_name": "Marsh & McLennan Companies, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 767,
+    "stock_code": "NEM",
+    "company_name": "Newmont Corporation",
+    "industry": "Non-energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 768,
+    "stock_code": "ICE",
+    "company_name": "Intercontinental Exchange Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 769,
+    "stock_code": "AMT",
+    "company_name": "American Tower Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 770,
+    "stock_code": "MMM",
+    "company_name": "3M Company",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 771,
+    "stock_code": "BMY",
+    "company_name": "Bristol-Myers Squibb Company",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 772,
+    "stock_code": "MCO",
+    "company_name": "Moody's Corporation",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 773,
+    "stock_code": "WM",
+    "company_name": "Waste Management, Inc.",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 774,
+    "stock_code": "NOC",
+    "company_name": "Northrop Grumman Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 776,
+    "stock_code": "RCL",
+    "company_name": "Royal Caribbean Cruises Ltd.",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 777,
+    "stock_code": "SHW",
+    "company_name": "Sherwin-Williams Company (The)",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 779,
+    "stock_code": "EQIX",
+    "company_name": "Equinix, Inc.",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 780,
+    "stock_code": "CI",
+    "company_name": "The Cigna Group",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 781,
+    "stock_code": "HWM",
+    "company_name": "Howmet Aerospace Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 784,
+    "stock_code": "ECL",
+    "company_name": "Ecolab Inc.",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 786,
+    "stock_code": "TDG",
+    "company_name": "Transdigm Group Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 787,
+    "stock_code": "ELV",
+    "company_name": "Elevance Health, Inc.",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 788,
+    "stock_code": "BK",
+    "company_name": "The Bank of New York Mellon Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 789,
+    "stock_code": "USB",
+    "company_name": "U.S. Bancorp",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 790,
+    "stock_code": "GLW",
+    "company_name": "Corning Incorporated",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 791,
+    "stock_code": "EMR",
+    "company_name": "Emerson Electric Company",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 793,
+    "stock_code": "JCI",
+    "company_name": "Johnson Controls International plc",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 795,
+    "stock_code": "PNC",
+    "company_name": "PNC Financial Services Group, Inc. (The)",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:48.415243",
+    "updated_at": "2025-10-27 01:55:48.415243"
+  },
+  {
+    "id": 796,
+    "stock_code": "MSI",
+    "company_name": "Motorola Solutions, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 797,
+    "stock_code": "AON",
+    "company_name": "Aon plc",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 798,
+    "stock_code": "AJG",
+    "company_name": "Arthur J. Gallagher & Co.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 799,
+    "stock_code": "APO",
+    "company_name": "Apollo Global Management, Inc. (New)",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 800,
+    "stock_code": "ITW",
+    "company_name": "Illinois Tool Works Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 801,
+    "stock_code": "WMB",
+    "company_name": "Williams Companies, Inc. (The)",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 802,
+    "stock_code": "RSG",
+    "company_name": "Republic Services, Inc.",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 803,
+    "stock_code": "TEL",
+    "company_name": "TE Connectivity plc",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 806,
+    "stock_code": "FI",
+    "company_name": "Fiserv, Inc.",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 811,
+    "stock_code": "GM",
+    "company_name": "General Motors Company",
+    "industry": "Consumer durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 812,
+    "stock_code": "PWR",
+    "company_name": "Quanta Services, Inc.",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 814,
+    "stock_code": "ZTS",
+    "company_name": "Zoetis Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 815,
+    "stock_code": "COR",
+    "company_name": "Cencora, Inc.",
+    "industry": "Distribution services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 816,
+    "stock_code": "AZO",
+    "company_name": "AutoZone, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 817,
+    "stock_code": "CL",
+    "company_name": "Colgate-Palmolive Company",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 818,
+    "stock_code": "NSC",
+    "company_name": "Norfolk Southern Corporation",
+    "industry": "Transportation",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 819,
+    "stock_code": "HLT",
+    "company_name": "Hilton Worldwide Holdings Inc.",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 822,
+    "stock_code": "DLR",
+    "company_name": "Digital Realty Trust, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 823,
+    "stock_code": "SRE",
+    "company_name": "DBA Sempra",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 824,
+    "stock_code": "TRV",
+    "company_name": "The Travelers Companies, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 825,
+    "stock_code": "MPC",
+    "company_name": "Marathon Petroleum Corporation",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 826,
+    "stock_code": "FCX",
+    "company_name": "Freeport-McMoRan, Inc.",
+    "industry": "Non-energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 827,
+    "stock_code": "SPG",
+    "company_name": "Simon Property Group, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 828,
+    "stock_code": "URI",
+    "company_name": "United Rentals, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 829,
+    "stock_code": "EOG",
+    "company_name": "EOG Resources, Inc.",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 830,
+    "stock_code": "CMI",
+    "company_name": "Cummins Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 832,
+    "stock_code": "KMI",
+    "company_name": "Kinder Morgan, Inc.",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 833,
+    "stock_code": "AFL",
+    "company_name": "AFLAC Incorporated",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 834,
+    "stock_code": "TFC",
+    "company_name": "Truist Financial Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 836,
+    "stock_code": "APD",
+    "company_name": "Air Products and Chemicals, Inc.",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 838,
+    "stock_code": "CMG",
+    "company_name": "Chipotle Mexican Grill, Inc.",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 839,
+    "stock_code": "F",
+    "company_name": "Ford Motor Company",
+    "industry": "Consumer durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 840,
+    "stock_code": "LHX",
+    "company_name": "L3Harris Technologies, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 841,
+    "stock_code": "O",
+    "company_name": "Realty Income Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 843,
+    "stock_code": "PSX",
+    "company_name": "Phillips 66",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 844,
+    "stock_code": "SLB",
+    "company_name": "SLB Limited",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 845,
+    "stock_code": "BDX",
+    "company_name": "Becton, Dickinson and Company",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:51.743411",
+    "updated_at": "2025-10-27 01:55:51.743411"
+  },
+  {
+    "id": 846,
+    "stock_code": "PSA",
+    "company_name": "Public Storage",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 849,
+    "stock_code": "MET",
+    "company_name": "MetLife, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 850,
+    "stock_code": "VLO",
+    "company_name": "Valero Energy Corporation",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 851,
+    "stock_code": "D",
+    "company_name": "Dominion Energy, Inc.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 853,
+    "stock_code": "MPWR",
+    "company_name": "Monolithic Power Systems, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 856,
+    "stock_code": "ALL",
+    "company_name": "Allstate Corporation (The)",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 857,
+    "stock_code": "NDAQ",
+    "company_name": "Nasdaq, Inc.",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 859,
+    "stock_code": "STX",
+    "company_name": "Seagate Technology Holdings PLC",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 860,
+    "stock_code": "CARR",
+    "company_name": "Carrier Global Corporation",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 863,
+    "stock_code": "CBRE",
+    "company_name": "CBRE Group Inc",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 864,
+    "stock_code": "XYZ",
+    "company_name": "Block, Inc.",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 865,
+    "stock_code": "GRMN",
+    "company_name": "Garmin Ltd.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 867,
+    "stock_code": "DHI",
+    "company_name": "D.R. Horton, Inc.",
+    "industry": "Consumer durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 870,
+    "stock_code": "GWW",
+    "company_name": "W.W. Grainger, Inc.",
+    "industry": "Distribution services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 871,
+    "stock_code": "AMP",
+    "company_name": "Ameriprise Financial, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 873,
+    "stock_code": "EW",
+    "company_name": "Edwards Lifesciences Corporation",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 874,
+    "stock_code": "KR",
+    "company_name": "Kroger Company (The)",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 875,
+    "stock_code": "EBAY",
+    "company_name": "eBay Inc.",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 876,
+    "stock_code": "WDC",
+    "company_name": "Western Digital Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 877,
+    "stock_code": "AIG",
+    "company_name": "American International Group, Inc. New",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 878,
+    "stock_code": "CTVA",
+    "company_name": "Corteva, Inc.",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 879,
+    "stock_code": "AME",
+    "company_name": "AMETEK, Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 881,
+    "stock_code": "OKE",
+    "company_name": "ONEOK, Inc.",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 882,
+    "stock_code": "ETR",
+    "company_name": "Entergy Corporation",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 883,
+    "stock_code": "CCI",
+    "company_name": "Crown Castle Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 884,
+    "stock_code": "TGT",
+    "company_name": "Target Corporation",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 886,
+    "stock_code": "A",
+    "company_name": "Agilent Technologies, Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 887,
+    "stock_code": "MSCI",
+    "company_name": "MSCI Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 888,
+    "stock_code": "OXY",
+    "company_name": "Occidental Petroleum Corporation",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 889,
+    "stock_code": "PEG",
+    "company_name": "Public Service Enterprise Group Incorporated",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 890,
+    "stock_code": "ROK",
+    "company_name": "Rockwell Automation, Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 891,
+    "stock_code": "FICO",
+    "company_name": "Fair Isaac Corporation",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 892,
+    "stock_code": "DAL",
+    "company_name": "Delta Air Lines, Inc.",
+    "industry": "Transportation",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 893,
+    "stock_code": "YUM",
+    "company_name": "Yum! Brands, Inc.",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 894,
+    "stock_code": "LVS",
+    "company_name": "Las Vegas Sands Corp.",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 895,
+    "stock_code": "KMB",
+    "company_name": "Kimberly-Clark Corporation",
+    "industry": "Consumer non-durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:55.069912",
+    "updated_at": "2025-10-27 01:55:55.069912"
+  },
+  {
+    "id": 896,
+    "stock_code": "VMC",
+    "company_name": "Vulcan Materials Company (Holding Company)",
+    "industry": "Non-energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 897,
+    "stock_code": "CAH",
+    "company_name": "Cardinal Health, Inc.",
+    "industry": "Distribution services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 898,
+    "stock_code": "CCL",
+    "company_name": "Carnival Corporation",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 899,
+    "stock_code": "RMD",
+    "company_name": "ResMed Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 900,
+    "stock_code": "IQV",
+    "company_name": "IQVIA Holdings, Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 901,
+    "stock_code": "MLM",
+    "company_name": "Martin Marietta Materials, Inc.",
+    "industry": "Non-energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 902,
+    "stock_code": "WEC",
+    "company_name": "WEC Energy Group, Inc.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 904,
+    "stock_code": "TKO",
+    "company_name": "TKO Group Holdings, Inc.",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 905,
+    "stock_code": "SYY",
+    "company_name": "Sysco Corporation",
+    "industry": "Distribution services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 907,
+    "stock_code": "EL",
+    "company_name": "Estee Lauder Companies, Inc. (The)",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 908,
+    "stock_code": "HSY",
+    "company_name": "The Hershey Company",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 909,
+    "stock_code": "OTIS",
+    "company_name": "Otis Worldwide Corporation",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 910,
+    "stock_code": "XYL",
+    "company_name": "Xylem Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 911,
+    "stock_code": "ED",
+    "company_name": "Consolidated Edison, Inc.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 912,
+    "stock_code": "PCG",
+    "company_name": "Pacific Gas & Electric Co.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 913,
+    "stock_code": "PRU",
+    "company_name": "Prudential Financial, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 915,
+    "stock_code": "LYV",
+    "company_name": "Live Nation Entertainment, Inc.",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 916,
+    "stock_code": "FIS",
+    "company_name": "Fidelity National Information Services, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 917,
+    "stock_code": "HIG",
+    "company_name": "The Hartford Insurance Group, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 918,
+    "stock_code": "HUM",
+    "company_name": "Humana Inc.",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 920,
+    "stock_code": "DD",
+    "company_name": "DuPont de Nemours, Inc.",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 921,
+    "stock_code": "WAB",
+    "company_name": "Westinghouse Air Brake Technologies Corporation",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 922,
+    "stock_code": "EQT",
+    "company_name": "EQT Corporation",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 923,
+    "stock_code": "EME",
+    "company_name": "EMCOR Group, Inc.",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 924,
+    "stock_code": "VICI",
+    "company_name": "VICI Properties Inc",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 926,
+    "stock_code": "TRGP",
+    "company_name": "Targa Resources, Inc.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 928,
+    "stock_code": "NRG",
+    "company_name": "NRG Energy, Inc.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 930,
+    "stock_code": "VTR",
+    "company_name": "Ventas, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 931,
+    "stock_code": "STT",
+    "company_name": "State Street Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 932,
+    "stock_code": "ACGL",
+    "company_name": "Arch Capital Group Ltd.",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 933,
+    "stock_code": "RJF",
+    "company_name": "Raymond James Financial, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 934,
+    "stock_code": "LEN",
+    "company_name": "Lennar Corporation",
+    "industry": "Consumer durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 935,
+    "stock_code": "UAL",
+    "company_name": "United Airlines Holdings, Inc.",
+    "industry": "Transportation",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 936,
+    "stock_code": "WTW",
+    "company_name": "Willis Towers Watson Public Limited Company",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 937,
+    "stock_code": "EXR",
+    "company_name": "Extra Space Storage Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 938,
+    "stock_code": "NUE",
+    "company_name": "Nucor Corporation",
+    "industry": "Non-energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 939,
+    "stock_code": "IR",
+    "company_name": "Ingersoll Rand Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 940,
+    "stock_code": "IRM",
+    "company_name": "Iron Mountain, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 941,
+    "stock_code": "HPE",
+    "company_name": "Hewlett Packard Enterprise Company",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 942,
+    "stock_code": "IBKR",
+    "company_name": "Interactive Brokers Group, Inc.",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 943,
+    "stock_code": "ADM",
+    "company_name": "Archer-Daniels-Midland Company",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 945,
+    "stock_code": "TSCO",
+    "company_name": "Tractor Supply Company",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:55:58.461409",
+    "updated_at": "2025-10-27 01:55:58.461409"
+  },
+  {
+    "id": 946,
+    "stock_code": "MTD",
+    "company_name": "Mettler-Toledo International, Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 947,
+    "stock_code": "DTE",
+    "company_name": "DTE Energy Company",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 948,
+    "stock_code": "KEYS",
+    "company_name": "Keysight Technologies Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 949,
+    "stock_code": "BRO",
+    "company_name": "Brown & Brown, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 950,
+    "stock_code": "MTB",
+    "company_name": "M&T Bank Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 951,
+    "stock_code": "K",
+    "company_name": "Kellanova",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 952,
+    "stock_code": "KVUE",
+    "company_name": "Kenvue Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 954,
+    "stock_code": "AWK",
+    "company_name": "American Water Works Company, Inc.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 955,
+    "stock_code": "EFX",
+    "company_name": "Equifax, Inc.",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 957,
+    "stock_code": "WRB",
+    "company_name": "W.R. Berkley Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 958,
+    "stock_code": "ATO",
+    "company_name": "Atmos Energy Corporation",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 959,
+    "stock_code": "FITB",
+    "company_name": "Fifth Third Bancorp",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 960,
+    "stock_code": "AEE",
+    "company_name": "Ameren Corporation",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 961,
+    "stock_code": "ES",
+    "company_name": "Eversource Energy (D/B/A)",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 962,
+    "stock_code": "PPL",
+    "company_name": "PPL Corporation",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 964,
+    "stock_code": "ROL",
+    "company_name": "Rollins, Inc.",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 965,
+    "stock_code": "BR",
+    "company_name": "Broadridge Financial Solutions, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 967,
+    "stock_code": "AVB",
+    "company_name": "AvalonBay Communities, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 968,
+    "stock_code": "SYF",
+    "company_name": "Synchrony Financial",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 969,
+    "stock_code": "FE",
+    "company_name": "FirstEnergy Corp.",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 970,
+    "stock_code": "REG",
+    "company_name": "Regency Centers Corporation",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 971,
+    "stock_code": "VLTO",
+    "company_name": "Veralto Corp",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 972,
+    "stock_code": "FSLR",
+    "company_name": "First Solar, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 973,
+    "stock_code": "HPQ",
+    "company_name": "HP Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 974,
+    "stock_code": "CNP",
+    "company_name": "CenterPoint Energy, Inc (Holding Co)",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 975,
+    "stock_code": "IP",
+    "company_name": "International Paper Company",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 977,
+    "stock_code": "GIS",
+    "company_name": "General Mills, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 978,
+    "stock_code": "HBAN",
+    "company_name": "Huntington Bancshares Incorporated",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 979,
+    "stock_code": "CBOE",
+    "company_name": "Cboe Global Markets, Inc.",
+    "industry": "Finance",
+    "exchange": "CBOE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 980,
+    "stock_code": "FOX",
+    "company_name": "Fox Corporation",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 981,
+    "stock_code": "FOXA",
+    "company_name": "Fox Corporation",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 982,
+    "stock_code": "TDY",
+    "company_name": "Teledyne Technologies Incorporated",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 983,
+    "stock_code": "EXE",
+    "company_name": "Expand Energy Corporation",
+    "industry": "Energy minerals",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 984,
+    "stock_code": "PTC",
+    "company_name": "PTC Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 985,
+    "stock_code": "CINF",
+    "company_name": "Cincinnati Financial Corporation",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 986,
+    "stock_code": "STZ",
+    "company_name": "Constellation Brands, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 987,
+    "stock_code": "LDOS",
+    "company_name": "Leidos Holdings, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 988,
+    "stock_code": "DOV",
+    "company_name": "Dover Corporation",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 989,
+    "stock_code": "EQR",
+    "company_name": "Equity Residential",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 990,
+    "stock_code": "NTRS",
+    "company_name": "Northern Trust Corporation",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 991,
+    "stock_code": "TPR",
+    "company_name": "Tapestry, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 992,
+    "stock_code": "STE",
+    "company_name": "STERIS plc (Ireland)",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 993,
+    "stock_code": "PHM",
+    "company_name": "PulteGroup, Inc.",
+    "industry": "Consumer durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 994,
+    "stock_code": "PPG",
+    "company_name": "PPG Industries, Inc.",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 995,
+    "stock_code": "NTAP",
+    "company_name": "NetApp, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:01.786798",
+    "updated_at": "2025-10-27 01:56:01.786798"
+  },
+  {
+    "id": 996,
+    "stock_code": "LH",
+    "company_name": "Labcorp Holdings Inc.",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 997,
+    "stock_code": "ULTA",
+    "company_name": "Ulta Beauty, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 998,
+    "stock_code": "HUBB",
+    "company_name": "Hubbell Inc",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 999,
+    "stock_code": "WSM",
+    "company_name": "Williams-Sonoma, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1001,
+    "stock_code": "VRSN",
+    "company_name": "VeriSign, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1002,
+    "stock_code": "TROW",
+    "company_name": "T. Rowe Price Group, Inc.",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1003,
+    "stock_code": "JBL",
+    "company_name": "Jabil Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1004,
+    "stock_code": "HAL",
+    "company_name": "Halliburton Company",
+    "industry": "Industrial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1005,
+    "stock_code": "PODD",
+    "company_name": "Insulet Corporation",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1006,
+    "stock_code": "STLD",
+    "company_name": "Steel Dynamics, Inc.",
+    "industry": "Non-energy minerals",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1007,
+    "stock_code": "CFG",
+    "company_name": "Citizens Financial Group, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1008,
+    "stock_code": "DG",
+    "company_name": "Dollar General Corporation",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1009,
+    "stock_code": "SW",
+    "company_name": "Smurfit WestRock plc",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1010,
+    "stock_code": "CMS",
+    "company_name": "CMS Energy Corporation",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1011,
+    "stock_code": "EIX",
+    "company_name": "Edison International",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1013,
+    "stock_code": "TYL",
+    "company_name": "Tyler Technologies, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1015,
+    "stock_code": "RF",
+    "company_name": "Regions Financial Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1016,
+    "stock_code": "DRI",
+    "company_name": "Darden Restaurants, Inc.",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1017,
+    "stock_code": "WST",
+    "company_name": "West Pharmaceutical Services, Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1018,
+    "stock_code": "WAT",
+    "company_name": "Waters Corporation",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1019,
+    "stock_code": "TPL",
+    "company_name": "Texas Pacific Land Corporation",
+    "industry": "Miscellaneous",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1020,
+    "stock_code": "SBAC",
+    "company_name": "SBA Communications Corp. Class A",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1021,
+    "stock_code": "NVR",
+    "company_name": "NVR, Inc.",
+    "industry": "Consumer durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1022,
+    "stock_code": "GPN",
+    "company_name": "Global Payments Inc.",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1023,
+    "stock_code": "DVN",
+    "company_name": "Devon Energy Corporation",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1024,
+    "stock_code": "CHD",
+    "company_name": "Church & Dwight Company, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1025,
+    "stock_code": "L",
+    "company_name": "Loews Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1028,
+    "stock_code": "NI",
+    "company_name": "NiSource Inc",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1029,
+    "stock_code": "ZBH",
+    "company_name": "Zimmer Biomet Holdings, Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1030,
+    "stock_code": "RL",
+    "company_name": "Ralph Lauren Corporation",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1031,
+    "stock_code": "DGX",
+    "company_name": "Quest Diagnostics Incorporated",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1032,
+    "stock_code": "DLTR",
+    "company_name": "Dollar Tree, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1033,
+    "stock_code": "CPAY",
+    "company_name": "Corpay, Inc.",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1034,
+    "stock_code": "BG",
+    "company_name": "Bunge Limited",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1035,
+    "stock_code": "KEY",
+    "company_name": "KeyCorp",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1036,
+    "stock_code": "TRMB",
+    "company_name": "Trimble Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1037,
+    "stock_code": "J",
+    "company_name": "Jacobs Solutions Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1038,
+    "stock_code": "IT",
+    "company_name": "Gartner, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1039,
+    "stock_code": "AMCR",
+    "company_name": "Amcor plc",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1040,
+    "stock_code": "APTV",
+    "company_name": "Aptiv PLC",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1041,
+    "stock_code": "PKG",
+    "company_name": "Packaging Corporation of America",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1042,
+    "stock_code": "GPC",
+    "company_name": "Genuine Parts Company",
+    "industry": "Distribution services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1043,
+    "stock_code": "GDDY",
+    "company_name": "GoDaddy Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1044,
+    "stock_code": "CTRA",
+    "company_name": "Coterra Energy Inc.",
+    "industry": "Energy minerals",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1045,
+    "stock_code": "PNR",
+    "company_name": "Pentair plc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:05.192178",
+    "updated_at": "2025-10-27 01:56:05.192178"
+  },
+  {
+    "id": 1046,
+    "stock_code": "EVRG",
+    "company_name": "Evergy, Inc.",
+    "industry": "Utilities",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1047,
+    "stock_code": "MKC",
+    "company_name": "McCormick & Company, Incorporated",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1048,
+    "stock_code": "TSN",
+    "company_name": "Tyson Foods, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1049,
+    "stock_code": "SNA",
+    "company_name": "Snap-On Incorporated",
+    "industry": "Consumer durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1050,
+    "stock_code": "INCY",
+    "company_name": "Incyte Corporation",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1051,
+    "stock_code": "PSKY",
+    "company_name": "Paramount Skydance Corporation",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1052,
+    "stock_code": "PFG",
+    "company_name": "Principal Financial Group Inc",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1053,
+    "stock_code": "LNT",
+    "company_name": "Alliant Energy Corporation",
+    "industry": "Utilities",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1054,
+    "stock_code": "INVH",
+    "company_name": "Invitation Homes, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1055,
+    "stock_code": "DOW",
+    "company_name": "Dow Inc.",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1056,
+    "stock_code": "BBY",
+    "company_name": "Best Buy Co., Inc.",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1057,
+    "stock_code": "LII",
+    "company_name": "Lennox International, Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1058,
+    "stock_code": "WY",
+    "company_name": "Weyerhaeuser Company",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1059,
+    "stock_code": "FFIV",
+    "company_name": "F5, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1060,
+    "stock_code": "ESS",
+    "company_name": "Essex Property Trust, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1061,
+    "stock_code": "IFF",
+    "company_name": "International Flavors & Fragrances, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1062,
+    "stock_code": "GEN",
+    "company_name": "Gen Digital Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1063,
+    "stock_code": "FTV",
+    "company_name": "Fortive Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1064,
+    "stock_code": "CNC",
+    "company_name": "Centene Corporation",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1065,
+    "stock_code": "LUV",
+    "company_name": "Southwest Airlines Company",
+    "industry": "Transportation",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1066,
+    "stock_code": "HOLX",
+    "company_name": "Hologic, Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1067,
+    "stock_code": "EXPD",
+    "company_name": "Expeditors International of Washington, Inc.",
+    "industry": "Transportation",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1068,
+    "stock_code": "JBHT",
+    "company_name": "J.B. Hunt Transport Services, Inc.",
+    "industry": "Transportation",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1069,
+    "stock_code": "ZBRA",
+    "company_name": "Zebra Technologies Corporation",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1070,
+    "stock_code": "MAA",
+    "company_name": "Mid-America Apartment Communities, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1071,
+    "stock_code": "NWS",
+    "company_name": "News Corporation",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1072,
+    "stock_code": "NWSA",
+    "company_name": "News Corporation",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1073,
+    "stock_code": "LYB",
+    "company_name": "LyondellBasell Industries NV",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1074,
+    "stock_code": "OMC",
+    "company_name": "Omnicom Group Inc.",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1075,
+    "stock_code": "KIM",
+    "company_name": "Kimco Realty Corporation",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1076,
+    "stock_code": "ERIE",
+    "company_name": "Erie Indemnity Company",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1077,
+    "stock_code": "CHRW",
+    "company_name": "C.H. Robinson Worldwide, Inc.",
+    "industry": "Transportation",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1078,
+    "stock_code": "CPT",
+    "company_name": "Camden Property Trust",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1079,
+    "stock_code": "EG",
+    "company_name": "Everest Group, Ltd.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1080,
+    "stock_code": "COO",
+    "company_name": "The Cooper Companies, Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1081,
+    "stock_code": "ALLE",
+    "company_name": "Allegion plc",
+    "industry": "Consumer durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1082,
+    "stock_code": "TXT",
+    "company_name": "Textron Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1083,
+    "stock_code": "MAS",
+    "company_name": "Masco Corporation",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1084,
+    "stock_code": "AVY",
+    "company_name": "Avery Dennison Corporation",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1085,
+    "stock_code": "CLX",
+    "company_name": "Clorox Company (The)",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1086,
+    "stock_code": "DPZ",
+    "company_name": "Domino's Pizza Inc",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1087,
+    "stock_code": "CF",
+    "company_name": "CF Industries Holdings, Inc.",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1088,
+    "stock_code": "BLDR",
+    "company_name": "Builders FirstSource, Inc.",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1089,
+    "stock_code": "BALL",
+    "company_name": "Ball Corporation",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1090,
+    "stock_code": "UHS",
+    "company_name": "Universal Health Services, Inc.",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1091,
+    "stock_code": "ARE",
+    "company_name": "Alexandria Real Estate Equities, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1092,
+    "stock_code": "DOC",
+    "company_name": "Healthpeak Properties, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1093,
+    "stock_code": "NDSN",
+    "company_name": "Nordson Corporation",
+    "industry": "Producer manufacturing",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1094,
+    "stock_code": "BF.B",
+    "company_name": "Brown Forman Inc",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1095,
+    "stock_code": "HRL",
+    "company_name": "Hormel Foods Corporation",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:08.534945",
+    "updated_at": "2025-10-27 01:56:08.534945"
+  },
+  {
+    "id": 1096,
+    "stock_code": "WYNN",
+    "company_name": "Wynn Resorts, Limited",
+    "industry": "Consumer services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1097,
+    "stock_code": "DECK",
+    "company_name": "Deckers Outdoor Corporation",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1098,
+    "stock_code": "IEX",
+    "company_name": "IDEX Corporation",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1099,
+    "stock_code": "ALB",
+    "company_name": "Albemarle Corporation",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1100,
+    "stock_code": "SOLV",
+    "company_name": "Solventum Corporation",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1101,
+    "stock_code": "VTRS",
+    "company_name": "Viatris Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1102,
+    "stock_code": "UDR",
+    "company_name": "UDR, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1103,
+    "stock_code": "BEN",
+    "company_name": "Franklin Resources, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1104,
+    "stock_code": "BAX",
+    "company_name": "Baxter International Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1105,
+    "stock_code": "HII",
+    "company_name": "Huntington Ingalls Industries, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1106,
+    "stock_code": "BXP",
+    "company_name": "BXP Inc",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1107,
+    "stock_code": "PAYC",
+    "company_name": "Paycom Software, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1108,
+    "stock_code": "RVTY",
+    "company_name": "Revvity, Inc.",
+    "industry": "Health technology",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1109,
+    "stock_code": "HST",
+    "company_name": "Host Hotels & Resorts, Inc.",
+    "industry": "Finance",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1110,
+    "stock_code": "JKHY",
+    "company_name": "Jack Henry & Associates, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1111,
+    "stock_code": "GNRC",
+    "company_name": "Generac Holdings Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1112,
+    "stock_code": "PNW",
+    "company_name": "Pinnacle West Capital Corporation",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1113,
+    "stock_code": "SWKS",
+    "company_name": "Skyworks Solutions, Inc.",
+    "industry": "Electronic technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1114,
+    "stock_code": "POOL",
+    "company_name": "Pool Corporation",
+    "industry": "Distribution services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1115,
+    "stock_code": "SJM",
+    "company_name": "The J.M. Smucker Company",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1116,
+    "stock_code": "SWK",
+    "company_name": "Stanley Black & Decker, Inc.",
+    "industry": "Consumer durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1117,
+    "stock_code": "GL",
+    "company_name": "Globe Life Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1118,
+    "stock_code": "DAY",
+    "company_name": "Dayforce, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1119,
+    "stock_code": "AKAM",
+    "company_name": "Akamai Technologies, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1120,
+    "stock_code": "HAS",
+    "company_name": "Hasbro, Inc.",
+    "industry": "Consumer durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1121,
+    "stock_code": "AIZ",
+    "company_name": "Assurant, Inc.",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1122,
+    "stock_code": "FDS",
+    "company_name": "FactSet Research Systems Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1123,
+    "stock_code": "NCLH",
+    "company_name": "Norwegian Cruise Line Holdings Ltd.",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1124,
+    "stock_code": "MRNA",
+    "company_name": "Moderna, Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1125,
+    "stock_code": "AES",
+    "company_name": "The AES Corporation",
+    "industry": "Utilities",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1126,
+    "stock_code": "TECH",
+    "company_name": "Bio-Techne Corp",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1127,
+    "stock_code": "IVZ",
+    "company_name": "Invesco Ltd",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1128,
+    "stock_code": "IPG",
+    "company_name": "Interpublic Group of Companies, Inc. (The)",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1129,
+    "stock_code": "ALGN",
+    "company_name": "Align Technology, Inc.",
+    "industry": "Health technology",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1130,
+    "stock_code": "CRL",
+    "company_name": "Charles River Laboratories International, Inc.",
+    "industry": "Commercial services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1131,
+    "stock_code": "AOS",
+    "company_name": "A.O. Smith Corporation",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1132,
+    "stock_code": "MOS",
+    "company_name": "Mosaic Company (The)",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1133,
+    "stock_code": "LW",
+    "company_name": "Lamb Weston Holdings, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1134,
+    "stock_code": "DVA",
+    "company_name": "DaVita Inc.",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1135,
+    "stock_code": "CPB",
+    "company_name": "The Campbell's Company",
+    "industry": "Consumer non-durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1136,
+    "stock_code": "TAP",
+    "company_name": "Molson Coors Beverage Company",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1137,
+    "stock_code": "MGM",
+    "company_name": "MGM Resorts International",
+    "industry": "Consumer services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1138,
+    "stock_code": "EPAM",
+    "company_name": "EPAM Systems, Inc.",
+    "industry": "Technology services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1139,
+    "stock_code": "FRT",
+    "company_name": "Federal Realty Investment Trust",
+    "industry": "Finance",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1140,
+    "stock_code": "CAG",
+    "company_name": "ConAgra Brands, Inc.",
+    "industry": "Consumer non-durables",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1141,
+    "stock_code": "APA",
+    "company_name": "APA Corporation",
+    "industry": "Energy minerals",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1142,
+    "stock_code": "MOH",
+    "company_name": "Molina Healthcare Inc",
+    "industry": "Health services",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1143,
+    "stock_code": "LKQ",
+    "company_name": "LKQ Corporation",
+    "industry": "Consumer durables",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1144,
+    "stock_code": "MTCH",
+    "company_name": "Match Group, Inc.",
+    "industry": "Technology services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1145,
+    "stock_code": "HSIC",
+    "company_name": "Henry Schein, Inc.",
+    "industry": "Distribution services",
+    "exchange": "NASDAQ",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:11.865242",
+    "updated_at": "2025-10-27 01:56:11.865242"
+  },
+  {
+    "id": 1146,
+    "stock_code": "MHK",
+    "company_name": "Mohawk Industries, Inc.",
+    "industry": "Producer manufacturing",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:15.194662",
+    "updated_at": "2025-10-27 01:56:15.194662"
+  },
+  {
+    "id": 1147,
+    "stock_code": "EMN",
+    "company_name": "Eastman Chemical Company",
+    "industry": "Process industries",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:15.194662",
+    "updated_at": "2025-10-27 01:56:15.194662"
+  },
+  {
+    "id": 1148,
+    "stock_code": "KMX",
+    "company_name": "CarMax Inc",
+    "industry": "Retail trade",
+    "exchange": "NYSE",
+    "is_active": true,
+    "created_at": "2025-10-27 01:56:15.194662",
+    "updated_at": "2025-10-27 01:56:15.194662"
+  }
+]

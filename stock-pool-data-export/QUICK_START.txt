@@ -1,0 +1,108 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║          股票池数据快速导入指南 - Quick Start Guide             ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+📦 数据统计
+───────────────────────────────────────────────────────────────────
+  Stock Pool (股票池):        531 条记录
+  Collection Lists (采集列表): 255 条记录 (3个列表)
+  导出时间:                    2025-11-04 19:51:21
+
+🚀 快速开始（3步完成）
+───────────────────────────────────────────────────────────────────
+
+步骤 1: 解压数据包
+  $ tar -xzf stock-pool-data-export.tar.gz
+  $ cd webhook_migration
+
+步骤 2: 设置数据库环境变量（如果未设置）
+  $ export DATABASE_URL="postgresql://user:pass@host:5432/dbname"
+
+步骤 3: 运行快速导入脚本
+  $ python quick_import.py
+
+  脚本会自动：
+    ✅ 创建表结构 (stock_pool + 索引)
+    ✅ 导入 531 条股票池数据
+    ✅ 处理重复数据 (自动更新)
+    ✅ 显示导入统计和验证结果
+
+───────────────────────────────────────────────────────────────────
+
+📊 验证导入结果
+  $ psql $DATABASE_URL -c "SELECT COUNT(*) FROM stock_pool;"
+  
+  预期结果: 531
+
+───────────────────────────────────────────────────────────────────
+
+📖 其他导入方式
+
+  方式A: 使用 SQL 脚本
+    $ psql $DATABASE_URL -f stock_pool_import.sql
+
+  方式B: 使用 Python 程序
+    查看 STOCK_POOL_DATA_README.md 中的代码示例
+
+  方式C: 手动导入 CSV
+    使用 pgAdmin 或其他数据库工具导入 stock_pool_export.csv
+
+───────────────────────────────────────────────────────────────────
+
+📁 文件说明
+
+  SQL 脚本 (推荐用于生产环境):
+    • stock_pool_import.sql               (199 KB, 531条数据)
+    • collection_list_stocks_import.sql   (67 KB, 255条数据)
+
+  JSON 数据 (推荐用于程序处理):
+    • stock_pool_export.json              (142 KB)
+    • collection_list_stocks_export.json  (47 KB)
+    • collection_lists_grouped.json       (29 KB, 按list_id分组)
+
+  CSV 数据 (推荐用于查看):
+    • stock_pool_export.csv               (59 KB, Excel可打开)
+    • collection_list_stocks_export.csv   (18 KB)
+
+  工具脚本:
+    • quick_import.py                     (快速导入脚本)
+
+  文档:
+    • DATA_OVERVIEW.md                    (数据概览)
+    • STOCK_POOL_DATA_README.md          (详细使用说明)
+    • QUICK_START.txt                     (本文件)
+
+───────────────────────────────────────────────────────────────────
+
+💡 在 Webhook 项目中使用示例
+
+  验证信号股票:
+    SELECT 1 FROM stock_pool 
+    WHERE stock_code = 'AAPL' AND is_active = true;
+
+  获取所有科技股:
+    SELECT stock_code, company_name FROM stock_pool 
+    WHERE industry LIKE '%Technology%' AND is_active = true;
+
+  获取 NASDAQ 股票:
+    SELECT stock_code FROM stock_pool 
+    WHERE exchange = 'NASDAQ' AND is_active = true;
+
+───────────────────────────────────────────────────────────────────
+
+⚠️  重要提示
+  • 所有文件使用 UTF-8 编码，支持中文
+  • SQL 脚本使用 ON CONFLICT DO UPDATE 自动处理重复数据
+  • 导入后请验证记录数: SELECT COUNT(*) FROM stock_pool;
+
+───────────────────────────────────────────────────────────────────
+
+📞 需要帮助?
+  查看详细文档: 
+    • DATA_OVERVIEW.md              - 数据详细分析
+    • STOCK_POOL_DATA_README.md    - 完整使用说明
+
+───────────────────────────────────────────────────────────────────
+
+✅ 准备就绪！开始导入吧！
+
