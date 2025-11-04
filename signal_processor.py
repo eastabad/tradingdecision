@@ -554,11 +554,36 @@ class SignalProcessor:
             logger.info("📊 阶段1：当前级别ABC评分")
             logger.info(f"📥 采集 {full_symbol} 的 {source_timeframe} 分钟数据（当前级别）...")
             
-            # 采集当前级别数据
+            # 采集当前级别数据（最多3次URL重试）
             current_tf_data = await self._collect_htf_data(full_symbol, source_timeframe)
             
             if not current_tf_data:
-                raise Exception(f"无法采集 {full_symbol} 的 {source_timeframe} 分钟数据")
+                # 3次URL重试都失败，只发Discord通知，不转发到API
+                decision = 'data_collection_failed'
+                reason = f'数据采集失败（3次URL重试后）：无法采集 {full_symbol} 的 {source_timeframe} 分钟数据'
+                logger.error(f"❌ {reason}")
+                
+                self._save_filter_result(signal_id, decision, reason, {
+                    'failed_stage': 'current_tf_collection',
+                    'symbol': full_symbol,
+                    'timeframe': source_timeframe,
+                    'retry_attempts': 3
+                })
+                
+                # 发送Discord通知（不转发到API）
+                await self._send_discord_notification(signal_id, signal_data, {
+                    'decision': decision,
+                    'reason': reason,
+                    'analysis': {
+                        'failed_stage': 'current_tf_collection',
+                        'retry_attempts': 3
+                    }
+                })
+                
+                self._update_signal_status(signal_id, 'completed')
+                logger.info(f"⚠️ 信号 {signal_id} 处理完成（数据采集失败，仅通知）")
+                logger.info("=" * 80)
+                return
             
             logger.info(f"✅ 采集到 {len(current_tf_data)} 个指标数据")
             
@@ -587,11 +612,47 @@ class SignalProcessor:
             
             logger.info(f"📥 采集 {full_symbol} 的 {higher_timeframe} 分钟数据（HTF）...")
             
-            # 采集HTF数据
+            # 采集HTF数据（最多3次URL重试）
             htf_data = await self._collect_htf_data(full_symbol, higher_timeframe)
             
             if not htf_data:
-                raise Exception(f"无法采集 {full_symbol} 的 {higher_timeframe} 分钟数据")
+                # 3次URL重试都失败，只发Discord通知，不转发到API
+                decision = 'data_collection_failed'
+                reason = f'数据采集失败（3次URL重试后）：无法采集 {full_symbol} 的 {higher_timeframe} 分钟HTF数据'
+                logger.error(f"❌ {reason}")
+                
+                # 保存当前级别的数据快照（至少第一阶段成功了）
+                self._save_htf_snapshot(signal_id, {
+                    'current_tf': current_tf_data,
+                    'htf': None
+                })
+                self._update_htf_timeframe(signal_id, higher_timeframe)
+                
+                self._save_filter_result(signal_id, decision, reason, {
+                    'failed_stage': 'htf_collection',
+                    'symbol': full_symbol,
+                    'timeframe': higher_timeframe,
+                    'retry_attempts': 3,
+                    'current_tf_rating': abc_rating,
+                    'current_tf_score': abc_score
+                })
+                
+                # 发送Discord通知（不转发到API）
+                await self._send_discord_notification(signal_id, signal_data, {
+                    'decision': decision,
+                    'reason': reason,
+                    'analysis': {
+                        'failed_stage': 'htf_collection',
+                        'retry_attempts': 3,
+                        'current_tf_rating': abc_rating,
+                        'current_tf_score': abc_score
+                    }
+                })
+                
+                self._update_signal_status(signal_id, 'completed')
+                logger.info(f"⚠️ 信号 {signal_id} 处理完成（HTF数据采集失败，仅通知）")
+                logger.info("=" * 80)
+                return
             
             logger.info(f"✅ 采集到 {len(htf_data)} 个HTF指标数据")
             
@@ -696,7 +757,7 @@ class SignalProcessor:
             tried_chart_ids = []
         
         max_url_attempts = 3  # 最多尝试3个不同的URL
-        timeout_seconds = 45
+        timeout_seconds = 60  # 进程执行超时（从45秒改为60秒）
         
         # 检查是否已达到最大URL尝试次数
         if len(tried_chart_ids) >= max_url_attempts:
@@ -745,16 +806,16 @@ class SignalProcessor:
                 full_symbol,      # args[1] - symbol
                 normalized_tf,    # args[2] - timeframe (标准化后的数字格式)
                 chart_id,         # args[3] - chartId（从URL池轮询）
-                '15',             # args[4] - duration (实时信号：15秒快速响应)
+                '20',             # args[4] - duration (实时信号：20秒数据收集)
                 '@TDindicator ABAD'  # args[5] - indicatorFilter
             ]
             
-            logger.info(f"💻 执行命令: node tradingview_scraper.js ... {full_symbol} {timeframe} {chart_id} 15 @TDindicator_ABAD")
+            logger.info(f"💻 执行命令: node tradingview_scraper.js ... {full_symbol} {timeframe} {chart_id} 20 @TDindicator_ABAD")
             logger.info(f"⏱️ 超时设置: {timeout_seconds}秒")
             
             start_time = time.time()
             
-            # 执行采集脚本（超时45秒）
+            # 执行采集脚本（超时60秒）
             result = subprocess.run(
                 cmd,
                 capture_output=True,
