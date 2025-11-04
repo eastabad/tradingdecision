@@ -383,8 +383,35 @@ class IntelligentFilter:
         main_trend_normalized = main_trend_raw / self.MAX_MAIN_TREND
         main_trend_weighted = main_trend_normalized * self.WEIGHT_MAIN_TREND
         
-        # 2. Wave动能分 (40%)
-        wave_raw = indicator_data.get('Final_WAVEScore', 0)
+        # 2. Wave动能分 (40%) - 新的加权计算方案C
+        # 提取5个Wave指标
+        wavematrixtrend = indicator_data.get('Wavematrixtrend', 0)
+        momentum_state = indicator_data.get('Momentum State', 0)  # 可能有空格
+        if momentum_state == 0:
+            momentum_state = indicator_data.get('MomentumState', 0)  # 也尝试无空格版本
+        tsimastatus = indicator_data.get('TSIMASTATUS', 0)
+        tsiha = indicator_data.get('TSIHA', 0)
+        rsiha = indicator_data.get('RSIHA', 0)
+        
+        # 方案C加权公式：60%稳定指标 + 40%其他指标
+        # Wavematrixtrend × 1.2 (24%) + Momentum_State × 1.2 (24%) + 
+        # TSIMASTATUS × 1.2 (24%) + TSIHA × 0.7 (14%) + RSIHA × 0.7 (14%)
+        wave_raw_calculated = (
+            wavematrixtrend * 1.2 +      # 24% 权重
+            momentum_state * 1.2 +       # 24% 权重
+            tsimastatus * 1.2 +          # 24% 权重
+            tsiha * 0.7 +                # 14% 权重
+            rsiha * 0.7                  # 14% 权重
+        )
+        
+        # 限制范围到 -5 到 +5（理论范围 -7.4到+7.4）
+        wave_raw = max(-5.0, min(5.0, wave_raw_calculated))
+        
+        logger.info(f"   Wave指标原始值: Wavematrixtrend={wavematrixtrend}, MomentumState={momentum_state}, "
+                   f"TSIMASTATUS={tsimastatus}, TSIHA={tsiha}, RSIHA={rsiha}")
+        logger.info(f"   Wave加权计算: ({wavematrixtrend}×1.2) + ({momentum_state}×1.2) + "
+                   f"({tsimastatus}×1.2) + ({tsiha}×0.7) + ({rsiha}×0.7) = {wave_raw_calculated:.2f} → 限制到{wave_raw:.2f}")
+        
         wave_normalized = wave_raw / self.MAX_WAVE
         wave_weighted = wave_normalized * self.WEIGHT_WAVE
         
@@ -403,6 +430,15 @@ class IntelligentFilter:
             "main_trend_normalized": round(main_trend_normalized, 4),
             "main_trend_weighted": round(main_trend_weighted, 4),
             "wave_raw": wave_raw,
+            "wave_components": {
+                "wavematrixtrend": wavematrixtrend,
+                "momentum_state": momentum_state,
+                "tsimastatus": tsimastatus,
+                "tsiha": tsiha,
+                "rsiha": rsiha,
+                "calculated": round(wave_raw_calculated, 4),
+                "limited": round(wave_raw, 4)
+            },
             "wave_normalized": round(wave_normalized, 4),
             "wave_weighted": round(wave_weighted, 4),
             "structural_raw": structural_raw,
