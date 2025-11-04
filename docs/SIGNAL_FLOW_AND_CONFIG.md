@@ -14,9 +14,15 @@
 
 #### 配置参数
 - **最大重试次数**：3次（使用3个不同的Chart URL）
-- **URL池大小**：10个URL（从chart_urls.json加载）
+- **URL池大小**：5个URL（从chart_urls.json加载）
 - **轮询方式**：Round-Robin（顺序轮换）
 - **线程安全**：ChartURLPool单例模式
+
+#### URL池配置
+文件位置：`chart_urls.json`
+- 当前配置：5个TradingView图表URL
+- 每次数据采集最多尝试3个URL（由max_url_attempts控制）
+- 池中有5个URL足够支持3次重试 + 轮换使用
 
 #### 失败场景处理
 系统会在以下情况自动切换URL重试：
