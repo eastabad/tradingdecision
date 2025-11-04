@@ -417,6 +417,119 @@ async def get_signal_detail(signal_id: int):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.get("/test-collection", response_class=HTMLResponse)
+async def test_collection_page(request: Request):
+    """数据采集测试页面"""
+    with open('chart_urls.json', 'r') as f:
+        chart_config = json.load(f)
+    
+    return templates.TemplateResponse("test_collection.html", {
+        "request": request,
+        "chart_urls": chart_config.get('urls', [])
+    })
+
+
+@app.post("/api/test-collection")
+async def test_collection_api(request: Request):
+    """
+    测试TradingView数据采集
+    用于验证会话和Chart URL是否可用
+    """
+    import subprocess
+    import time
+    
+    try:
+        payload = await request.json()
+        symbol = payload.get('symbol', '').strip()
+        timeframe = payload.get('timeframe', '15')
+        chart_url = payload.get('chart_url', '').strip()
+        
+        if not symbol or not chart_url:
+            return JSONResponse({
+                "success": False,
+                "error": "股票代码和Chart URL不能为空"
+            })
+        
+        logger.info(f"🧪 测试数据采集: {symbol} @ {timeframe}分钟, URL: {chart_url}")
+        
+        session_id = os.getenv('TRADINGVIEW_SESSION_ID', '')
+        sessionid_sign = os.getenv('TRADINGVIEW_SESSIONID_SIGN', '')
+        
+        if not session_id or not sessionid_sign:
+            return JSONResponse({
+                "success": False,
+                "error": "TradingView会话凭证未配置，请检查环境变量 TRADINGVIEW_SESSION_ID 和 TRADINGVIEW_SESSIONID_SIGN"
+            })
+        
+        start_time = time.time()
+        
+        cmd = [
+            'node',
+            'tradingview_scraper.js',
+            symbol,
+            str(timeframe),
+            chart_url,
+            session_id,
+            sessionid_sign
+        ]
+        
+        logger.info(f"📡 执行采集命令: {' '.join(cmd[:3])} ...")
+        
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=60,
+            cwd=os.getcwd()
+        )
+        
+        elapsed = time.time() - start_time
+        
+        if result.returncode != 0:
+            error_msg = result.stderr.strip() if result.stderr else "未知错误"
+            logger.error(f"❌ 数据采集失败: {error_msg}")
+            return JSONResponse({
+                "success": False,
+                "error": f"采集失败: {error_msg}",
+                "elapsed": elapsed
+            })
+        
+        try:
+            output_lines = result.stdout.strip().split('\n')
+            last_line = output_lines[-1] if output_lines else '{}'
+            data = json.loads(last_line)
+            
+            logger.info(f"✅ 数据采集成功: {len(data)} 个指标, 耗时 {elapsed:.2f}秒")
+            
+            return JSONResponse({
+                "success": True,
+                "data": data,
+                "elapsed": elapsed,
+                "indicator_count": len(data)
+            })
+            
+        except json.JSONDecodeError as e:
+            logger.error(f"❌ 解析采集结果失败: {e}")
+            return JSONResponse({
+                "success": False,
+                "error": f"数据解析失败: {str(e)}",
+                "elapsed": elapsed
+            })
+        
+    except subprocess.TimeoutExpired:
+        logger.error("❌ 数据采集超时（60秒）")
+        return JSONResponse({
+            "success": False,
+            "error": "采集超时，请检查网络连接或TradingView会话"
+        })
+    except Exception as e:
+        logger.error(f"❌ 测试采集失败: {e}")
+        return JSONResponse({
+            "success": False,
+            "error": str(e)
+        })
+
+
 @app.get("/health")
 async def health_check():
     """健康检查"""
