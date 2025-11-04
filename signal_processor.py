@@ -211,7 +211,16 @@ class SignalProcessor:
         logger.info("🔍 HTF方向验证（阶段2 - 使用规则表）")
         logger.info("=" * 60)
         
-        logger.info(f"📊 信号方向: {signal_direction}")
+        # 映射信号方向到规则方向 (buy→long, sell→short)
+        direction_mapping = {
+            'buy': 'long',
+            'sell': 'short',
+            'long': 'long',
+            'short': 'short'
+        }
+        
+        filter_direction = direction_mapping.get(signal_direction.lower(), signal_direction.lower())
+        logger.info(f"📊 信号方向: {signal_direction} → 规则方向: {filter_direction}")
         
         # 从数据库获取规则
         conn = self._get_db_connection()
@@ -220,19 +229,19 @@ class SignalProcessor:
         try:
             # 获取与信号方向匹配的所有活跃规则
             cursor.execute("""
-                SELECT name, conditions, pass_level, description
+                SELECT name, conditions, result, description
                 FROM filter_rules
                 WHERE direction = %s AND is_active = true
                 ORDER BY 
-                    CASE pass_level
-                        WHEN 'strong_pass' THEN 1
+                    CASE result
+                        WHEN 'strongpass' THEN 1
                         WHEN 'pass' THEN 2
                         ELSE 3
                     END
-            """, (signal_direction,))
+            """, (filter_direction,))
             
             rules = cursor.fetchall()
-            logger.info(f"📋 找到 {len(rules)} 条{signal_direction}规则")
+            logger.info(f"📋 找到 {len(rules)} 条{filter_direction}规则")
             
             if not rules:
                 logger.warning(f"⚠️ 未找到{signal_direction}方向的规则")
@@ -242,8 +251,8 @@ class SignalProcessor:
                     'matched_rule': None
                 }
             
-            # 按优先级（strong_pass > pass）检查每条规则
-            for name, conditions_json, pass_level, description in rules:
+            # 按优先级（strongpass > pass）检查每条规则
+            for name, conditions_json, result_level, description in rules:
                 # conditions_json可能已经是list类型（psycopg2自动解析JSON）
                 if isinstance(conditions_json, str):
                     import json
@@ -251,7 +260,7 @@ class SignalProcessor:
                 else:
                     conditions = conditions_json
                 
-                logger.info(f"   检查规则: {name} ({pass_level}) - {len(conditions)}个条件")
+                logger.info(f"   检查规则: {name} ({result_level}) - {len(conditions)}个条件")
                 
                 # 检查所有条件是否满足
                 all_conditions_met = True
@@ -279,7 +288,7 @@ class SignalProcessor:
                 
                 if all_conditions_met:
                     # 找到匹配的规则
-                    decision = 'strongpass' if pass_level == 'strong_pass' else 'pass'
+                    decision = result_level
                     reason = f"匹配规则'{name}' ({description or ''})"
                     logger.info(f"   ✅ 规则匹配成功: {name} → {decision}")
                     logger.info("=" * 60)
@@ -937,9 +946,9 @@ class SignalProcessor:
             cursor.execute("""
                 UPDATE signal_events 
                 SET final_decision = %s, 
-                    decision_reason = %s,
+                    decision_reason = %s
                 WHERE id = %s
-            """, (decision, reason, datetime.utcnow(), signal_id))
+            """, (decision, reason, signal_id))
             
             # 保存关键指标到signal_metrics表
             for key, value in analysis.get('indicators', {}).items():
