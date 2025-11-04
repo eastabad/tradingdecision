@@ -14,6 +14,7 @@
                 <li><a href="/signals" {% if request.url.path == '/signals' or request.url.path == '/' %}class="active"{% endif %}>📊 信号列表</a></li>
                 <li><a href="/rating-rules" {% if request.url.path == '/rating-rules' %}class="active"{% endif %}>⭐ ABC评级</a></li>
                 <li><a href="/rules" {% if request.url.path == '/rules' %}class="active"{% endif %}>🔍 HTF规则</a></li>
+                <li><a href="/manual-test" {% if request.url.path == '/manual-test' %}class="active"{% endif %}>🎯 手动测试</a></li>
                 <li><a href="/test-collection" {% if request.url.path == '/test-collection' %}class="active"{% endif %}>🧪 数据测试</a></li>
             </ul>
         </div>

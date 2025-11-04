@@ -22,6 +22,7 @@ import psycopg2
 from psycopg2.extras import Json, RealDictCursor
 
 from signal_processor import SignalProcessor
+from signal_pre_filter import pre_filter_signal, PreFilterDecision
 
 logging.basicConfig(
     level=logging.INFO,
@@ -539,6 +540,261 @@ async def test_collection_api(request: Request):
         return JSONResponse({
             "success": False,
             "error": str(e)
+        })
+
+
+@app.get("/manual-test", response_class=HTMLResponse)
+async def manual_test_page(request: Request):
+    """手动信号模拟测试页面"""
+    return templates.TemplateResponse("manual_test.html", {
+        "request": request
+    })
+
+
+@app.post("/api/manual-test")
+async def manual_test_api(request: Request):
+    """
+    手动信号模拟测试API
+    模拟完整的信号过滤流程并返回结果
+    """
+    import time
+    
+    try:
+        payload = await request.json()
+        ticker = payload.get('ticker', '').strip().upper()
+        action = payload.get('action', 'long').lower()
+        reference_price = payload.get('reference_price', 0)
+        timeframe = payload.get('timeframe', '15')
+        indicator_filter = payload.get('indicator_filter', '@TDindicator ABAD').strip()
+        
+        if not ticker or not reference_price:
+            return JSONResponse({
+                "success": False,
+                "error": "股票代码和参考价格不能为空"
+            })
+        
+        logger.info(f"🎯 手动测试信号: {ticker} {action} @ ${reference_price}, 时间框架: {timeframe}分钟")
+        
+        # 构造模拟信号数据
+        signal_data = {
+            'ticker': ticker,
+            'action': action,
+            'direction': action,
+            'timeframe': timeframe,
+            'price': reference_price,
+            'referencePrice': reference_price,
+            'indicator': '@TDindicator ABAD',
+            'timestamp': datetime.now().isoformat()
+        }
+        
+        start_time = time.time()
+        
+        # 使用SignalProcessor处理信号（但不保存到数据库，不转发）
+        processor = SignalProcessor()
+        
+        result_data = {
+            'symbol': ticker,
+            'action': action,
+            'reference_price': reference_price,
+            'timeframe': timeframe,
+            'final_decision': 'UNKNOWN',
+            'will_forward': False,
+            'total_time': 0
+        }
+        
+        # 第一层：预过滤
+        logger.info("🔍 第一层：预过滤")
+        pre_filter_decision, pre_filter_reason, pre_filter_analysis = pre_filter_signal(signal_data)
+        
+        result_data['pre_filter'] = {
+            'decision': pre_filter_decision.name,
+            'reason': pre_filter_reason,
+            'analysis': pre_filter_analysis
+        }
+        
+        if pre_filter_decision == PreFilterDecision.REJECT:
+            result_data['final_decision'] = 'REJECT'
+            result_data['will_forward'] = False
+            result_data['total_time'] = round(time.time() - start_time, 2)
+            
+            return JSONResponse({
+                "success": True,
+                "data": result_data
+            })
+        
+        # 第二层：ABC评分（当前级别）
+        logger.info("⭐ 第二层：ABC评分")
+        
+        # 从股票池获取交易所
+        pool_exchange = processor._get_exchange_from_pool(ticker)
+        webhook_exchange = signal_data.get('exchange', '')
+        
+        if ':' in ticker:
+            full_symbol = ticker
+        elif pool_exchange:
+            full_symbol = f"{pool_exchange}:{ticker}"
+        elif webhook_exchange:
+            full_symbol = f"{webhook_exchange}:{ticker}"
+        else:
+            full_symbol = f"NASDAQ:{ticker}"
+        
+        logger.info(f"📊 使用symbol: {full_symbol}")
+        
+        # 采集当前级别数据
+        abc_start = time.time()
+        source_data = await processor._collect_htf_data(full_symbol, timeframe)
+        abc_time = round(time.time() - abc_start, 2)
+        
+        if not source_data:
+            result_data['abc_rating'] = {
+                'decision': 'ERROR',
+                'reason': '当前级别数据采集失败',
+                'collection_time': abc_time
+            }
+            result_data['final_decision'] = 'REJECT'
+            result_data['will_forward'] = False
+            result_data['total_time'] = round(time.time() - start_time, 2)
+            
+            return JSONResponse({
+                "success": True,
+                "data": result_data
+            })
+        
+        # 评估ABC评分
+        intelligent_filter = processor.intelligent_filter
+        is_passed, abc_grade, abc_reason = intelligent_filter.filter_signal(
+            direction=action,
+            indicator_data=source_data,
+            reference_price=reference_price
+        )
+        
+        # 解析评级和决策
+        if abc_grade in ['A+', 'A']:
+            abc_decision = 'STRONGPASS'
+            a_count = 2
+            b_count = 0
+            c_count = 0
+        elif abc_grade == 'B':
+            abc_decision = 'PASS'
+            a_count = 0
+            b_count = 2
+            c_count = 0
+        else:  # C
+            abc_decision = 'REJECT'
+            a_count = 0
+            b_count = 0
+            c_count = 2
+        
+        abc_analysis = {
+            'a_count': a_count,
+            'b_count': b_count,
+            'c_count': c_count
+        }
+        
+        result_data['abc_rating'] = {
+            'decision': abc_decision,
+            'reason': abc_reason,
+            'a_count': abc_analysis.get('a_count', 0),
+            'b_count': abc_analysis.get('b_count', 0),
+            'c_count': abc_analysis.get('c_count', 0),
+            'indicator_count': len(source_data) if source_data else 0,
+            'plot_count': len(source_data) if source_data else 0,
+            'collection_time': abc_time
+        }
+        
+        if abc_decision == 'REJECT':
+            result_data['final_decision'] = 'REJECT'
+            result_data['will_forward'] = False
+            result_data['total_time'] = round(time.time() - start_time, 2)
+            
+            return JSONResponse({
+                "success": True,
+                "data": result_data
+            })
+        
+        # 第三层：HTF方向验证
+        logger.info("🔍 第三层：HTF方向验证")
+        
+        higher_timeframe = processor.timeframe_mapper.get_higher_timeframe(timeframe)
+        
+        htf_start = time.time()
+        htf_data = await processor._collect_htf_data(full_symbol, higher_timeframe)
+        htf_time = round(time.time() - htf_start, 2)
+        
+        if not htf_data:
+            result_data['htf_filter'] = {
+                'decision': 'ERROR',
+                'reason': 'HTF数据采集失败',
+                'htf_timeframe': higher_timeframe,
+                'collection_time': htf_time
+            }
+            result_data['final_decision'] = 'REJECT'
+            result_data['will_forward'] = False
+            result_data['total_time'] = round(time.time() - start_time, 2)
+            
+            return JSONResponse({
+                "success": True,
+                "data": result_data
+            })
+        
+        # 评估HTF方向
+        from trend_filter import filter_signal as evaluate_htf
+        htf_filter_decision, htf_reason = evaluate_htf(action, {'indicators': htf_data}, htf_data)
+        
+        # 转换decision为字符串格式
+        htf_decision = htf_filter_decision.name if hasattr(htf_filter_decision, 'name') else str(htf_filter_decision)
+        
+        # 简单的HTF方向判断逻辑
+        htf_direction = 'unknown'
+        if htf_data:
+            tsi = htf_data.get('TSI', 0)
+            if tsi > 0:
+                htf_direction = 'long'
+            elif tsi < 0:
+                htf_direction = 'short'
+        
+        direction_match = (htf_direction == action)
+        
+        htf_analysis = {
+            'htf_direction': htf_direction,
+            'direction_match': direction_match
+        }
+        
+        result_data['htf_filter'] = {
+            'decision': htf_decision,
+            'reason': htf_reason,
+            'htf_timeframe': higher_timeframe,
+            'htf_direction': htf_analysis.get('htf_direction', 'unknown'),
+            'signal_direction': action,
+            'direction_match': htf_analysis.get('direction_match', False),
+            'collection_time': htf_time
+        }
+        
+        # 最终决策
+        if htf_decision == 'REJECT':
+            result_data['final_decision'] = 'REJECT'
+            result_data['will_forward'] = False
+        elif abc_decision == 'STRONGPASS':
+            result_data['final_decision'] = 'STRONGPASS'
+            result_data['will_forward'] = True
+        else:
+            result_data['final_decision'] = 'PASS'
+            result_data['will_forward'] = True
+        
+        result_data['total_time'] = round(time.time() - start_time, 2)
+        
+        logger.info(f"✅ 测试完成: {result_data['final_decision']}, 耗时: {result_data['total_time']}s")
+        
+        return JSONResponse({
+            "success": True,
+            "data": result_data
+        })
+        
+    except Exception as e:
+        logger.error(f"❌ 手动测试失败: {e}", exc_info=True)
+        return JSONResponse({
+            "success": False,
+            "error": f"测试失败: {str(e)}"
         })
 
 
