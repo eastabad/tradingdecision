@@ -461,19 +461,21 @@ async def test_collection_api(request: Request):
                 "error": "TradingView会话凭证未配置，请检查环境变量 TRADINGVIEW_SESSION_ID 和 TRADINGVIEW_SESSIONID_SIGN"
             })
         
+        chart_id = chart_url.split('/')[-2] if '/' in chart_url else chart_url
+        
         start_time = time.time()
         
         cmd = [
             'node',
             'tradingview_scraper.js',
+            session_id,
             symbol,
             str(timeframe),
-            chart_url,
-            session_id,
-            sessionid_sign
+            chart_id,
+            '60'
         ]
         
-        logger.info(f"📡 执行采集命令: {' '.join(cmd[:3])} ...")
+        logger.info(f"📡 执行采集命令: node tradingview_scraper.js {symbol} {timeframe} {chart_id}")
         
         result = subprocess.run(
             cmd,
