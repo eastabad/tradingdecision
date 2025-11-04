@@ -11,6 +11,7 @@ import json
 import re
 import random
 import threading
+import time
 from datetime import datetime
 from typing import Dict, Optional, List
 import psycopg2
@@ -24,6 +25,9 @@ from intelligent_filter import IntelligentFilter
 import requests
 
 logger = logging.getLogger(__name__)
+
+# 配置：是否启用并发数据采集（从环境变量读取，默认启用）
+ENABLE_PARALLEL_COLLECTION = os.getenv('ENABLE_PARALLEL_COLLECTION', 'true').lower() == 'true'
 
 
 # 全局URL池状态（线程安全，跨所有SignalProcessor实例共享）
@@ -433,17 +437,21 @@ class SignalProcessor:
             logger.error(f"❌ API转发失败: {e}", exc_info=True)
             return False
     
-    async def process_signal(self, signal_id: int, signal_data: Dict):
+    async def process_signal_sequential(self, signal_id: int, signal_data: Dict):
         """
-        处理单个信号
+        处理单个信号（顺序采集版本）
         
         工作流程（两层过滤）:
         0. 检查平仓信号（sentiment: flat）→ 直接转发
         1. 信号预过滤（使用信号自带的指标值）
-        2. 如果预过滤通过，采集HTF数据
-        3. 执行高级过滤（使用HTF指标数据）
-        4. 如果通过，转发到目标API
-        5. 保存结果并发送Discord通知
+        2. 如果预过滤通过，采集当前级别数据
+        3. 计算ABC评级
+        4. 采集HTF数据
+        5. 执行HTF方向验证
+        6. 如果通过，转发到目标API
+        7. 保存结果并发送Discord通知
+        
+        数据采集方式：顺序执行（阶段1 → 阶段2，总耗时约40-45秒）
         
         Args:
             signal_id: 信号ID
@@ -746,6 +754,422 @@ class SignalProcessor:
             logger.error(f"❌ 处理信号 {signal_id} 失败: {e}", exc_info=True)
             self._update_signal_status(signal_id, 'failed', str(e))
             raise
+    
+    async def process_signal_parallel(self, signal_id: int, signal_data: Dict):
+        """
+        处理单个信号（并发采集版本）
+        
+        工作流程（两层过滤，并发数据采集）:
+        0. 检查平仓信号（sentiment: flat）→ 直接转发
+        1. 信号预过滤（使用信号自带的指标值）
+        2. 并发采集当前级别和HTF数据（同时进行，节约时间）
+        3. 计算ABC评级
+        4. 执行HTF方向验证
+        5. 如果通过，转发到目标API
+        6. 保存结果并发送Discord通知
+        
+        数据采集方式：并发执行（两个时间框架同时采集，总耗时约20-25秒，性能提升50%）
+        
+        Args:
+            signal_id: 信号ID
+            signal_data: 信号数据
+        """
+        logger.info(f"🔄 开始处理信号 {signal_id}: {signal_data.get('ticker')} {signal_data.get('timeframe')}")
+        logger.info("🚀 使用并发数据采集模式")
+        logger.info("=" * 80)
+        
+        try:
+            # Step 0: 检查是否为平仓信号（sentiment: flat）
+            sentiment = signal_data.get('sentiment', '').lower()
+            if sentiment == 'flat':
+                logger.info("📢 检测到平仓信号 (sentiment: flat)")
+                logger.info("⚡ 平仓信号直接转发，绕过所有过滤")
+                
+                # 直接转发到目标API
+                forward_success = await self._forward_signal_to_api(signal_data, signal_type='flat')
+                
+                # 保存结果
+                decision = 'forwarded_flat'
+                reason = '平仓信号，直接转发（绕过所有过滤）'
+                self._save_filter_result(signal_id, decision, reason, {
+                    'signal_type': 'flat',
+                    'forwarded': forward_success
+                })
+                
+                # 发送Discord通知
+                await self._send_discord_notification(signal_id, signal_data, {
+                    'decision': decision,
+                    'reason': reason,
+                    'analysis': {'signal_type': 'flat', 'forwarded': forward_success}
+                })
+                
+                self._update_signal_status(signal_id, 'completed')
+                logger.info(f"✅ 平仓信号处理完成: {decision}")
+                logger.info("=" * 80)
+                return
+            
+            # Step 1: 更新状态
+            self._update_signal_status(signal_id, 'processing')
+            
+            # Step 2: 信号预过滤
+            logger.info("🔍 第一层过滤：信号预过滤（使用信号自带指标）")
+            pre_filter_decision, pre_filter_reason, pre_filter_analysis = pre_filter_signal(signal_data)
+            
+            if pre_filter_decision == PreFilterDecision.REJECT:
+                # 预过滤拒绝，保存结果并返回
+                logger.info(f"❌ 预过滤拒绝: {pre_filter_reason}")
+                
+                decision = 'reject_prefilter'
+                self._save_filter_result(signal_id, decision, pre_filter_reason, pre_filter_analysis)
+                
+                await self._send_discord_notification(signal_id, signal_data, {
+                    'decision': decision,
+                    'reason': pre_filter_reason,
+                    'analysis': pre_filter_analysis
+                })
+                
+                self._update_signal_status(signal_id, 'completed')
+                logger.info("=" * 80)
+                return
+            
+            elif pre_filter_decision == PreFilterDecision.SKIP:
+                logger.info(f"⏭️  跳过预过滤: {pre_filter_reason}")
+            else:
+                logger.info(f"✅ 预过滤通过: {pre_filter_reason}")
+                
+                # 如果是平仓信号，直接转发，不进入第二层过滤
+                if pre_filter_analysis.get('is_close_signal'):
+                    logger.info("📤 平仓信号，直接转发到目标API")
+                    
+                    forward_success = await self._forward_signal_to_api(signal_data, signal_type='close')
+                    
+                    decision = 'forwarded_flat'
+                    reason = "平仓信号，直接转发"
+                    
+                    self._save_filter_result(signal_id, decision, reason, {
+                        'is_close_signal': True,
+                        'forwarded': forward_success
+                    })
+                    
+                    await self._send_discord_notification(signal_id, signal_data, {
+                        'decision': decision,
+                        'reason': reason,
+                        'analysis': {'is_close_signal': True}
+                    })
+                    
+                    self._update_signal_status(signal_id, 'completed')
+                    logger.info("=" * 80)
+                    return
+            
+            # Step 3: 准备并发采集两个时间框架数据
+            source_timeframe = signal_data.get('timeframe', '15')
+            ticker = signal_data.get('ticker')
+            exchange = signal_data.get('exchange', '')
+            signal_direction = signal_data.get('direction') or signal_data.get('action', 'unknown')
+            
+            # 构造完整的symbol
+            if exchange and ':' not in ticker:
+                full_symbol = f"{exchange}:{ticker}"
+            else:
+                full_symbol = ticker
+            
+            # 获取HTF时间框架
+            higher_timeframe = self.timeframe_mapper.get_higher_timeframe(source_timeframe)
+            
+            # ========== 并发采集两个时间框架数据 ==========
+            logger.info("🚀 开始并发采集两个时间框架数据")
+            logger.info(f"📊 当前级别: {source_timeframe} 分钟 | HTF: {higher_timeframe} 分钟")
+            logger.info("⏱️ 预计耗时: 20-25秒（并发模式）")
+            
+            start_time = time.time()
+            
+            # 创建两个并发任务
+            current_task = asyncio.create_task(
+                self._collect_htf_data(full_symbol, source_timeframe),
+                name=f"current_tf_{signal_id}"
+            )
+            htf_task = asyncio.create_task(
+                self._collect_htf_data(full_symbol, higher_timeframe),
+                name=f"htf_{signal_id}"
+            )
+            
+            # 等待两个都完成（或失败）
+            results = await asyncio.gather(
+                current_task,
+                htf_task,
+                return_exceptions=True
+            )
+            
+            elapsed = round(time.time() - start_time, 2)
+            logger.info(f"⏱️ 并发采集总耗时: {elapsed}秒")
+            
+            # 提取结果
+            current_tf_data = results[0]
+            htf_data = results[1]
+            
+            # 检查是否为异常
+            current_is_exception = isinstance(current_tf_data, Exception)
+            htf_is_exception = isinstance(htf_data, Exception)
+            
+            # 检查是否成功（非None且非异常）
+            current_success = current_tf_data and not current_is_exception
+            htf_success = htf_data and not htf_is_exception
+            
+            # 记录详细结果
+            logger.info(f"📊 采集结果汇总:")
+            logger.info(f"   当前级别({source_timeframe}分钟): {'✅成功' if current_success else '❌失败'}")
+            if current_is_exception:
+                logger.error(f"   当前级别异常: {current_tf_data}")
+            logger.info(f"   HTF({higher_timeframe}分钟): {'✅成功' if htf_success else '❌失败'}")
+            if htf_is_exception:
+                logger.error(f"   HTF异常: {htf_data}")
+            
+            # ========== 场景1：两个都失败 ❌❌ ==========
+            if not current_success and not htf_success:
+                decision = 'data_collection_failed'
+                reason = f'两个时间框架数据采集都失败：当前级别({source_timeframe}分钟)和HTF({higher_timeframe}分钟)'
+                
+                logger.error(f"❌ {reason}")
+                
+                self._save_filter_result(signal_id, decision, reason, {
+                    'failed_stage': 'both_parallel',
+                    'current_tf_failed': True,
+                    'htf_failed': True,
+                    'symbol': full_symbol,
+                    'retry_attempts': 6,
+                    'collection_time': elapsed
+                })
+                
+                await self._send_discord_notification(signal_id, signal_data, {
+                    'decision': decision,
+                    'reason': reason,
+                    'analysis': {
+                        'failed_stage': 'both_parallel',
+                        'retry_attempts': 6,
+                        'collection_time': elapsed
+                    }
+                })
+                
+                self._update_signal_status(signal_id, 'completed')
+                logger.info("=" * 80)
+                return
+            
+            # ========== 场景2：当前级别失败，HTF成功 ❌✅ ==========
+            if not current_success and htf_success:
+                decision = 'data_collection_failed'
+                reason = f'当前级别({source_timeframe}分钟)数据采集失败（HTF成功但无法计算ABC评级）'
+                
+                logger.warning(f"⚠️ {reason}")
+                logger.warning(f"⚠️ HTF数据已采集但无法利用")
+                
+                self._save_filter_result(signal_id, decision, reason, {
+                    'failed_stage': 'current_tf_parallel',
+                    'current_tf_failed': True,
+                    'htf_success': True,
+                    'htf_data_wasted': True,
+                    'symbol': full_symbol,
+                    'collection_time': elapsed
+                })
+                
+                await self._send_discord_notification(signal_id, signal_data, {
+                    'decision': decision,
+                    'reason': reason,
+                    'analysis': {
+                        'failed_stage': 'current_tf_parallel',
+                        'htf_data_wasted': True,
+                        'collection_time': elapsed
+                    }
+                })
+                
+                self._update_signal_status(signal_id, 'completed')
+                logger.info("=" * 80)
+                return
+            
+            # ========== 场景3：当前级别成功，HTF失败 ✅❌ ==========
+            if current_success and not htf_success:
+                logger.info(f"✅ 当前级别数据采集成功，开始计算ABC评级")
+                logger.warning(f"⚠️ HTF数据采集失败")
+                
+                # 计算ABC评级（仍然有参考价值）
+                direction_mapping = {'buy': 'long', 'sell': 'short', 'long': 'long', 'short': 'short'}
+                mapped_direction = direction_mapping.get(signal_direction.lower(), signal_direction.lower())
+                
+                intelligent_filter = IntelligentFilter()
+                reference_price = signal_data.get('price', current_tf_data.get('referencePrice', 0))
+                
+                rating_result = intelligent_filter.calculate_rating(
+                    direction=mapped_direction,
+                    indicator_data=current_tf_data,
+                    reference_price=reference_price
+                )
+                
+                abc_rating = rating_result['rating']
+                abc_score = rating_result['score']
+                wm_value = rating_result['wm_value']
+                
+                logger.info(f"🎯 当前级别评级: {abc_rating}, 总分: {abc_score}, WMvalue: {wm_value}")
+                
+                decision = 'data_collection_failed'
+                reason = f'HTF({higher_timeframe}分钟)数据采集失败（当前级别: {abc_rating}级，总分{abc_score}）'
+                
+                # 保存当前级别数据快照
+                self._save_htf_snapshot(signal_id, {
+                    'current_tf': current_tf_data,
+                    'htf': None
+                })
+                
+                self._save_filter_result(signal_id, decision, reason, {
+                    'failed_stage': 'htf_parallel',
+                    'current_tf_rating': abc_rating,
+                    'current_tf_score': abc_score,
+                    'current_tf_wm_value': wm_value,
+                    'htf_failed': True,
+                    'symbol': full_symbol,
+                    'collection_time': elapsed
+                })
+                
+                await self._send_discord_notification(signal_id, signal_data, {
+                    'decision': decision,
+                    'reason': reason,
+                    'analysis': {
+                        'failed_stage': 'htf_parallel',
+                        'current_tf_rating': abc_rating,
+                        'current_tf_score': abc_score,
+                        'collection_time': elapsed
+                    }
+                })
+                
+                self._update_signal_status(signal_id, 'completed')
+                logger.info("=" * 80)
+                return
+            
+            # ========== 场景4：两个都成功 ✅✅ ==========
+            logger.info("✅ 两个时间框架数据采集都成功")
+            logger.info(f"✅ 当前级别: {len(current_tf_data)} 个指标")
+            logger.info(f"✅ HTF: {len(htf_data)} 个指标")
+            
+            # 映射信号方向
+            direction_mapping = {'buy': 'long', 'sell': 'short', 'long': 'long', 'short': 'short'}
+            mapped_direction = direction_mapping.get(signal_direction.lower(), signal_direction.lower())
+            
+            # 计算ABC评级
+            intelligent_filter = IntelligentFilter()
+            reference_price = signal_data.get('price', current_tf_data.get('referencePrice', 0))
+            
+            rating_result = intelligent_filter.calculate_rating(
+                direction=mapped_direction,
+                indicator_data=current_tf_data,
+                reference_price=reference_price
+            )
+            
+            abc_rating = rating_result['rating']
+            abc_score = rating_result['score']
+            wm_value = rating_result['wm_value']
+            score_details = rating_result['score_details']
+            
+            logger.info(f"🎯 当前级别评级: {abc_rating}, 总分: {abc_score}, WMvalue: {wm_value}")
+            
+            # HTF方向验证
+            htf_validation = self._validate_htf_direction(signal_direction, htf_data)
+            htf_decision = htf_validation['decision']
+            htf_reason = htf_validation['reason']
+            matched_rule = htf_validation.get('matched_rule')
+            
+            htf_wm_value = htf_data.get('TSI', 0)
+            if htf_wm_value:
+                htf_wm_value = round(htf_wm_value, 2)
+            
+            logger.info(f"🎯 HTF方向决策: {htf_decision}, HTF WMvalue: {htf_wm_value}")
+            
+            # 组合最终结果
+            momentum_check = score_details.get('momentum_check', {})
+            wavematrix_status = momentum_check.get('wavematrix_status', '未知')
+            aligned_count = momentum_check.get('aligned_count', 0)
+            
+            final_rating = f"Signal: {abc_rating}, WMvalue: {wm_value}\n动能一致性: {wavematrix_status} ({aligned_count}/4)\nHTF: {htf_decision}, WMvalue: {htf_wm_value}"
+            logger.info(f"🏆 最终评级:\n{final_rating}")
+            
+            # 保存数据快照
+            self._save_htf_snapshot(signal_id, {
+                'current_tf': current_tf_data,
+                'htf': htf_data
+            })
+            self._update_htf_timeframe(signal_id, higher_timeframe)
+            
+            # 构建过滤结果
+            filter_result = {
+                'decision': htf_decision,
+                'reason': f"阶段1: {abc_rating}级 (总分{abc_score}, WMvalue: {wm_value}) | 阶段2: {htf_reason}",
+                'analysis': {
+                    'rating': abc_rating,
+                    'final_rating': final_rating,
+                    'abc_score': abc_score,
+                    'wm_value': wm_value,
+                    'htf_wm_value': htf_wm_value,
+                    'scores': score_details,
+                    'htf_decision': htf_decision,
+                    'htf_reason': htf_reason,
+                    'matched_rule': matched_rule,
+                    'current_tf': source_timeframe,
+                    'htf_tf': higher_timeframe,
+                    'parallel_collection': True,
+                    'collection_time': elapsed
+                }
+            }
+            
+            decision = filter_result['decision']
+            reason = filter_result['reason']
+            
+            logger.info(f"🎯 最终决策: {decision} - {reason}")
+            logger.info(f"⚡ 性能提升: 并发采集耗时 {elapsed}秒（对比顺序采集约40-45秒）")
+            
+            # 如果通过过滤，转发到API
+            if decision in ['pass', 'strongpass']:
+                logger.info("✅ 信号通过所有过滤，准备转发到目标API")
+                forward_success = await self._forward_signal_to_api(
+                    signal_data,
+                    signal_type='filtered',
+                    filter_result=filter_result
+                )
+                filter_result['analysis']['forwarded'] = forward_success
+            else:
+                logger.info(f"❌ 过滤拒绝，不转发")
+            
+            # 保存结果
+            self._save_filter_result(signal_id, decision, reason, filter_result['analysis'])
+            
+            # 发送Discord通知
+            await self._send_discord_notification(signal_id, signal_data, filter_result)
+            
+            # 更新最终状态
+            self._update_signal_status(signal_id, 'completed')
+            
+            logger.info(f"✅ 信号 {signal_id} 处理完成: {decision}")
+            logger.info("=" * 80)
+            
+        except Exception as e:
+            logger.error(f"❌ 处理信号 {signal_id} 失败: {e}", exc_info=True)
+            self._update_signal_status(signal_id, 'failed', str(e))
+            raise
+    
+    async def process_signal(self, signal_id: int, signal_data: Dict):
+        """
+        处理单个信号（路由器方法）
+        
+        根据环境变量 ENABLE_PARALLEL_COLLECTION 决定使用哪种采集模式：
+        - True (默认): 使用并发采集模式 (process_signal_parallel) - 性能更优，耗时约20-25秒
+        - False: 使用顺序采集模式 (process_signal_sequential) - 逻辑更清晰，耗时约40-45秒
+        
+        Args:
+            signal_id: 信号ID
+            signal_data: 信号数据
+        """
+        if ENABLE_PARALLEL_COLLECTION:
+            logger.info("🚀 使用并发数据采集模式（ENABLE_PARALLEL_COLLECTION=true）")
+            return await self.process_signal_parallel(signal_id, signal_data)
+        else:
+            logger.info("🔄 使用顺序数据采集模式（ENABLE_PARALLEL_COLLECTION=false）")
+            return await self.process_signal_sequential(signal_id, signal_data)
     
     async def _collect_htf_data(self, symbol: str, timeframe: str, tried_chart_ids: Optional[List[str]] = None) -> Optional[Dict]:
         """
