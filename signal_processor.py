@@ -587,12 +587,21 @@ class SignalProcessor:
             
             logger.info(f"✅ 采集到 {len(current_tf_data)} 个指标数据")
             
+            # 映射信号方向到标准方向 (buy→long, sell→short)
+            direction_mapping = {
+                'buy': 'long',
+                'sell': 'short',
+                'long': 'long',
+                'short': 'short'
+            }
+            mapped_direction = direction_mapping.get(signal_direction.lower(), signal_direction.lower())
+            
             # 使用智能过滤器计算ABC评级
             intelligent_filter = IntelligentFilter()
             reference_price = signal_data.get('price', current_tf_data.get('referencePrice', 0))
             
             rating_result = intelligent_filter.calculate_rating(
-                direction=signal_direction,
+                direction=mapped_direction,  # 使用映射后的方向
                 indicator_data=current_tf_data,
                 reference_price=reference_price
             )
@@ -669,11 +678,16 @@ class SignalProcessor:
             
             logger.info(f"🎯 HTF方向决策: {htf_decision}, HTF WMvalue: {htf_wm_value}")
             
+            # 提取动能一致性状态
+            momentum_check = score_details.get('momentum_check', {})
+            wavematrix_status = momentum_check.get('wavematrix_status', '未知')
+            
             # ========== 组合最终结果 ==========
-            # 新格式：分两行显示
+            # 新格式：分三行显示
             # Signal: A+, WMvalue: 22.68
+            # 动能一致性: 强势上涨
             # HTF: strongpass, WMvalue: 34.52
-            final_rating = f"Signal: {abc_rating}, WMvalue: {wm_value}\nHTF: {htf_decision}, WMvalue: {htf_wm_value}"
+            final_rating = f"Signal: {abc_rating}, WMvalue: {wm_value}\n动能一致性: {wavematrix_status}\nHTF: {htf_decision}, WMvalue: {htf_wm_value}"
             logger.info(f"🏆 最终评级:\n{final_rating}")
             
             # 保存数据快照

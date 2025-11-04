@@ -133,12 +133,13 @@ class IntelligentFilter:
             tsiha = indicator_data.get('TSIHA', 0)
             tsimastatus = indicator_data.get('TSIMASTATUS', 0)
             rsiha = indicator_data.get('RSIHA', 0)
+            wavematrixtrend = indicator_data.get('Wavematrixtrend', 0)
             
-            logger.info(f"📊 TSI={tsi}, TSIHA={tsiha}, TSIMASTATUS={tsimastatus}, RSIHA={rsiha}")
+            logger.info(f"📊 TSI={tsi}, TSIHA={tsiha}, TSIMASTATUS={tsimastatus}, RSIHA={rsiha}, Wavematrixtrend={wavematrixtrend}")
             
-            # 步骤1：动能指标一致性检查
+            # 步骤1：动能指标一致性检查（4个指标）
             momentum_check = self._check_momentum_consistency(
-                direction, tsiha, tsimastatus, rsiha
+                direction, tsiha, tsimastatus, rsiha, wavematrixtrend
             )
             
             # 步骤2：TSI阈值检查
@@ -190,20 +191,24 @@ class IntelligentFilter:
         direction: str,
         tsiha: int,
         tsimastatus: int,
-        rsiha: int
+        rsiha: int,
+        wavematrixtrend: float
     ) -> Dict:
         """
-        检查动能指标一致性
+        检查动能指标一致性（4个指标）
         
-        规则：TSIHA、TSIMASTATUS、RSIHA至少2个与方向一致
-        - 1 = 看涨(bullish)
-        - -1 = 看跌(bearish)
+        规则：TSIHA、TSIMASTATUS、RSIHA、Wavematrixtrend至少3个与方向一致
+        - TSIHA: 1 = 看涨, -1 = 看跌
+        - TSIMASTATUS: 1 = 看涨, -1 = 看跌
+        - RSIHA: 1 = 看涨, -1 = 看跌
+        - Wavematrixtrend: 2=强势上涨, 1=上涨, -1=下跌, -2=强势下跌
         
         返回:
             {
                 'passed': bool,
                 'aligned_count': int,
-                'details': str
+                'details': str,
+                'wavematrix_status': str
             }
         """
         expected_value = 1 if direction == "long" else -1
@@ -216,18 +221,41 @@ class IntelligentFilter:
         if rsiha == expected_value:
             aligned_indicators.append('RSIHA')
         
+        # Wavematrixtrend判断：做多时>0，做空时<0
+        wavematrix_aligned = False
+        if direction == "long" and wavematrixtrend > 0:
+            aligned_indicators.append('Wavematrixtrend')
+            wavematrix_aligned = True
+        elif direction == "short" and wavematrixtrend < 0:
+            aligned_indicators.append('Wavematrixtrend')
+            wavematrix_aligned = True
+        
+        # Wavematrixtrend状态描述
+        if wavematrixtrend >= 2:
+            wavematrix_status = "强势上涨"
+        elif wavematrixtrend >= 1:
+            wavematrix_status = "上涨"
+        elif wavematrixtrend <= -2:
+            wavematrix_status = "强势下跌"
+        elif wavematrixtrend <= -1:
+            wavematrix_status = "下跌"
+        else:
+            wavematrix_status = "中性"
+        
         aligned_count = len(aligned_indicators)
-        passed = aligned_count >= 2
+        passed = aligned_count >= 3  # 4个指标至少3个一致
         
         direction_cn = "看涨" if direction == "long" else "看跌"
-        details = f"{aligned_count}/3个指标{direction_cn}: {', '.join(aligned_indicators) if aligned_indicators else '无'}"
+        details = f"{aligned_count}/4个指标{direction_cn}: {', '.join(aligned_indicators) if aligned_indicators else '无'}"
         
         logger.info(f"   动能一致性: {details} - {'✅ 通过' if passed else '❌ 不通过'}")
         
         return {
             'passed': passed,
             'aligned_count': aligned_count,
-            'details': details
+            'details': details,
+            'wavematrix_status': wavematrix_status,
+            'wavematrix_value': wavematrixtrend
         }
     
     def _check_tsi_threshold(self, direction: str, tsi: float) -> Dict:
