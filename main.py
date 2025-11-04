@@ -473,7 +473,7 @@ async def test_collection_api(request: Request):
             symbol,
             str(timeframe),
             chart_id,
-            '25',
+            '15',
             indicator_filter
         ]
         

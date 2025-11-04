@@ -55,11 +55,12 @@ async function scrapeData() {
     // 创建图表会话
     const chart = new client.Session.Chart();
     
-    console.error(`[INFO] 设置市场: ${config.symbol}, 时间框架: ${config.timeframe}, Session: extended (包含盘前盘后)`);
+    console.error(`[INFO] 设置市场: ${config.symbol}, 时间框架: ${config.timeframe}, Session: extended (包含盘前盘后), 仅获取2根K线`);
     
     // 设置市场和时间框架
     chart.setMarket(config.symbol, {
       timeframe: config.timeframe,
+      range: 2,  // 只获取2根K线（最新的两根）
       session: "extended",  // 使用extended session（包含盘前盘后交易时段）
     });
 
@@ -266,9 +267,9 @@ async function scrapeData() {
             
             console.error(`[DEBUG] 过滤后的 plot 键 (${plotKeys.length}个):`, JSON.stringify(plotKeys));
             
-            // 只使用最近2根K线（索引0和1）
+            // 已设置只获取2根K线，直接使用
             const recentPeriods = study.periods.slice(0, 2);
-            console.error(`[INFO] 总共${study.periods.length}根K线，只使用最近${recentPeriods.length}根`);
+            console.error(`[INFO] 获取到${study.periods.length}根K线，使用最近${recentPeriods.length}根`);
             
             // 显示最近2根K线的数据
             console.error(`[DEBUG] 最近2根K线:`);
