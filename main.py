@@ -65,7 +65,12 @@ async def receive_signal(request: Request):
         body = await request.body()
         payload = await request.json()
         
-        logger.info(f"📥 收到开仓信号: {payload.get('ticker')} {payload.get('timeframe')} {payload.get('action')}")
+        extras = payload.get('extras', {})
+        timeframe = payload.get('timeframe') or extras.get('timeframe', '1h')
+        indicator = payload.get('indicator') or extras.get('indicator', '')
+        price = payload.get('price') or extras.get('referencePrice')
+        
+        logger.info(f"📥 收到信号: {payload.get('ticker')} {timeframe} {payload.get('action')}")
         
         conn = get_db_connection()
         cursor = conn.cursor()
@@ -78,9 +83,9 @@ async def receive_signal(request: Request):
         """, (
             payload.get('ticker'),
             payload.get('action'),
-            payload.get('timeframe'),
-            payload.get('price'),
-            payload.get('indicator', ''),
+            timeframe,
+            price,
+            indicator,
             payload.get('timestamp', datetime.now().isoformat()),
             Json(payload),
             'pending'
@@ -122,11 +127,26 @@ def process_signal_sync(signal_id: int):
     logger.info(f"🔵 [线程 {thread_id}] 开始处理信号 {signal_id}")
     
     try:
+        conn = get_db_connection()
+        cursor = conn.cursor(cursor_factory=RealDictCursor)
+        
+        cursor.execute("SELECT * FROM signal_events WHERE id = %s", (signal_id,))
+        signal_record = cursor.fetchone()
+        
+        cursor.close()
+        conn.close()
+        
+        if not signal_record:
+            logger.error(f"❌ 信号 {signal_id} 不存在")
+            return
+        
+        signal_data = dict(signal_record.get('raw_data', {}))
+        
         processor = SignalProcessor()
         
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
-        loop.run_until_complete(processor.process_signal(signal_id))
+        loop.run_until_complete(processor.process_signal(signal_id, signal_data))
         loop.close()
         
         logger.info(f"✅ [线程 {thread_id}] 信号 {signal_id} 处理完成")

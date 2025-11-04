@@ -221,7 +221,7 @@ class SignalProcessor:
             # 获取与信号方向匹配的所有活跃规则
             cursor.execute("""
                 SELECT rule_name, conditions, pass_level, description
-                FROM signal_filter_rules
+                FROM filter_rules
                 WHERE direction = %s AND is_active = true
                 ORDER BY 
                     CASE pass_level
@@ -936,7 +936,7 @@ class SignalProcessor:
             # 更新signal_events表
             cursor.execute("""
                 UPDATE signal_events 
-                SET decision = %s, 
+                SET final_decision = %s, 
                     decision_reason = %s,
                     decision_at = %s
                 WHERE id = %s

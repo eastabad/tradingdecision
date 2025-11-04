@@ -272,7 +272,7 @@ def apply_htf_filter(
         - reason: 过滤原因（包含匹配规则列表）
         - is_strong: 是否为强势（abs(WAVEScore) >= 4）
     """
-    from signal_filter_rules import apply_filter_rules
+    from filter_rules import apply_filter_rules
     
     logger.info(f"🔍 HTF过滤检查 ({htf_timeframe})")
     

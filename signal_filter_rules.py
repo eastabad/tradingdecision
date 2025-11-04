@@ -75,7 +75,7 @@ def create_filter_rule(rule_name: str, conditions: List[Dict], description: str 
     
     try:
         cursor.execute("""
-            INSERT INTO signal_filter_rules 
+            INSERT INTO filter_rules 
             (rule_name, description, conditions, direction, pass_level, is_active)
             VALUES (%s, %s, %s, %s, %s, true)
         """, (rule_name, description, json.dumps(conditions), direction, pass_level))
@@ -110,7 +110,7 @@ def get_all_filter_rules(active_only: bool = False) -> List[Dict]:
         query = """
             SELECT id, rule_name, description, conditions, is_active,
                    created_at, updated_at, direction, pass_level
-            FROM signal_filter_rules
+            FROM filter_rules
         """
         
         if active_only:
@@ -196,7 +196,7 @@ def update_filter_rule(rule_id: int, rule_name: str = None, conditions: List[Dic
         updates.append("updated_at = CURRENT_TIMESTAMP")
         values.append(rule_id)
         
-        query = f"UPDATE signal_filter_rules SET {', '.join(updates)} WHERE id = %s"
+        query = f"UPDATE filter_rules SET {', '.join(updates)} WHERE id = %s"
         cursor.execute(query, values)
         
         conn.commit()
@@ -226,7 +226,7 @@ def delete_filter_rule(rule_id: int) -> bool:
     cursor = conn.cursor()
     
     try:
-        cursor.execute("DELETE FROM signal_filter_rules WHERE id = %s", (rule_id,))
+        cursor.execute("DELETE FROM filter_rules WHERE id = %s", (rule_id,))
         conn.commit()
         logger.info(f"✅ 删除过滤规则 ID: {rule_id}")
         return True
