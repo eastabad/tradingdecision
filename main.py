@@ -640,16 +640,63 @@ async def manual_test_api(request: Request):
         
         logger.info(f"📊 使用symbol: {full_symbol}")
         
-        # 采集当前级别数据
-        abc_start = time.time()
-        source_data = await processor._collect_htf_data(full_symbol, timeframe)
-        abc_time = round(time.time() - abc_start, 2)
+        # 获取HTF时间框架
+        higher_timeframe = processor.timeframe_mapper.get_higher_timeframe(timeframe)
         
-        if not source_data:
+        # ========== 并发采集两个时间框架数据 ==========
+        logger.info("🚀 开始并发采集两个时间框架数据")
+        logger.info(f"📊 当前级别: {timeframe} 分钟 | HTF: {higher_timeframe} 分钟")
+        logger.info("⏱️ 预计耗时: 20-25秒（并发模式）")
+        
+        collection_start = time.time()
+        
+        # 创建两个并发任务
+        current_task = asyncio.create_task(
+            processor._collect_htf_data(full_symbol, timeframe),
+            name=f"current_tf_manual"
+        )
+        htf_task = asyncio.create_task(
+            processor._collect_htf_data(full_symbol, higher_timeframe),
+            name=f"htf_manual"
+        )
+        
+        # 等待两个都完成（或失败）
+        results = await asyncio.gather(
+            current_task,
+            htf_task,
+            return_exceptions=True
+        )
+        
+        collection_time = round(time.time() - collection_start, 2)
+        logger.info(f"⏱️ 并发采集总耗时: {collection_time}秒")
+        
+        # 提取结果
+        source_data = results[0]
+        htf_data = results[1]
+        
+        # 检查是否为异常
+        current_is_exception = isinstance(source_data, Exception)
+        htf_is_exception = isinstance(htf_data, Exception)
+        
+        # 检查是否成功（非None且非异常）
+        current_success = source_data and not current_is_exception
+        htf_success = htf_data and not htf_is_exception
+        
+        # 记录详细结果
+        logger.info(f"📊 采集结果汇总:")
+        logger.info(f"   当前级别({timeframe}分钟): {'✅成功' if current_success else '❌失败'}")
+        if current_is_exception:
+            logger.error(f"   当前级别异常: {source_data}")
+        logger.info(f"   HTF({higher_timeframe}分钟): {'✅成功' if htf_success else '❌失败'}")
+        if htf_is_exception:
+            logger.error(f"   HTF异常: {htf_data}")
+        
+        # 如果当前级别采集失败，直接返回
+        if not current_success:
             result_data['abc_rating'] = {
                 'decision': 'ERROR',
                 'reason': '当前级别数据采集失败',
-                'collection_time': abc_time
+                'collection_time': collection_time
             }
             result_data['final_decision'] = 'REJECT'
             result_data['will_forward'] = False
@@ -661,6 +708,7 @@ async def manual_test_api(request: Request):
             })
         
         # 评估ABC评分
+        logger.info("⭐ 评估ABC评分")
         intelligent_filter = processor.intelligent_filter
         is_passed, abc_grade, abc_reason = intelligent_filter.filter_signal(
             direction=action,
@@ -699,7 +747,7 @@ async def manual_test_api(request: Request):
             'c_count': abc_analysis.get('c_count', 0),
             'indicator_count': len(source_data) if source_data else 0,
             'plot_count': len(source_data) if source_data else 0,
-            'collection_time': abc_time
+            'collection_time': collection_time
         }
         
         if abc_decision == 'REJECT':
@@ -712,21 +760,15 @@ async def manual_test_api(request: Request):
                 "data": result_data
             })
         
-        # 第三层：HTF方向验证
-        logger.info("🔍 第三层：HTF方向验证")
+        # 第三层：HTF方向验证（使用并发采集的结果）
+        logger.info("🔍 第三层：HTF方向验证（使用并发采集的结果）")
         
-        higher_timeframe = processor.timeframe_mapper.get_higher_timeframe(timeframe)
-        
-        htf_start = time.time()
-        htf_data = await processor._collect_htf_data(full_symbol, higher_timeframe)
-        htf_time = round(time.time() - htf_start, 2)
-        
-        if not htf_data:
+        if not htf_success:
             result_data['htf_filter'] = {
                 'decision': 'ERROR',
                 'reason': 'HTF数据采集失败',
                 'htf_timeframe': higher_timeframe,
-                'collection_time': htf_time
+                'collection_time': collection_time
             }
             result_data['final_decision'] = 'REJECT'
             result_data['will_forward'] = False
@@ -767,7 +809,7 @@ async def manual_test_api(request: Request):
             'htf_direction': htf_analysis.get('htf_direction', 'unknown'),
             'signal_direction': action,
             'direction_match': htf_analysis.get('direction_match', False),
-            'collection_time': htf_time
+            'collection_time': collection_time
         }
         
         # 最终决策
