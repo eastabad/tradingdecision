@@ -137,6 +137,7 @@ class SignalProcessor:
         self.database_url = os.getenv('DATABASE_URL')
         self.timeframe_mapper = TimeframeMapper()
         self.trend_filter = TrendFilter()
+        self.intelligent_filter = IntelligentFilter()
         self.target_api_url = os.getenv('TARGET_API_URL', '')
         
         logger.info(f"✅ 信号处理器初始化（使用全局URL池单例）")
