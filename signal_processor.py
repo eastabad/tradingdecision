@@ -168,6 +168,42 @@ class SignalProcessor:
         """获取数据库连接"""
         return psycopg2.connect(self.database_url)
     
+    def _get_exchange_from_pool(self, ticker: str) -> Optional[str]:
+        """
+        从股票池数据库查询正确的交易所
+        
+        Args:
+            ticker: 股票代码（如UNH、AAPL）
+            
+        Returns:
+            交易所代码（如NYSE、NASDAQ），未找到返回None
+        """
+        try:
+            conn = self._get_db_connection()
+            cursor = conn.cursor()
+            
+            # 从stock_pool表查询交易所
+            cursor.execute(
+                "SELECT exchange FROM stock_pool WHERE stock_code = %s AND is_active = true",
+                (ticker.upper(),)
+            )
+            
+            result = cursor.fetchone()
+            cursor.close()
+            conn.close()
+            
+            if result:
+                exchange = result[0]
+                logger.info(f"📊 从股票池查询到 {ticker} 的交易所: {exchange}")
+                return exchange
+            else:
+                logger.warning(f"⚠️ 股票 {ticker} 不在股票池中")
+                return None
+                
+        except Exception as e:
+            logger.error(f"❌ 查询股票池失败: {e}")
+            return None
+    
     def _get_filter_mode(self) -> str:
         """
         获取当前过滤模式配置
@@ -549,14 +585,29 @@ class SignalProcessor:
             
             source_timeframe = signal_data.get('timeframe', '15')
             ticker = signal_data.get('ticker')
-            exchange = signal_data.get('exchange', '')
+            webhook_exchange = signal_data.get('exchange', '')
             signal_direction = signal_data.get('direction') or signal_data.get('action', 'unknown')
             
-            # 构造完整的symbol
-            if exchange and ':' not in ticker:
-                full_symbol = f"{exchange}:{ticker}"
-            else:
+            # 构造完整的symbol（优先使用股票池中的交易所）
+            if ':' in ticker:
+                # ticker已包含交易所前缀（如NASDAQ:AAPL），直接使用
                 full_symbol = ticker
+            else:
+                # 从股票池查询正确的交易所
+                pool_exchange = self._get_exchange_from_pool(ticker)
+                
+                if pool_exchange:
+                    # 使用股票池中的交易所
+                    full_symbol = f"{pool_exchange}:{ticker}"
+                    logger.info(f"✅ 使用股票池交易所: {full_symbol}")
+                elif webhook_exchange:
+                    # fallback：使用webhook提供的交易所
+                    full_symbol = f"{webhook_exchange}:{ticker}"
+                    logger.warning(f"⚠️ 使用webhook交易所: {full_symbol}")
+                else:
+                    # 最后fallback：默认NASDAQ
+                    full_symbol = f"NASDAQ:{ticker}"
+                    logger.warning(f"⚠️ 使用默认交易所: {full_symbol}")
             
             # ========== 阶段1：当前级别ABC评分 ==========
             logger.info("📊 阶段1：当前级别ABC评分")
@@ -864,14 +915,29 @@ class SignalProcessor:
             # Step 3: 准备并发采集两个时间框架数据
             source_timeframe = signal_data.get('timeframe', '15')
             ticker = signal_data.get('ticker')
-            exchange = signal_data.get('exchange', '')
+            webhook_exchange = signal_data.get('exchange', '')
             signal_direction = signal_data.get('direction') or signal_data.get('action', 'unknown')
             
-            # 构造完整的symbol
-            if exchange and ':' not in ticker:
-                full_symbol = f"{exchange}:{ticker}"
-            else:
+            # 构造完整的symbol（优先使用股票池中的交易所）
+            if ':' in ticker:
+                # ticker已包含交易所前缀（如NASDAQ:AAPL），直接使用
                 full_symbol = ticker
+            else:
+                # 从股票池查询正确的交易所
+                pool_exchange = self._get_exchange_from_pool(ticker)
+                
+                if pool_exchange:
+                    # 使用股票池中的交易所
+                    full_symbol = f"{pool_exchange}:{ticker}"
+                    logger.info(f"✅ 使用股票池交易所: {full_symbol}")
+                elif webhook_exchange:
+                    # fallback：使用webhook提供的交易所
+                    full_symbol = f"{webhook_exchange}:{ticker}"
+                    logger.warning(f"⚠️ 使用webhook交易所: {full_symbol}")
+                else:
+                    # 最后fallback：默认NASDAQ
+                    full_symbol = f"NASDAQ:{ticker}"
+                    logger.warning(f"⚠️ 使用默认交易所: {full_symbol}")
             
             # 获取HTF时间框架
             higher_timeframe = self.timeframe_mapper.get_higher_timeframe(source_timeframe)
