@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+
+{% block title %}数据采集测试 - Webhook Signal Filter{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>🧪 TradingView数据采集测试</h2>
+    <p style="color: #666; margin-top: 10px;">测试TradingView会话是否有效，以及Chart URL是否可用</p>
+</div>
+
+<div class="test-form-container">
+    <form id="testCollectionForm" onsubmit="return false;">
+        <div class="form-group">
+            <label for="symbol">📈 股票代码</label>
+            <input type="text" id="symbol" name="symbol" placeholder="例如: NASDAQ:AAPL" required>
+            <small>格式：交易所:代码，如 NASDAQ:AAPL, NYSE:TSLA, BINANCE:BTCUSDT</small>
+        </div>
+
+        <div class="form-group">
+            <label for="timeframe">⏰ 时间框架</label>
+            <select id="timeframe" name="timeframe" required>
+                <option value="1">1 分钟</option>
+                <option value="5">5 分钟</option>
+                <option value="15" selected>15 分钟</option>
+                <option value="30">30 分钟</option>
+                <option value="60">60 分钟</option>
+                <option value="240">4 小时</option>
+                <option value="D">日线</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="chartUrl">🔗 Chart URL</label>
+            <select id="chartUrl" name="chartUrl" required>
+                <option value="">选择一个Chart URL...</option>
+                {% for url in chart_urls %}
+                <option value="{{ url }}">{{ url }}</option>
+                {% endfor %}
+            </select>
+            <small>测试不同的Chart URL以确认哪些可用</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" onclick="testCollection()" class="btn btn-primary" id="testBtn">
+                🚀 开始采集
+            </button>
+            <button type="button" onclick="clearResults()" class="btn btn-secondary">
+                🗑️ 清空结果
+            </button>
+        </div>
+    </form>
+</div>
+
+<div id="resultContainer" style="display: none;">
+    <div class="page-header" style="margin-top: 30px;">
+        <h3>📊 采集结果</h3>
+    </div>
+    
+    <div id="resultStatus" class="alert"></div>
+    
+    <div id="resultDetails" class="result-details"></div>
+</div>
+
+<style>
+.test-form-container {
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #666;
+    font-size: 12px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 1;
+}
+
+.btn-primary {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #45a049;
+}
+
+.btn-primary:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.alert-error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.alert-loading {
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+.result-details {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.result-item {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.result-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.result-label {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.result-value {
+    color: #333;
+    font-family: 'Courier New', monospace;
+    background: #f8f8f8;
+    padding: 8px 12px;
+    border-radius: 4px;
+    word-break: break-all;
+}
+
+.indicator-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.indicator-item {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    border-left: 3px solid #4CAF50;
+}
+
+.indicator-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 12px;
+}
+
+.indicator-value {
+    color: #666;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+
+<script>
+async function testCollection() {
+    const symbol = document.getElementById('symbol').value.trim();
+    const timeframe = document.getElementById('timeframe').value;
+    const chartUrl = document.getElementById('chartUrl').value;
+    
+    if (!symbol || !timeframe || !chartUrl) {
+        alert('请填写所有必填字段');
+        return;
+    }
+    
+    const testBtn = document.getElementById('testBtn');
+    const resultContainer = document.getElementById('resultContainer');
+    const resultStatus = document.getElementById('resultStatus');
+    const resultDetails = document.getElementById('resultDetails');
+    
+    testBtn.disabled = true;
+    testBtn.innerHTML = '<span class="loading-spinner"></span> 采集中...';
+    
+    resultContainer.style.display = 'block';
+    resultStatus.className = 'alert alert-loading';
+    resultStatus.innerHTML = '⏳ 正在采集数据，请稍候（预计15-30秒）...';
+    resultDetails.innerHTML = '';
+    
+    try {
+        const response = await fetch('/api/test-collection', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                symbol: symbol,
+                timeframe: timeframe,
+                chart_url: chartUrl
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            resultStatus.className = 'alert alert-success';
+            resultStatus.innerHTML = '✅ 数据采集成功！';
+            
+            const indicators = data.data || {};
+            const indicatorCount = Object.keys(indicators).length;
+            
+            let html = `
+                <div class="result-item">
+                    <div class="result-label">📈 股票代码</div>
+                    <div class="result-value">${symbol}</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">⏰ 时间框架</div>
+                    <div class="result-value">${timeframe} 分钟</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">🔗 使用的Chart URL</div>
+                    <div class="result-value">${chartUrl}</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">⏱️ 采集耗时</div>
+                    <div class="result-value">${data.elapsed ? data.elapsed.toFixed(2) : 'N/A'} 秒</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">📊 采集到的指标 (${indicatorCount}个)</div>
+                    <div class="indicator-grid">
+            `;
+            
+            for (const [key, value] of Object.entries(indicators)) {
+                html += `
+                    <div class="indicator-item">
+                        <div class="indicator-name">${key}</div>
+                        <div class="indicator-value">${typeof value === 'number' ? value.toFixed(4) : value}</div>
+                    </div>
+                `;
+            }
+            
+            html += `
+                    </div>
+                </div>
+            `;
+            
+            resultDetails.innerHTML = html;
+        } else {
+            resultStatus.className = 'alert alert-error';
+            resultStatus.innerHTML = '❌ 数据采集失败';
+            
+            resultDetails.innerHTML = `
+                <div class="result-item">
+                    <div class="result-label">错误信息</div>
+                    <div class="result-value" style="color: #d32f2f;">${data.error || '未知错误'}</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">可能的原因</div>
+                    <div class="result-value">
+                        • TradingView会话已过期<br>
+                        • Chart URL不可用<br>
+                        • 股票代码不存在<br>
+                        • 网络连接问题
+                    </div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">建议</div>
+                    <div class="result-value">
+                        1. 检查环境变量中的TradingView会话凭证<br>
+                        2. 尝试其他Chart URL<br>
+                        3. 确认股票代码格式正确
+                    </div>
+                </div>
+            `;
+        }
+    } catch (error) {
+        resultStatus.className = 'alert alert-error';
+        resultStatus.innerHTML = '❌ 请求失败';
+        resultDetails.innerHTML = `
+            <div class="result-item">
+                <div class="result-label">错误信息</div>
+                <div class="result-value" style="color: #d32f2f;">${error.message}</div>
+            </div>
+        `;
+    } finally {
+        testBtn.disabled = false;
+        testBtn.innerHTML = '🚀 开始采集';
+    }
+}
+
+function clearResults() {
+    document.getElementById('resultContainer').style.display = 'none';
+    document.getElementById('resultStatus').innerHTML = '';
+    document.getElementById('resultDetails').innerHTML = '';
+}
+
+document.getElementById('symbol').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        testCollection();
+    }
+});
+</script>
+{% endblock %}
