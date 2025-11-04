@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}过滤规则管理 - Webhook Signal Filter{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📋 过滤规则管理</h2>
+    <button class="btn btn-primary" onclick="showAddRuleModal()">➕ 添加规则</button>
+</div>
+
+<div class="rules-list">
+    {% if rules %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>规则名称</th>
+                <th>方向</th>
+                <th>优先级</th>
+                <th>结果</th>
+                <th>状态</th>
+                <th>创建时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rule in rules %}
+            <tr class="{% if not rule.is_active %}inactive{% endif %}">
+                <td>{{ rule.id }}</td>
+                <td>
+                    <strong>{{ rule.name }}</strong>
+                    {% if rule.description %}
+                    <br><small class="text-muted">{{ rule.description }}</small>
+                    {% endif %}
+                </td>
+                <td><span class="badge badge-{{ rule.direction }}">{{ rule.direction }}</span></td>
+                <td>{{ rule.priority }}</td>
+                <td><span class="badge badge-result-{{ rule.result }}">{{ rule.result }}</span></td>
+                <td>
+                    <label class="switch">
+                        <input type="checkbox" {% if rule.is_active %}checked{% endif %} 
+                               onchange="toggleRule({{ rule.id }})">
+                        <span class="slider"></span>
+                    </label>
+                </td>
+                <td><small>{{ rule.created_at.strftime('%Y-%m-%d %H:%M') }}</small></td>
+                <td>
+                    <button class="btn btn-sm btn-info" onclick="viewRule({{ rule.id }})">查看</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteRule({{ rule.id }})">删除</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <p>📭 还没有过滤规则</p>
+        <button class="btn btn-primary" onclick="showAddRuleModal()">创建第一个规则</button>
+    </div>
+    {% endif %}
+</div>
+
+<div id="addRuleModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAddRuleModal()">&times;</span>
+        <h3>➕ 添加新规则</h3>
+        <form id="addRuleForm" onsubmit="addRule(event)">
+            <div class="form-group">
+                <label for="name">规则名称 *</label>
+                <input type="text" id="name" name="name" required placeholder="例如: strongshort-trend">
+            </div>
+            
+            <div class="form-group">
+                <label for="description">描述</label>
+                <textarea id="description" name="description" rows="2" placeholder="规则说明..."></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="direction">方向 *</label>
+                    <select id="direction" name="direction" required>
+                        <option value="long">Long (做多)</option>
+                        <option value="short">Short (做空)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">优先级</label>
+                    <input type="number" id="priority" name="priority" value="100" min="1">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="result">结果 *</label>
+                <select id="result" name="result" required>
+                    <option value="pass">Pass (通过)</option>
+                    <option value="strongpass">Strong Pass (强通过)</option>
+                    <option value="reject">Reject (拒绝)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="conditions">条件 (JSON格式) *</label>
+                <textarea id="conditions" name="conditions" rows="6" required 
+                          placeholder='[{"field": "Final_maintrendScore", "operator": "<=", "value": -4}]'></textarea>
+                <small class="text-muted">
+                    示例: [{"field": "TSI", "operator": "&lt;", "value": -30}]
+                </small>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="is_active" checked> 启用此规则
+                </label>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeAddRuleModal()">取消</button>
+                <button type="submit" class="btn btn-primary">创建规则</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showAddRuleModal() {
+    document.getElementById('addRuleModal').style.display = 'block';
+}
+
+function closeAddRuleModal() {
+    document.getElementById('addRuleModal').style.display = 'none';
+    document.getElementById('addRuleForm').reset();
+}
+
+async function addRule(event) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+    
+    try {
+        const response = await fetch('/rules/add', {
+            method: 'POST',
+            body: formData
+        });
+        
+        if (response.ok) {
+            alert('✅ 规则创建成功！');
+            window.location.reload();
+        } else {
+            const error = await response.text();
+            alert('❌ 创建失败: ' + error);
+        }
+    } catch (error) {
+        alert('❌ 请求失败: ' + error.message);
+    }
+}
+
+async function toggleRule(ruleId) {
+    try {
+        const response = await fetch(`/rules/${ruleId}/toggle`, {
+            method: 'POST'
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            console.log(`规则 ${ruleId} 状态已更新: ${data.is_active}`);
+        } else {
+            alert('❌ 切换失败');
+            window.location.reload();
+        }
+    } catch (error) {
+        alert('❌ 请求失败: ' + error.message);
+    }
+}
+
+async function deleteRule(ruleId) {
+    if (!confirm('确定要删除这个规则吗？此操作不可撤销。')) {
+        return;
+    }
+    
+    try {
+        const response = await fetch(`/rules/${ruleId}`, {
+            method: 'DELETE'
+        });
+        
+        if (response.ok) {
+            alert('✅ 规则已删除');
+            window.location.reload();
+        } else {
+            alert('❌ 删除失败');
+        }
+    } catch (error) {
+        alert('❌ 请求失败: ' + error.message);
+    }
+}
+
+function viewRule(ruleId) {
+    window.location.href = '/signals';
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('addRuleModal');
+    if (event.target == modal) {
+        closeAddRuleModal();
+    }
+}
+</script>
+{% endblock %}

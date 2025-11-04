@@ -1,0 +1,6 @@
+pyproject.toml
+webhook_signal_filter.egg-info/PKG-INFO
+webhook_signal_filter.egg-info/SOURCES.txt
+webhook_signal_filter.egg-info/dependency_links.txt
+webhook_signal_filter.egg-info/requires.txt
+webhook_signal_filter.egg-info/top_level.txt

@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}信号处理列表 - Webhook Signal Filter{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📊 信号处理列表</h2>
+    <div class="filters">
+        <select id="statusFilter" onchange="filterByStatus(this.value)">
+            <option value="">所有状态</option>
+            <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>待处理</option>
+            <option value="processing" {% if status_filter == 'processing' %}selected{% endif %}>处理中</option>
+            <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>已完成</option>
+            <option value="failed" {% if status_filter == 'failed' %}selected{% endif %}>失败</option>
+        </select>
+    </div>
+</div>
+
+<div class="stats-cards">
+    <div class="stat-card">
+        <h4>总信号数</h4>
+        <p class="stat-number">{{ total }}</p>
+    </div>
+    <div class="stat-card stat-pending">
+        <h4>待处理</h4>
+        <p class="stat-number">-</p>
+    </div>
+    <div class="stat-card stat-success">
+        <h4>已完成</h4>
+        <p class="stat-number">-</p>
+    </div>
+    <div class="stat-card stat-error">
+        <h4>失败</h4>
+        <p class="stat-number">-</p>
+    </div>
+</div>
+
+<div class="signals-list">
+    {% if signals %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>股票代码</th>
+                <th>动作</th>
+                <th>时间框架</th>
+                <th>价格</th>
+                <th>状态</th>
+                <th>决策</th>
+                <th>创建时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for signal in signals %}
+            <tr class="status-{{ signal.status }}">
+                <td>{{ signal.id }}</td>
+                <td><strong>{{ signal.ticker }}</strong></td>
+                <td>
+                    <span class="badge badge-action-{{ signal.action }}">
+                        {% if signal.action == 'buy' or signal.action == 'long' %}📈 做多
+                        {% elif signal.action == 'sell' or signal.action == 'short' %}📉 做空
+                        {% else %}{{ signal.action }}{% endif %}
+                    </span>
+                </td>
+                <td>{{ signal.timeframe }}</td>
+                <td>${{ signal.price }}</td>
+                <td>
+                    <span class="badge badge-status-{{ signal.status }}">
+                        {% if signal.status == 'pending' %}⏳ 待处理
+                        {% elif signal.status == 'processing' %}🔄 处理中
+                        {% elif signal.status == 'completed' %}✅ 已完成
+                        {% elif signal.status == 'failed' %}❌ 失败
+                        {% else %}{{ signal.status }}{% endif %}
+                    </span>
+                </td>
+                <td>
+                    {% if signal.final_decision %}
+                    <span class="badge badge-decision-{{ signal.final_decision }}">
+                        {{ signal.final_decision }}
+                    </span>
+                    {% else %}-{% endif %}
+                </td>
+                <td><small>{{ signal.created_at.strftime('%m-%d %H:%M:%S') }}</small></td>
+                <td>
+                    <button class="btn btn-sm btn-info" onclick="viewDetail({{ signal.id }})">详情</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if total_pages > 1 %}
+    <div class="pagination">
+        {% if page > 1 %}
+        <a href="?page={{ page - 1 }}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="btn btn-sm">← 上一页</a>
+        {% endif %}
+        
+        <span>第 {{ page }} / {{ total_pages }} 页</span>
+        
+        {% if page < total_pages %}
+        <a href="?page={{ page + 1 }}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="btn btn-sm">下一页 →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+    {% else %}
+    <div class="empty-state">
+        <p>📭 暂无信号数据</p>
+        <small>等待TradingView发送webhook信号...</small>
+    </div>
+    {% endif %}
+</div>
+
+<div id="signalDetailModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeDetailModal()">&times;</span>
+        <h3>📊 信号详情</h3>
+        <div id="signalDetailContent">
+            加载中...
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function filterByStatus(status) {
+    const url = new URL(window.location);
+    if (status) {
+        url.searchParams.set('status', status);
+    } else {
+        url.searchParams.delete('status');
+    }
+    url.searchParams.set('page', '1');
+    window.location.href = url.toString();
+}
+
+async function viewDetail(signalId) {
+    const modal = document.getElementById('signalDetailModal');
+    const content = document.getElementById('signalDetailContent');
+    
+    modal.style.display = 'block';
+    content.innerHTML = '加载中...';
+    
+    try {
+        const response = await fetch(`/api/signals/${signalId}`);
+        if (!response.ok) throw new Error('加载失败');
+        
+        const signal = await response.json();
+        
+        content.innerHTML = `
+            <div class="detail-grid">
+                <div class="detail-row"><strong>ID:</strong> ${signal.id}</div>
+                <div class="detail-row"><strong>股票代码:</strong> ${signal.ticker}</div>
+                <div class="detail-row"><strong>动作:</strong> ${signal.action}</div>
+                <div class="detail-row"><strong>时间框架:</strong> ${signal.timeframe}</div>
+                <div class="detail-row"><strong>HTF时间框架:</strong> ${signal.htf_timeframe || '-'}</div>
+                <div class="detail-row"><strong>价格:</strong> $${signal.price}</div>
+                <div class="detail-row"><strong>状态:</strong> ${signal.status}</div>
+                <div class="detail-row"><strong>最终决策:</strong> ${signal.final_decision || '-'}</div>
+                <div class="detail-row"><strong>决策原因:</strong> ${signal.decision_reason || '-'}</div>
+                <div class="detail-row"><strong>创建时间:</strong> ${signal.created_at}</div>
+                <div class="detail-row"><strong>更新时间:</strong> ${signal.updated_at || '-'}</div>
+            </div>
+            
+            ${signal.filter_analysis ? `
+                <h4>🔍 过滤分析</h4>
+                <pre>${JSON.stringify(signal.filter_analysis, null, 2)}</pre>
+            ` : ''}
+            
+            <h4>📦 原始数据</h4>
+            <pre>${JSON.stringify(signal.raw_data, null, 2)}</pre>
+        `;
+    } catch (error) {
+        content.innerHTML = `<p class="error">❌ 加载失败: ${error.message}</p>`;
+    }
+}
+
+function closeDetailModal() {
+    document.getElementById('signalDetailModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('signalDetailModal');
+    if (event.target == modal) {
+        closeDetailModal();
+    }
+}
+
+setInterval(() => {
+    location.reload();
+}, 30000);
+</script>
+{% endblock %}

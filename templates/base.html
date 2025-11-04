@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Webhook Signal Filter{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎯 Webhook Signal Filter</h1>
+            <ul class="nav-menu">
+                <li><a href="/signals" {% if request.url.path == '/signals' %}class="active"{% endif %}>信号列表</a></li>
+                <li><a href="/rules" {% if request.url.path == '/rules' %}class="active"{% endif %}>过滤规则</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Webhook Signal Filter System | <a href="/health" target="_blank">健康检查</a></p>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

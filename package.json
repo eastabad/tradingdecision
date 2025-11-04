@@ -1,0 +1,11 @@
+{
+  "name": "webhook-signal-filter",
+  "version": "1.0.0",
+  "description": "TradingView data collection with Node.js",
+  "scripts": {
+    "start": "node tradingview_scraper.js"
+  },
+  "dependencies": {
+    "@mathieuc/tradingview": "^3.5.2"
+  }
+}
