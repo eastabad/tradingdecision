@@ -443,6 +443,7 @@ async def test_collection_api(request: Request):
         symbol = payload.get('symbol', '').strip()
         timeframe = payload.get('timeframe', '15')
         chart_url = payload.get('chart_url', '').strip()
+        indicator_filter = payload.get('indicator_filter', '').strip()
         
         if not symbol or not chart_url:
             return JSONResponse({
@@ -450,7 +451,7 @@ async def test_collection_api(request: Request):
                 "error": "股票代码和Chart URL不能为空"
             })
         
-        logger.info(f"🧪 测试数据采集: {symbol} @ {timeframe}分钟, URL: {chart_url}")
+        logger.info(f"🧪 测试数据采集: {symbol} @ {timeframe}分钟, URL: {chart_url}, 指标过滤: {indicator_filter or '(所有指标)'}")
         
         session_id = os.getenv('TRADINGVIEW_SESSION_ID', '')
         sessionid_sign = os.getenv('TRADINGVIEW_SESSIONID_SIGN', '')
@@ -472,10 +473,11 @@ async def test_collection_api(request: Request):
             symbol,
             str(timeframe),
             chart_id,
-            '60'
+            '60',
+            indicator_filter
         ]
         
-        logger.info(f"📡 执行采集命令: node tradingview_scraper.js {symbol} {timeframe} {chart_id}")
+        logger.info(f"📡 执行采集命令: node tradingview_scraper.js {symbol} {timeframe} {chart_id} {indicator_filter}")
         
         result = subprocess.run(
             cmd,

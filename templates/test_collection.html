@@ -40,6 +40,13 @@
             <small>测试不同的Chart URL以确认哪些可用</small>
         </div>
 
+        <div class="form-group">
+            <label for="indicatorFilter">🎯 指标过滤 (可选)</label>
+            <input type="text" id="indicatorFilter" name="indicatorFilter" placeholder="例如: @TDindicator ABAD">
+            <small>只加载包含此关键词的指标（留空则加载所有指标，但会很慢）<br>
+            推荐：<strong>@TDindicator ABAD</strong> 或其他特定指标名称</small>
+        </div>
+
         <div class="form-actions">
             <button type="button" onclick="testCollection()" class="btn btn-primary" id="testBtn">
                 🚀 开始采集
@@ -250,6 +257,7 @@ async function testCollection() {
     const symbol = document.getElementById('symbol').value.trim();
     const timeframe = document.getElementById('timeframe').value;
     const chartUrl = document.getElementById('chartUrl').value;
+    const indicatorFilter = document.getElementById('indicatorFilter').value.trim();
     
     if (!symbol || !timeframe || !chartUrl) {
         alert('请填写所有必填字段');
@@ -278,7 +286,8 @@ async function testCollection() {
             body: JSON.stringify({
                 symbol: symbol,
                 timeframe: timeframe,
-                chart_url: chartUrl
+                chart_url: chartUrl,
+                indicator_filter: indicatorFilter
             })
         });
         
