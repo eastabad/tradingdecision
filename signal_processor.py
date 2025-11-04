@@ -681,13 +681,14 @@ class SignalProcessor:
             # 提取动能一致性状态
             momentum_check = score_details.get('momentum_check', {})
             wavematrix_status = momentum_check.get('wavematrix_status', '未知')
+            aligned_count = momentum_check.get('aligned_count', 0)
             
             # ========== 组合最终结果 ==========
             # 新格式：分三行显示
             # Signal: A+, WMvalue: 22.68
-            # 动能一致性: 强势上涨
+            # 动能一致性: 强势上涨 (4/4)
             # HTF: strongpass, WMvalue: 34.52
-            final_rating = f"Signal: {abc_rating}, WMvalue: {wm_value}\n动能一致性: {wavematrix_status}\nHTF: {htf_decision}, WMvalue: {htf_wm_value}"
+            final_rating = f"Signal: {abc_rating}, WMvalue: {wm_value}\n动能一致性: {wavematrix_status} ({aligned_count}/4)\nHTF: {htf_decision}, WMvalue: {htf_wm_value}"
             logger.info(f"🏆 最终评级:\n{final_rating}")
             
             # 保存数据快照
