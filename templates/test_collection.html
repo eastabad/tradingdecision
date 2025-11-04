@@ -41,10 +41,10 @@
         </div>
 
         <div class="form-group">
-            <label for="indicatorFilter">🎯 指标过滤 (可选)</label>
-            <input type="text" id="indicatorFilter" name="indicatorFilter" placeholder="例如: @TDindicator ABAD">
-            <small>只加载包含此关键词的指标（留空则加载所有指标，但会很慢）<br>
-            推荐：<strong>@TDindicator ABAD</strong> 或其他特定指标名称</small>
+            <label for="indicatorFilter">🎯 指标过滤 (推荐)</label>
+            <input type="text" id="indicatorFilter" name="indicatorFilter" value="@TDindicator ABAD" placeholder="例如: @TDindicator ABAD">
+            <small>默认：<strong>@TDindicator ABAD</strong>（建议保持默认值以获得最佳性能）<br>
+            留空将加载所有628个指标，可能导致超时</small>
         </div>
 
         <div class="form-actions">
@@ -297,8 +297,9 @@ async function testCollection() {
             resultStatus.className = 'alert alert-success';
             resultStatus.innerHTML = '✅ 数据采集成功！';
             
-            const indicators = data.data || {};
-            const indicatorCount = Object.keys(indicators).length;
+            const studies = data.data?.studies || [];
+            const indicatorCount = data.indicator_count || studies.length;
+            const plotCount = data.plot_count || 0;
             
             let html = `
                 <div class="result-item">
@@ -318,17 +319,35 @@ async function testCollection() {
                     <div class="result-value">${data.elapsed ? data.elapsed.toFixed(2) : 'N/A'} 秒</div>
                 </div>
                 <div class="result-item">
-                    <div class="result-label">📊 采集到的指标 (${indicatorCount}个)</div>
+                    <div class="result-label">📊 采集统计</div>
+                    <div class="result-value">
+                        <strong>${indicatorCount}</strong> 个指标，共 <strong>${plotCount}</strong> 个plot线
+                    </div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">📈 采集到的数据</div>
                     <div class="indicator-grid">
             `;
             
-            for (const [key, value] of Object.entries(indicators)) {
-                html += `
-                    <div class="indicator-item">
-                        <div class="indicator-name">${key}</div>
-                        <div class="indicator-value">${typeof value === 'number' ? value.toFixed(4) : value}</div>
-                    </div>
-                `;
+            // 遍历所有指标的所有plot
+            for (const study of studies) {
+                const studyName = study.name || '未知指标';
+                const plots = study.plots || [];
+                
+                for (const plot of plots) {
+                    const plotName = plot.name;
+                    const plotValue = plot.value;
+                    const displayValue = plotValue !== null && plotValue !== undefined 
+                        ? (typeof plotValue === 'number' ? plotValue.toFixed(4) : plotValue)
+                        : 'N/A';
+                    
+                    html += `
+                        <div class="indicator-item">
+                            <div class="indicator-name">${plotName}</div>
+                            <div class="indicator-value">${displayValue}</div>
+                        </div>
+                    `;
+                }
             }
             
             html += `

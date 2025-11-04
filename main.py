@@ -503,13 +503,21 @@ async def test_collection_api(request: Request):
             last_line = output_lines[-1] if output_lines else '{}'
             data = json.loads(last_line)
             
-            logger.info(f"✅ 数据采集成功: {len(data)} 个指标, 耗时 {elapsed:.2f}秒")
+            # 计算总plot数量
+            total_plots = 0
+            if 'studies' in data:
+                for study in data['studies']:
+                    if 'plots' in study:
+                        total_plots += len(study['plots'])
+            
+            logger.info(f"✅ 数据采集成功: {len(data.get('studies', []))} 个指标, {total_plots} 个plot, 耗时 {elapsed:.2f}秒")
             
             return JSONResponse({
                 "success": True,
                 "data": data,
                 "elapsed": elapsed,
-                "indicator_count": len(data)
+                "indicator_count": len(data.get('studies', [])),
+                "plot_count": total_plots
             })
             
         except json.JSONDecodeError as e:
