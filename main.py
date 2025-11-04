@@ -473,17 +473,17 @@ async def test_collection_api(request: Request):
             symbol,
             str(timeframe),
             chart_id,
-            '60',
+            '25',
             indicator_filter
         ]
         
-        logger.info(f"📡 执行采集命令: node tradingview_scraper.js {symbol} {timeframe} {chart_id} {indicator_filter}")
+        logger.info(f"📡 执行采集命令: node tradingview_scraper.js {symbol} {timeframe} {chart_id} (过滤: {indicator_filter or '无'})")
         
         result = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
-            timeout=60,
+            timeout=90,
             cwd=os.getcwd()
         )
         
