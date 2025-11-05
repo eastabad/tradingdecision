@@ -127,6 +127,7 @@ def process_signal_sync(signal_id: int):
     thread_id = threading.get_ident()
     logger.info(f"🔵 [线程 {thread_id}] 开始处理信号 {signal_id}")
     
+    loop = None
     try:
         conn = get_db_connection()
         cursor = conn.cursor(cursor_factory=RealDictCursor)
@@ -147,13 +148,19 @@ def process_signal_sync(signal_id: int):
         
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
-        loop.run_until_complete(processor.process_signal(signal_id, signal_data))
-        loop.close()
+        try:
+            loop.run_until_complete(processor.process_signal(signal_id, signal_data))
+        finally:
+            # 确保event loop总是被关闭（即使发生异常）
+            loop.close()
         
         logger.info(f"✅ [线程 {thread_id}] 信号 {signal_id} 处理完成")
         
     except Exception as e:
         logger.error(f"❌ [线程 {thread_id}] 处理信号 {signal_id} 失败: {e}", exc_info=True)
+        # 确保loop被清理
+        if loop and not loop.is_closed():
+            loop.close()
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -682,9 +689,9 @@ async def manual_test_api(request: Request):
         source_data = None if current_is_exception else source_data_raw
         htf_data = None if htf_is_exception else htf_data_raw
         
-        # 检查是否成功（非None且非异常）
-        current_success = source_data is not None and not current_is_exception
-        htf_success = htf_data is not None and not htf_is_exception
+        # 检查是否成功（非None且非异常）- 空字典{}也是有效数据
+        current_success = (source_data is not None) and not current_is_exception
+        htf_success = (htf_data is not None) and not htf_is_exception
         
         # 记录详细结果
         logger.info(f"📊 采集结果汇总:")

@@ -978,9 +978,9 @@ class SignalProcessor:
             current_is_exception = isinstance(current_tf_data, Exception)
             htf_is_exception = isinstance(htf_data, Exception)
             
-            # 检查是否成功（非None且非异常）
-            current_success = current_tf_data and not current_is_exception
-            htf_success = htf_data and not htf_is_exception
+            # 检查是否成功（非None且非异常）- 修复：空字典{}也应视为有效数据
+            current_success = (current_tf_data is not None) and not current_is_exception
+            htf_success = (htf_data is not None) and not htf_is_exception
             
             # 记录详细结果
             logger.info(f"📊 采集结果汇总:")
