@@ -670,26 +670,30 @@ async def manual_test_api(request: Request):
         collection_time = round(time.time() - collection_start, 2)
         logger.info(f"⏱️ 并发采集总耗时: {collection_time}秒")
         
-        # 提取结果
-        source_data = results[0]
-        htf_data = results[1]
+        # 提取结果并处理异常
+        source_data_raw = results[0]
+        htf_data_raw = results[1]
         
-        # 检查是否为异常
-        current_is_exception = isinstance(source_data, Exception)
-        htf_is_exception = isinstance(htf_data, Exception)
+        # 检查是否为异常并转换为None
+        current_is_exception = isinstance(source_data_raw, Exception)
+        htf_is_exception = isinstance(htf_data_raw, Exception)
+        
+        # 清理数据：如果是异常则转为None
+        source_data = None if current_is_exception else source_data_raw
+        htf_data = None if htf_is_exception else htf_data_raw
         
         # 检查是否成功（非None且非异常）
-        current_success = source_data and not current_is_exception
-        htf_success = htf_data and not htf_is_exception
+        current_success = source_data is not None and not current_is_exception
+        htf_success = htf_data is not None and not htf_is_exception
         
         # 记录详细结果
         logger.info(f"📊 采集结果汇总:")
         logger.info(f"   当前级别({timeframe}分钟): {'✅成功' if current_success else '❌失败'}")
         if current_is_exception:
-            logger.error(f"   当前级别异常: {source_data}")
+            logger.error(f"   当前级别异常: {source_data_raw}")
         logger.info(f"   HTF({higher_timeframe}分钟): {'✅成功' if htf_success else '❌失败'}")
         if htf_is_exception:
-            logger.error(f"   HTF异常: {htf_data}")
+            logger.error(f"   HTF异常: {htf_data_raw}")
         
         # 如果当前级别采集失败，直接返回
         if not current_success:
@@ -779,16 +783,17 @@ async def manual_test_api(request: Request):
                 "data": result_data
             })
         
-        # 评估HTF方向
+        # 评估HTF方向（确保htf_data不是None）
         from trend_filter import filter_signal as evaluate_htf
-        htf_filter_decision, htf_reason = evaluate_htf(action, {'indicators': htf_data}, htf_data)
+        htf_result = evaluate_htf(action, htf_data if htf_data else {})
         
-        # 转换decision为字符串格式
-        htf_decision = htf_filter_decision.name if hasattr(htf_filter_decision, 'name') else str(htf_filter_decision)
+        # 提取结果
+        htf_decision = htf_result['decision']
+        htf_reason = htf_result['reason']
         
         # 简单的HTF方向判断逻辑
         htf_direction = 'unknown'
-        if htf_data:
+        if htf_data and isinstance(htf_data, dict):
             tsi = htf_data.get('TSI', 0)
             if tsi > 0:
                 htf_direction = 'long'
