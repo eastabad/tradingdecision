@@ -1263,7 +1263,7 @@ class SignalProcessor:
             tried_chart_ids = []
         
         max_url_attempts = 3  # 最多尝试3个不同的URL
-        timeout_seconds = 60  # 进程执行超时（从45秒改为60秒）
+        timeout_seconds = 90  # 进程执行超时（增加到90秒以解决冷启动问题）
         
         # 检查是否已达到最大URL尝试次数
         if len(tried_chart_ids) >= max_url_attempts:
@@ -1321,7 +1321,7 @@ class SignalProcessor:
             
             start_time = time.time()
             
-            # 执行采集脚本（超时60秒）
+            # 执行采集脚本（超时90秒 - 为冷启动预留更多时间）
             result = subprocess.run(
                 cmd,
                 capture_output=True,
@@ -1331,6 +1331,10 @@ class SignalProcessor:
             )
             
             elapsed_time = round(time.time() - start_time, 2)
+            
+            # 检测并记录冷启动情况（首次采集通常需要30秒以上）
+            if elapsed_time > 30:
+                logger.warning(f"⏱️ 采集耗时较长 {elapsed_time}秒，可能是冷启动（首次请求需要加载TradingView库）")
             logger.info(f"⏱️ 采集耗时: {elapsed_time}秒")
             
             # 输出JavaScript调试日志（stderr）
