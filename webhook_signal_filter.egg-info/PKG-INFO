@@ -12,3 +12,4 @@ Requires-Dist: requests>=2.31.0
 Requires-Dist: slowapi>=0.1.9
 Requires-Dist: discord-py>=2.3.2
 Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: pytz>=2025.2

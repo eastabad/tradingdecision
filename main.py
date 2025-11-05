@@ -10,6 +10,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 from concurrent.futures import ThreadPoolExecutor
 import asyncio
+import pytz
 
 from fastapi import FastAPI, Request, HTTPException, Form
 from fastapi.responses import JSONResponse, HTMLResponse
@@ -878,6 +879,66 @@ async def health_check():
         )
 
 
+async def warmup_data_collection():
+    """
+    智能预热机制 - 定期采集数据保持系统温暖，避免冷启动
+    
+    策略：
+    - 纽约交易时段 (8:30-17:30 ET): 每13分钟预热一次
+    - 非交易时段: 每小时预热一次
+    - 使用AAPL 15分钟级别数据
+    """
+    ny_tz = pytz.timezone('America/New_York')
+    
+    while True:
+        try:
+            # 获取纽约当前时间
+            now_ny = datetime.now(ny_tz)
+            current_hour = now_ny.hour
+            current_minute = now_ny.minute
+            
+            # 判断是否在交易时段 (8:30-17:30)
+            is_trading_hours = (
+                (current_hour == 8 and current_minute >= 30) or
+                (9 <= current_hour < 17) or
+                (current_hour == 17 and current_minute < 30)
+            )
+            
+            # 确定下次预热间隔
+            if is_trading_hours:
+                interval_minutes = 13  # 交易时段：每13分钟
+                interval_seconds = interval_minutes * 60
+                logger.info(f"🔥 [预热] 交易时段，下次预热间隔: {interval_minutes}分钟")
+            else:
+                interval_minutes = 60  # 非交易时段：每小时
+                interval_seconds = interval_minutes * 60
+                logger.info(f"🔥 [预热] 非交易时段，下次预热间隔: {interval_minutes}分钟")
+            
+            # 执行预热采集
+            logger.info(f"🔥 [预热] 开始预热采集 (AAPL 15分钟) - 纽约时间 {now_ny.strftime('%Y-%m-%d %H:%M:%S %Z')}")
+            
+            try:
+                processor = SignalProcessor()
+                # 采集AAPL 15分钟数据
+                data = await processor._collect_htf_data("NASDAQ:AAPL", "15")
+                
+                if data:
+                    logger.info(f"✅ [预热] 预热成功，采集到 {len(data)} 个指标")
+                else:
+                    logger.warning(f"⚠️ [预热] 预热采集返回空数据")
+                    
+            except Exception as e:
+                logger.error(f"❌ [预热] 预热采集失败: {e}")
+            
+            # 等待下次预热
+            await asyncio.sleep(interval_seconds)
+            
+        except Exception as e:
+            logger.error(f"❌ [预热] 预热任务异常: {e}")
+            # 出错后等待1分钟再重试
+            await asyncio.sleep(60)
+
+
 @app.on_event("startup")
 async def startup_event():
     """应用启动时执行"""
@@ -887,6 +948,10 @@ async def startup_event():
     logger.info(f"📊 数据库: {DATABASE_URL[:30]}...")
     logger.info(f"🔧 最大并发: {MAX_CONCURRENT_SIGNALS}")
     logger.info("=" * 80)
+    
+    # 启动预热任务
+    logger.info("🔥 启动智能预热任务（交易时段13分钟/次，非交易时段60分钟/次）")
+    asyncio.create_task(warmup_data_collection())
 
 
 if __name__ == "__main__":
