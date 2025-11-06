@@ -111,11 +111,22 @@ async def receive_signal(request: Request):
         # 记录原始请求（前200字符）
         logger.info(f"📥 收到webhook请求 (前200字符): {body_str[:200]}")
         
-        # 清理JavaScript特有的NaN值（TradingView可能发送NaN）
-        # 将 NaN 替换为 null，因为JSON标准不支持NaN
-        body_str_cleaned = body_str.replace(': NaN', ': null').replace(':NaN', ':null')
-        body_str_cleaned = body_str_cleaned.replace(': Infinity', ': null').replace(':Infinity', ':null')
-        body_str_cleaned = body_str_cleaned.replace(': -Infinity', ': null').replace(':-Infinity', ':null')
+        # 🔒 关键修复：清理JavaScript特有的非法JSON值（NaN, Infinity, -Infinity）
+        # TradingView可能发送这些JavaScript特有的值，但JSON标准不支持
+        import re
+        
+        # 使用正则表达式全面清理所有变体（包括有无空格的情况）
+        body_str_cleaned = re.sub(r':\s*NaN\b', ': null', body_str)  # : NaN 或 :NaN
+        body_str_cleaned = re.sub(r':\s*Infinity\b', ': null', body_str_cleaned)  # : Infinity
+        body_str_cleaned = re.sub(r':\s*-Infinity\b', ': null', body_str_cleaned)  # : -Infinity
+        
+        # 清理数组中的情况：[NaN] 或 [NaN, 123]
+        body_str_cleaned = re.sub(r',\s*NaN\b', ', null', body_str_cleaned)
+        body_str_cleaned = re.sub(r',\s*Infinity\b', ', null', body_str_cleaned)
+        body_str_cleaned = re.sub(r',\s*-Infinity\b', ', null', body_str_cleaned)
+        body_str_cleaned = re.sub(r'\[\s*NaN\b', '[null', body_str_cleaned)
+        body_str_cleaned = re.sub(r'\[\s*Infinity\b', '[null', body_str_cleaned)
+        body_str_cleaned = re.sub(r'\[\s*-Infinity\b', '[null', body_str_cleaned)
         
         # 尝试解析JSON
         try:
