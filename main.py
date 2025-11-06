@@ -490,6 +490,71 @@ async def webhook_logs_page(request: Request, limit: int = 50):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.get("/discord-logs", response_class=HTMLResponse)
+async def discord_logs_page(request: Request, limit: int = 100):
+    """Discord发送日志查看页面 - 显示Discord通知发送历史"""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor(cursor_factory=RealDictCursor)
+        
+        # 获取最近的Discord发送日志（关联信号信息）
+        cursor.execute("""
+            SELECT 
+                l.id,
+                l.signal_id,
+                s.ticker,
+                s.action,
+                s.timeframe,
+                s.final_decision,
+                l.webhook_name,
+                l.status_code,
+                l.success,
+                l.error_message,
+                l.payload,
+                l.created_at,
+                TO_CHAR(l.created_at, 'MM-DD HH24:MI:SS') as created_time
+            FROM discord_notification_logs l
+            LEFT JOIN signal_events s ON l.signal_id = s.id
+            ORDER BY l.created_at DESC
+            LIMIT %s
+        """, (limit,))
+        
+        logs = cursor.fetchall()
+        
+        # 统计信息
+        cursor.execute("""
+            SELECT 
+                COUNT(*) as total,
+                SUM(CASE WHEN success THEN 1 ELSE 0 END) as success_count,
+                SUM(CASE WHEN NOT success THEN 1 ELSE 0 END) as failure_count
+            FROM discord_notification_logs
+            WHERE created_at > NOW() - INTERVAL '24 hours'
+        """)
+        stats = cursor.fetchone()
+        
+        cursor.close()
+        conn.close()
+        
+        # 转换为可JSON序列化的格式
+        logs_list = []
+        for log in logs:
+            log_dict = convert_db_record_to_json(log)
+            logs_list.append(log_dict)
+        
+        stats_dict = convert_db_record_to_json(stats) if stats else {'total': 0, 'success_count': 0, 'failure_count': 0}
+        
+        return templates.TemplateResponse("discord_logs.html", {
+            "request": request,
+            "logs": logs_list,
+            "stats": stats_dict,
+            "limit": limit
+        })
+        
+    except Exception as e:
+        logger.error(f"❌ 获取Discord日志失败: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @app.get("/signals", response_class=HTMLResponse)
 async def signals_page(request: Request, page: int = 1, status: str = None):
     """信号处理列表页面"""

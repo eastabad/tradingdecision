@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord发送日志 - Webhook Migration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .nav-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-link {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: #5568d3;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .stat-card.success .stat-value {
+            color: #10b981;
+        }
+        
+        .stat-card.failure .stat-value {
+            color: #ef4444;
+        }
+        
+        .logs-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .auto-refresh {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .log-table th {
+            background: #f9fafb;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+            font-size: 14px;
+        }
+        
+        .log-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+        
+        .log-table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-failure {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .webhook-name {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .signal-info {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .error-message {
+            font-size: 12px;
+            color: #dc2626;
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .view-payload {
+            padding: 4px 8px;
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .view-payload:hover {
+            background: #e5e7eb;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 25px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-close {
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+        }
+        
+        .modal-close:hover {
+            color: #333;
+        }
+        
+        .json-viewer {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+        }
+        
+        .json-viewer pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+        
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 768px) {
+            .log-table {
+                font-size: 12px;
+            }
+            
+            .log-table th,
+            .log-table td {
+                padding: 8px;
+            }
+            
+            .error-message {
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📨 Discord发送日志</h1>
+            <p style="color: #666; margin-top: 5px;">实时监控Discord通知发送状态</p>
+            <div class="nav-links">
+                <a href="/" class="nav-link">🏠 首页</a>
+                <a href="/signals" class="nav-link">📊 信号列表</a>
+                <a href="/webhook-logs" class="nav-link">📝 Webhook日志</a>
+                <a href="/discord-logs" class="nav-link" style="background: #764ba2;">📨 Discord日志</a>
+            </div>
+        </header>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">24小时发送总数</div>
+                <div class="stat-value">{{ stats.total or 0 }}</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">✅ 成功发送</div>
+                <div class="stat-value">{{ stats.success_count or 0 }}</div>
+            </div>
+            <div class="stat-card failure">
+                <div class="stat-label">❌ 发送失败</div>
+                <div class="stat-value">{{ stats.failure_count or 0 }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">📈 成功率</div>
+                <div class="stat-value">
+                    {% if stats.total and stats.total > 0 %}
+                        {{ "%.1f"|format((stats.success_count / stats.total * 100)) }}%
+                    {% else %}
+                        0.0%
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="logs-container">
+            <div class="filter-bar">
+                <h2 style="font-size: 20px; color: #333;">发送历史记录</h2>
+                <div class="auto-refresh">
+                    <span>自动刷新</span>
+                    <label style="cursor: pointer;">
+                        <input type="checkbox" id="autoRefresh" checked>
+                        <span id="refreshTimer">30s</span>
+                    </label>
+                </div>
+            </div>
+            
+            {% if logs and logs|length > 0 %}
+            <table class="log-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>时间</th>
+                        <th>信号ID</th>
+                        <th>股票代码</th>
+                        <th>操作</th>
+                        <th>决策结果</th>
+                        <th>Webhook名称</th>
+                        <th>状态</th>
+                        <th>状态码</th>
+                        <th>错误信息</th>
+                        <th>Payload</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.id }}</td>
+                        <td>{{ log.created_time }}</td>
+                        <td>
+                            {% if log.signal_id %}
+                                <a href="/signals?id={{ log.signal_id }}" style="color: #667eea; text-decoration: none;">
+                                    #{{ log.signal_id }}
+                                </a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if log.ticker %}
+                                <span class="signal-info">{{ log.ticker }}</span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if log.action %}
+                                {{ log.action }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if log.final_decision %}
+                                <span style="font-size: 12px; color: #666;">{{ log.final_decision }}</span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="webhook-name">{{ log.webhook_name }}</span>
+                        </td>
+                        <td>
+                            {% if log.success %}
+                                <span class="status-badge status-success">✓ 成功</span>
+                            {% else %}
+                                <span class="status-badge status-failure">✗ 失败</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if log.status_code %}
+                                {{ log.status_code }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if log.error_message %}
+                                <span class="error-message" title="{{ log.error_message }}">
+                                    {{ log.error_message }}
+                                </span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="view-payload" onclick="viewPayload({{ log.id }})">
+                                查看
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                </svg>
+                <h3>暂无Discord发送日志</h3>
+                <p style="margin-top: 10px;">等待系统发送Discord通知...</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Payload查看模态框 -->
+    <div id="payloadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Payload详情</h2>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="json-viewer">
+                <pre id="payloadContent"></pre>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Payload数据存储
+        const payloads = {
+            {% for log in logs %}
+            {{ log.id }}: {{ log.payload|tojson|safe }},
+            {% endfor %}
+        };
+        
+        // 查看Payload
+        function viewPayload(logId) {
+            const payload = payloads[logId];
+            if (payload) {
+                document.getElementById('payloadContent').textContent = JSON.stringify(payload, null, 2);
+                document.getElementById('payloadModal').style.display = 'block';
+            }
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('payloadModal').style.display = 'none';
+        }
+        
+        // 点击外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('payloadModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // 自动刷新功能
+        let refreshInterval;
+        let countdown = 30;
+        
+        function updateTimer() {
+            countdown--;
+            document.getElementById('refreshTimer').textContent = countdown + 's';
+            
+            if (countdown <= 0) {
+                window.location.reload();
+            }
+        }
+        
+        function startAutoRefresh() {
+            countdown = 30;
+            refreshInterval = setInterval(updateTimer, 1000);
+        }
+        
+        function stopAutoRefresh() {
+            clearInterval(refreshInterval);
+            document.getElementById('refreshTimer').textContent = '已暂停';
+        }
+        
+        document.getElementById('autoRefresh').addEventListener('change', function() {
+            if (this.checked) {
+                startAutoRefresh();
+            } else {
+                stopAutoRefresh();
+            }
+        });
+        
+        // 页面加载时启动自动刷新
+        if (document.getElementById('autoRefresh').checked) {
+            startAutoRefresh();
+        }
+    </script>
+</body>
+</html>

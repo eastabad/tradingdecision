@@ -13,6 +13,7 @@
             <ul class="nav-menu">
                 <li><a href="/signals" {% if request.url.path == '/signals' or request.url.path == '/' %}class="active"{% endif %}>📊 信号列表</a></li>
                 <li><a href="/webhook-logs" {% if request.url.path == '/webhook-logs' %}class="active"{% endif %}>📡 Webhook日志</a></li>
+                <li><a href="/discord-logs" {% if request.url.path == '/discord-logs' %}class="active"{% endif %}>📨 Discord日志</a></li>
                 <li><a href="/rating-rules" {% if request.url.path == '/rating-rules' %}class="active"{% endif %}>⭐ ABC评级</a></li>
                 <li><a href="/rules" {% if request.url.path == '/rules' %}class="active"{% endif %}>🔍 HTF规则</a></li>
                 <li><a href="/manual-test" {% if request.url.path == '/manual-test' %}class="active"{% endif %}>🎯 手动测试</a></li>

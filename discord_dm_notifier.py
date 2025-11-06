@@ -6,6 +6,7 @@ Discord Webhook通知模块
 import os
 import logging
 import psycopg2
+from psycopg2.extras import Json
 import requests
 from typing import Dict, List, Optional
 
@@ -206,19 +207,53 @@ async def send_filter_result_to_discord(signal_id: int, signal_data: Dict,
         
         # 发送到所有webhook
         for webhook in webhooks:
+            success = False
+            status_code = None
+            error_message = None
+            
             try:
                 response = requests.post(webhook['webhook_url'], json=message, timeout=10)
+                status_code = response.status_code
                 
                 # 接受200和204作为成功状态码
                 # 200: 自定义API（如TARGET_API_URL）
                 # 204: Discord标准webhook
                 if response.status_code in [200, 204]:
+                    success = True
                     logger.info(f"✅ Discord通知已发送到 {webhook['name']} (信号 {signal_id}, 状态码: {response.status_code})")
                 else:
+                    error_message = f"HTTP {response.status_code}: {response.text[:200]}"
                     logger.error(f"❌ Discord发送失败 ({webhook['name']}): {response.status_code} - {response.text}")
             
             except Exception as e:
+                error_message = str(e)
                 logger.error(f"❌ 发送到 {webhook['name']} 失败: {e}")
+            
+            # 记录发送历史到数据库
+            try:
+                database_url = os.getenv('DATABASE_URL')
+                conn = psycopg2.connect(database_url)
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    INSERT INTO discord_notification_logs 
+                    (signal_id, webhook_name, webhook_url, status_code, success, error_message, payload)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                """, (
+                    signal_id,
+                    webhook['name'],
+                    webhook['webhook_url'],
+                    status_code,
+                    success,
+                    error_message,
+                    Json(message)
+                ))
+                
+                conn.commit()
+                cursor.close()
+                conn.close()
+            except Exception as log_error:
+                logger.error(f"❌ 记录Discord发送日志失败: {log_error}")
         
     except Exception as e:
         logger.error(f"❌ 发送Discord通知失败: {e}", exc_info=True)
