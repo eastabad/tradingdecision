@@ -10,6 +10,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 import asyncio
 import pytz
+import httpx
 
 from fastapi import FastAPI, Request, HTTPException, Form
 from fastapi.responses import JSONResponse, HTMLResponse

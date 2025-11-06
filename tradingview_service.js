@@ -140,7 +140,10 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
           }
 
           console.log(`[INFO] 正在加载指标: ${matchedIndicator.name}`);
-          const study = new chart.Study(matchedIndicator);
+          
+          // 使用TradingView.getIndicator()获取指标实例
+          const indicatorInstance = await TradingView.getIndicator(matchedIndicator.pineId, matchedIndicator.pineVersion);
+          const study = new chart.Study(indicatorInstance);
 
           study.onReady(() => {
             console.log(`[INFO] 指标 "${matchedIndicator.name}" 已就绪`);
