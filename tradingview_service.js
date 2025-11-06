@@ -83,15 +83,29 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
     error: null,
   };
 
+  // 清理函数（防止资源泄漏）
+  const cleanup = () => {
+    try {
+      if (chart && chart.delete) {
+        chart.delete();
+        console.log('[INFO] Chart session已清理');
+      }
+    } catch (err) {
+      console.warn('[WARN] Chart cleanup失败:', err);
+    }
+  };
+
   return new Promise((resolve, reject) => {
     // 设置超时保护
     const timeout = setTimeout(() => {
+      cleanup();
       reject(new Error(`采集超时（${duration + 10}秒）`));
     }, (duration + 10) * 1000);
 
     // 错误处理
     chart.onError((...err) => {
       clearTimeout(timeout);
+      cleanup();
       console.error('[ERROR] Chart error:', ...err);
       collectedData.error = err.join(' ');
       reject(new Error(collectedData.error));
@@ -177,11 +191,13 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
           // 等待数据收集
           setTimeout(() => {
             clearTimeout(timeout);
+            cleanup();
             resolve(collectedData);
           }, duration * 1000);
 
         } catch (error) {
           clearTimeout(timeout);
+          cleanup();
           reject(error);
         }
       })();
@@ -189,6 +205,7 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
       // 无chartId，简单返回
       setTimeout(() => {
         clearTimeout(timeout);
+        cleanup();
         resolve(collectedData);
       }, duration * 1000);
     }

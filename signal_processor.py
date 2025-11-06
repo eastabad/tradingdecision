@@ -1332,7 +1332,7 @@ class SignalProcessor:
         
         # === 模式选择：微服务 vs Subprocess ===
         if USE_MICROSERVICE:
-            logger.info(f"📡 使用微服务模式采集数据")
+            logger.info(f"📡 尝试使用微服务模式采集数据")
             
             # 确保symbol格式正确
             if ':' not in symbol:
@@ -1349,7 +1349,16 @@ class SignalProcessor:
             chart_id = self._extract_chart_id_static(chart_url) if chart_url else None
             
             # 调用微服务（内置指数退避重试）
-            return await self._collect_via_microservice(full_symbol, normalized_tf, chart_id)
+            result = await self._collect_via_microservice(full_symbol, normalized_tf, chart_id)
+            
+            # **Critical: 微服务失败时fallback到subprocess模式**
+            if result is None:
+                logger.warning(f"⚠️ 微服务采集失败，降级到Subprocess模式")
+                logger.info(f"🔧 使用Subprocess模式采集数据（fallback）")
+                # 继续执行下面的subprocess逻辑
+            else:
+                logger.info(f"✅ 微服务采集成功，返回数据")
+                return result
         
         # === Subprocess模式（传统方式，保留作为备份） ===
         logger.info(f"🔧 使用Subprocess模式采集数据（传统方式）")
