@@ -1,0 +1,173 @@
+2025-11-06 13:23:07.80
+a61041cb
+User
+INFO: 35.191.78.104:0 - "GET /webhook-logs HTTP/1.1" 200 OK
+2025-11-06 13:23:07.81
+a61041cb
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-06 13:23:07.81
+a61041cb
+User
+INFO: 35.191.78.108:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-06 13:23:07.96
+a61041cb
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:23:08.09
+a61041cb
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-06 13:23:08.09
+a61041cb
+User
+INFO: 35.191.78.105:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-06 13:23:08.17
+a61041cb
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:23:09.02
+a61041cb
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:23:09.76
+a61041cb
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:23:09.98
+a61041cb
+User
+[INFO] Chart session已清理
+2025-11-06 13:23:09.98
+a61041cb
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-06 13:23:09.98
+a61041cb
+User
+INFO:signal_processor:✅ 微服务采集成功: 46 个指标
+2025-11-06 13:23:09.98
+a61041cb
+User
+INFO:signal_processor:✅ 微服务采集成功，返回数据
+2025-11-06 13:23:10.27
+a61041cb
+User
+[INFO] Chart session已清理
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:signal_processor:✅ 微服务采集成功: 46 个指标
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:signal_processor:✅ 微服务采集成功，返回数据
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:signal_processor:⏱️ 并发采集总耗时: 16.22秒
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:signal_processor:📊 采集结果汇总:
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:signal_processor: 当前级别(15分钟): ✅成功
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:signal_processor: HTF(60分钟): ✅成功
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:signal_processor:✅ 两个时间框架数据采集都成功
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:signal_processor:✅ 当前级别: 5 个指标
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:signal_processor:✅ HTF: 5 个指标
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter:============================================================
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter:🧠 开始当前级别自我信号智能评级
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter:📊 方向: short, 参考价格: 0
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter:============================================================
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter:📊 TSI=0, TSIHA=0, TSIMASTATUS=0, RSIHA=0, Wavematrixtrend=0
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: 动能一致性: 0/4个指标看跌: 无 - ❌ 不通过
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: TSI阈值: TSI=0.00 > -38.5 (避免超卖) - ✅ 通过
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter:📊 步骤2: 评分加权系统（归一化）
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: Wave指标原始值: Wavematrixtrend=0, MomentumState=0, TSIMASTATUS=0, TSIHA=0, RSIHA=0
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: Wave加权计算: (0×1.2) + (0×1.2) + (0×1.2) + (0×0.7) + (0×0.7) = 0.00 → 限制到0.00
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: 结构POC: Daily=None, Weekly=None, Monthly=None
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: 结构评分: 0 (中性)
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: 主图趋势分: 0/6 → 归一化0.0000 → 加权0.0000
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: Wave动能分: 0.0/5 → 归一化0.0000 → 加权0.0000
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: 结构位置分: 0.0/2 → 归一化0.0000 → 加权0.0000
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter: 归一化总分: 0.0000
+
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter:📊 归一化总分: 0.0000
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter:📋 动能一致性: {'passed': False, 'aligned_count': 0, 'details': '0/4个指标看跌: 无', 'wavematrix_status': '分歧', 'wavematrix_value': 0}
+2025-11-06 13:23:10.27
+a61041cb
+User
+INFO:intelligent_filter:🎯 评级结果: C, 总分: 0.0000, WMvalue: 0.00
