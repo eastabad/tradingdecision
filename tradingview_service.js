@@ -462,10 +462,24 @@ app.post('/scrape', async (req, res) => {
     // 🔒 使用队列化采集（防止并发冲突）
     const data = await queuedScrapeData(symbol, timeframe, chartId, duration || 15);
 
+    // 🔄 扁平化数据：将 studies[0].plots 数组转换为字典
+    const flatData = {
+      symbol: data.symbol,
+      timeframe: data.timeframe,
+      chartId: data.chartId,
+      error: data.error
+    };
+    
+    if (data.studies && data.studies.length > 0 && data.studies[0].plots) {
+      data.studies[0].plots.forEach(plot => {
+        flatData[plot.name] = plot.value;
+      });
+    }
+
     stats.successfulRequests++;
     res.json({
       success: true,
-      data: data
+      data: flatData  // 返回扁平化的数据
     });
 
   } catch (error) {
