@@ -1,0 +1,177 @@
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter: TSI阈值: TSI=0.00 < 40.0 (避免超买) - ✅ 通过
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter:📊 步骤2: 评分加权系统（归一化）
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter: Wave指标原始值: Wavematrixtrend=0, MomentumState=0, TSIMASTATUS=0, TSIHA=0, RSIHA=0
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter: Wave加权计算: (0×1.2) + (0×1.2) + (0×1.2) + (0×0.7) + (0×0.7) = 0.00 → 限制到0.00
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter: 结构POC: Daily=None, Weekly=None, Monthly=None
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter: 结构评分: 0 (中性)
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter: 主图趋势分: 0/6 → 归一化0.0000 → 加权0.0000
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter: Wave动能分: 0.0/5 → 归一化0.0000 → 加权0.0000
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter: 结构位置分: 0.0/2 → 归一化0.0000 → 加权0.0000
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter: 归一化总分: 0.0000
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter:📊 归一化总分: 0.0000
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter:📋 动能一致性: {'passed': False, 'aligned_count': 0, 'details': '0/4个指标看涨: 无', 'wavematrix_status': '分歧', 'wavematrix_value': 0}
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter:📋 TSI阈值检查: {'passed': True, 'threshold': 40.0, 'details': 'TSI=0.00 < 40.0 (避免超买)'}
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter:🎯 评级结果: C, 总分: 0.0000, WMvalue: 0.00
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:intelligent_filter:============================================================
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:signal_processor:🎯 当前级别评级: C, 总分: 0.0, WMvalue: 0
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:signal_processor:============================================================
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:signal_processor:🔍 HTF方向验证（阶段2 - 使用规则表）
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:signal_processor:============================================================
+2025-11-06 13:42:07.03
+b1b79a41
+User
+INFO:signal_processor:📊 信号方向: buy → 规则方向: long
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor:📋 找到 13 条long规则
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: stronglong-trend-ultra (strongpass) - 3个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: strongLong-wavematrix (strongpass) - 4个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: strongLong-wave-TSIHA (strongpass) - 3个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: strongLong-wave-TSIMASTATUS (strongpass) - 3个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: stronglong-trend-wave (strongpass) - 2个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: stronglong-trend-tsima (strongpass) - 2个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: stronglong-trend (strongpass) - 2个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: long-trend-wave-TSIHA (pass) - 3个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: long-wavematrix-option2 (pass) - 3个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: long-wavematrix-option3 (pass) - 3个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: long-wavematrix (pass) - 3个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: long-trend-wave-TSIMA (pass) - 3个条件
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor: 检查规则: long-trend (pass) - 3个条件
+
+2025-11-06 13:42:07.21
+b1b79a41
+User
+INFO:signal_processor:🏆 最终评级:
+2025-11-06 13:42:07.21
+b1b79a41
+User
+Signal: C, WMvalue: 0
+2025-11-06 13:42:07.62
+b1b79a41
+User
+INFO:signal_processor:🎯 最终决策: reject - 阶段1: C级 (总分0.0, WMvalue: 0) | 阶段2: HTF数据未匹配任何buy规则
+2025-11-06 13:42:07.62
+b1b79a41
+User
+INFO:signal_processor:⚡ 性能提升: 并发采集耗时 38.84秒（对比顺序采集约40-45秒）
+2025-11-06 13:42:07.62
+b1b79a41
+User
+INFO:signal_processor:❌ 过滤拒绝，不转发
+2025-11-06 13:42:08.38
+b1b79a41
+User
+INFO:discord_dm_notifier:✅ Discord通知已发送到 默认通知频道 (信号 109, 状态码: 200)
+2025-11-06 13:42:08.57
+b1b79a41
+User
+INFO:signal_processor:✅ Discord通知已发送
+2025-11-06 13:42:08.78
+b1b79a41
+User
+INFO:signal_processor:✅ 信号 109 处理完成: reject
+2025-11-06 13:42:08.78
+b1b79a41
+User
+INFO:signal_processor:================================================================================
+2025-11-06 13:42:08.78
+b1b79a41
+User
+INFO:main:✅ [Worker-1] 信号 109 处理完成
