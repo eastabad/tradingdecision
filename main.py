@@ -143,6 +143,10 @@ async def receive_signal(request: Request):
         
         logger.info(f"📥 收到信号: {payload.get('ticker')} {timeframe} {payload.get('action')}")
         
+        # 再次确保payload完全清理（用于存储到PostgreSQL JSONB）
+        # 因为JSONB不接受NaN值
+        payload_for_db = clean_nan_values(payload)
+        
         conn = get_db_connection()
         cursor = conn.cursor()
         
@@ -158,7 +162,7 @@ async def receive_signal(request: Request):
             price,
             indicator,
             payload.get('timestamp', datetime.now().isoformat()),
-            Json(payload),
+            Json(payload_for_db),  # 使用清理后的payload
             'pending'
         ))
         
