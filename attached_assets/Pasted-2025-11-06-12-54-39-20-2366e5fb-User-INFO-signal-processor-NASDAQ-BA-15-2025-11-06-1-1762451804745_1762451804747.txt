@@ -1,0 +1,165 @@
+2025-11-06 12:54:39.20
+2366e5fb
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:BA 15
+2025-11-06 12:54:39.20
+2366e5fb
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-06 12:54:39.22
+2366e5fb
+User
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+2025-11-06 12:54:39.22
+2366e5fb
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [3]: https://www.tradingview.com/chart/VpDgMxod/... (使用次数: 1)
+2025-11-06 12:54:39.22
+2366e5fb
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:BA 60
+2025-11-06 12:54:39.22
+2366e5fb
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-06 12:54:39.24
+2366e5fb
+User
+[REQUEST] 📊 采集请求: NASDAQ:BA 15分钟
+2025-11-06 12:54:39.25
+2366e5fb
+User
+[REQUEST] 📊 采集请求: NASDAQ:BA 60分钟
+2025-11-06 12:54:39.31
+2366e5fb
+User
+[INFO] Chart session已清理
+2025-11-06 12:54:39.31
+2366e5fb
+User
+[ERROR] Chart error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:54:39.31
+2366e5fb
+User
+[INFO] Chart session已清理
+2025-11-06 12:54:39.31
+2366e5fb
+User
+[ERROR] Chart error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:54:39.32
+2366e5fb
+User
+[ERROR] 采集失败: Error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at /home/runner/workspace/tradingview_service.js:292:14
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:40
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at Array.forEach ()
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at #handleEvent (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:25)
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at #handleError (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:180:27)
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at Object.onData (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:236:28)
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:183:35
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at Array.forEach ()
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at #parsePacket (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:160:33)
+2025-11-06 12:54:39.32
+2366e5fb
+User
+at WebSocket. (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:273:55)
+2025-11-06 12:54:39.32
+2366e5fb
+User
+[ERROR] 检测到Session错误，触发自动重连
+2025-11-06 12:54:39.32
+2366e5fb
+User
+[ERROR] ⚠️ TradingView Session断开，开始自动重连...
+2025-11-06 12:54:40.79
+2366e5fb
+User
+[ERROR] 采集失败: Error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at /home/runner/workspace/tradingview_service.js:292:14
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:40
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at Array.forEach ()
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at #handleEvent (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:25)
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at #handleError (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:180:27)
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at Object.onData (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:236:28)
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:183:35
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at Array.forEach ()
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at #parsePacket (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:160:33)
+
+2025-11-06 12:54:40.79
+2366e5fb
+User
+at WebSocket. (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:273:55)
+2025-11-06 12:54:40.79
+2366e5fb
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+2025-11-06 12:54:40.79
+2366e5fb
+User
+ERROR:signal_processor:❌ 微服务HTTP错误: 500
+2025-11-06 12:54:40.79
+2366e5fb
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+2025-11-06 12:54:40.79
+2366e5fb
+User
+INFO:signal_processor:⏱️ 等待 0.8 秒后重试...
+2025-11-06 12:54:40.79
+2366e5fb
+User
+ERROR:signal_processor:❌ 微服务HTTP错误: 500

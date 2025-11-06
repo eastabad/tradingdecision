@@ -1,0 +1,149 @@
+2025-11-06 12:55:34.25
+2366e5fb
+User
+[ERROR] 采集失败: Error: Service temporarily unavailable: TradingView client is reconnecting
+2025-11-06 12:55:34.25
+2366e5fb
+User
+at /home/runner/workspace/tradingview_service.js:420:24
+2025-11-06 12:55:34.25
+2366e5fb
+User
+at next (/home/runner/workspace/node_modules/router/lib/route.js:157:13)
+2025-11-06 12:55:34.25
+2366e5fb
+User
+at Route.dispatch (/home/runner/workspace/node_modules/router/lib/route.js:117:3)
+2025-11-06 12:55:34.25
+2366e5fb
+User
+at /home/runner/workspace/node_modules/router/index.js:295:15
+2025-11-06 12:55:34.25
+2366e5fb
+User
+at processParams (/home/runner/workspace/node_modules/router/index.js:582:12)
+2025-11-06 12:55:34.26
+2366e5fb
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 503 Service Unavailable"
+2025-11-06 12:55:34.26
+2366e5fb
+User
+ERROR:signal_processor:❌ 微服务HTTP错误: 503
+2025-11-06 12:55:34.41
+2366e5fb
+User
+INFO:signal_processor:🔄 第2次尝试（共3次）
+2025-11-06 12:55:34.42
+2366e5fb
+User
+[INFO] ✅ 旧客户端已关闭
+2025-11-06 12:55:34.44
+2366e5fb
+User
+[REQUEST] 📊 采集请求: NASDAQ:BA 60分钟
+2025-11-06 12:55:34.54
+2366e5fb
+User
+[INFO] ✅ Discord通知已发送
+2025-11-06 12:55:34.65
+2366e5fb
+User
+[INFO] 发现 418 个私有指标
+2025-11-06 12:55:35.26
+2366e5fb
+User
+[INFO] Chart session已清理
+2025-11-06 12:55:35.26
+2366e5fb
+User
+[ERROR] Chart error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:55:35.26
+2366e5fb
+User
+[ERROR] 采集失败: Error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:55:35.26
+2366e5fb
+User
+at /home/runner/workspace/tradingview_service.js:292:14
+2025-11-06 12:55:35.26
+2366e5fb
+User
+at Array.forEach ()
+2025-11-06 12:55:35.26
+2366e5fb
+User
+at #handleError (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:180:27)
+2025-11-06 12:55:35.26
+2366e5fb
+User
+at Array.forEach ()
+2025-11-06 12:55:35.26
+2366e5fb
+User
+at #parsePacket (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:160:33)
+2025-11-06 12:55:35.26
+2366e5fb
+User
+[ERROR] 检测到Session错误，触发自动重连
+2025-11-06 12:55:35.26
+2366e5fb
+User
+[ERROR] ⚠️ TradingView Session断开，开始自动重连...
+2025-11-06 12:55:35.28
+2366e5fb
+User
+ERROR:signal_processor:❌ 微服务HTTP错误: 500
+2025-11-06 12:55:35.28
+2366e5fb
+User
+INFO:signal_processor:⏱️ 等待 2.0 秒后重试...
+2025-11-06 12:55:35.36
+2366e5fb
+User
+[INFO] ✅ Discord通知已发送
+2025-11-06 12:55:35.36
+2366e5fb
+User
+[INFO] 第1次重连尝试，1秒后执行...
+2025-11-06 12:55:36.15
+2366e5fb
+User
+INFO:signal_processor:🔄 第3次尝试（共3次）
+2025-11-06 12:55:36.17
+2366e5fb
+User
+[REQUEST] 📊 采集请求: NASDAQ:BA 15分钟
+2025-11-06 12:55:36.17
+2366e5fb
+User
+[ERROR] 采集失败: Error: Service temporarily unavailable: TradingView client is reconnecting
+2025-11-06 12:55:36.17
+2366e5fb
+User
+at scrapeData (/home/runner/workspace/tradingview_service.js:249:11)
+2025-11-06 12:55:36.17
+2366e5fb
+User
+at Layer.handleRequest (/home/runner/workspace/node_modules/router/lib/layer.js:152:17)
+2025-11-06 12:55:36.17
+2366e5fb
+User
+at next (/home/runner/workspace/node_modules/router/lib/route.js:157:13)
+2025-11-06 12:55:36.17
+2366e5fb
+User
+at handle (/home/runner/workspace/node_modules/router/index.js:435:11)
+
+2025-11-06 12:55:36.17
+2366e5fb
+User
+at Layer.handleRequest (/home/runner/workspace/node_modules/router/lib/layer.js:152:17)
+2025-11-06 12:55:36.17
+2366e5fb
+User
+at processParams (/home/runner/workspace/node_modules/router/index.js:582:12)
+2025-11-06 12:55:36.18
+2366e5fb
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
