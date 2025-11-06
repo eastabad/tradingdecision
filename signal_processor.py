@@ -1299,8 +1299,17 @@ class SignalProcessor:
                             
                             # 验证数据有效性
                             if data.get('studies') and len(data['studies']) > 0:
-                                logger.info(f"✅ 微服务采集成功: {len(data['studies'][0].get('plots', {}))} 个指标")
-                                return data
+                                # 🔒 关键修复：将plots数组转换为扁平字典（与subprocess模式保持一致）
+                                indicators = {}
+                                for study in data['studies']:
+                                    if 'plots' in study and study['plots']:
+                                        for plot in study['plots']:
+                                            if isinstance(plot, dict) and 'name' in plot and 'value' in plot:
+                                                indicators[plot['name']] = plot['value']
+                                
+                                logger.info(f"✅ 微服务采集成功: {len(indicators)} 个指标")
+                                logger.info(f"📊 关键指标: TSI={indicators.get('TSI', 0):.2f}, Wavematrixtrend={indicators.get('Wavematrixtrend', 0)}")
+                                return indicators  # 返回扁平字典
                             else:
                                 logger.warning(f"⚠️ 微服务返回空数据")
                         else:

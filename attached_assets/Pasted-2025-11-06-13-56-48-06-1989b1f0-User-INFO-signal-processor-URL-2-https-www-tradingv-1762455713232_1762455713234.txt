@@ -1,0 +1,165 @@
+2025-11-06 13:56:48.06
+1989b1f0
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [2]: https://www.tradingview.com/chart/Joo0biWO/... (使用次数: 1)
+
+2025-11-06 13:56:48.06
+1989b1f0
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NYSE:BA 60
+2025-11-06 13:56:48.06
+1989b1f0
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-06 13:56:48.11
+1989b1f0
+User
+[REQUEST] 📊 采集请求: NYSE:BA 15分钟
+2025-11-06 13:56:48.11
+1989b1f0
+User
+[REQUEST] 📊 采集请求: NYSE:BA 60分钟
+2025-11-06 13:56:48.12
+1989b1f0
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-06 13:56:48.12
+1989b1f0
+User
+INFO: 35.191.80.172:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-06 13:56:48.22
+1989b1f0
+User
+[INFO] 市场 "Boeing Company (The)" 加载成功
+2025-11-06 13:56:48.22
+1989b1f0
+User
+[INFO] 市场 "Boeing Company (The)" 加载成功
+2025-11-06 13:56:48.26
+1989b1f0
+User
+[INFO] 发现 418 个私有指标
+2025-11-06 13:56:48.26
+1989b1f0
+User
+[INFO] 正在加载指标: @TDindicator ABAD
+2025-11-06 13:56:48.27
+1989b1f0
+User
+[INFO] 发现 418 个私有指标
+2025-11-06 13:56:48.27
+1989b1f0
+User
+[INFO] 正在加载指标: @TDindicator ABAD
+2025-11-06 13:56:49.66
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:56:49.66
+1989b1f0
+User
+[INFO] 指标 "@TDindicator ABAD" 已就绪
+2025-11-06 13:56:49.82
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:56:49.82
+1989b1f0
+User
+[INFO] 指标 "@TDindicator ABAD" 已就绪
+2025-11-06 13:56:52.89
+1989b1f0
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-06 13:56:52.89
+1989b1f0
+User
+INFO: 35.191.80.172:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-06 13:56:52.89
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:56:53.67
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:56:54.48
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:56:58.47
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:57:00.10
+1989b1f0
+User
+[INFO] Chart session已清理
+2025-11-06 13:57:00.11
+1989b1f0
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-06 13:57:00.11
+1989b1f0
+User
+INFO:signal_processor:✅ 微服务采集成功: 46 个指标
+2025-11-06 13:57:00.11
+1989b1f0
+User
+INFO:signal_processor:✅ 微服务采集成功，返回数据
+2025-11-06 13:57:00.11
+1989b1f0
+User
+INFO:main:✅ [预热] 预热成功，采集到 5 个指标
+2025-11-06 13:57:08.12
+1989b1f0
+User
+INFO: 35.191.80.170:0 - "GET /webhook-logs HTTP/1.1" 200 OK
+2025-11-06 13:57:08.23
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:57:08.40
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:57:08.40
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:57:08.50
+1989b1f0
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-06 13:57:08.50
+1989b1f0
+User
+INFO: 35.191.80.171:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-06 13:57:09.01
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:57:09.54
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:57:09.54
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:57:10.60
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:57:10.80
+1989b1f0
+User
+[INFO] ✅ 采集成功: 46 个指标
+2025-11-06 13:57:13.48
+1989b1f0
+User
+[INFO] Chart session已清理
+2025-11-06 13:57:13.48
+1989b1f0
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
