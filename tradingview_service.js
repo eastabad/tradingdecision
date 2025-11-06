@@ -358,11 +358,14 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
             if (periods.length === 0) return;
 
             const latestPeriod = periods[0];
-            const plots = {};
+            const plots = [];
             
             Object.keys(latestPeriod).forEach(key => {
               if (key !== '$time' && !key.endsWith('_colorer')) {
-                plots[key] = latestPeriod[key];
+                plots.push({
+                  name: key,
+                  value: latestPeriod[key]
+                });
               }
             });
 
@@ -371,7 +374,7 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
               plots: plots,
             }];
 
-            console.log(`[INFO] ✅ 采集成功: ${Object.keys(plots).length} 个指标`);
+            console.log(`[INFO] ✅ 采集成功: ${plots.length} 个指标`);
           });
 
           // 等待数据收集
