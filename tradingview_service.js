@@ -41,6 +41,34 @@ const stats = {
   reconnectCount: 0
 };
 
+// 🔒 请求队列：防止并发采集冲突
+let requestQueue = Promise.resolve();
+let activeRequests = 0;
+
+/**
+ * 串行化执行采集请求（防止竞态条件）
+ * 
+ * 问题：并发采集不同时间框架会导致数据混乱
+ * 解决：使用队列确保一次只处理一个请求
+ */
+async function queuedScrapeData(symbol, timeframe, chartId, duration) {
+  // 将请求添加到队列末尾
+  requestQueue = requestQueue.then(async () => {
+    activeRequests++;
+    console.log(`[QUEUE] 🔄 处理请求 (队列中: ${activeRequests}个): ${symbol} ${timeframe}分钟`);
+    
+    try {
+      const result = await scrapeData(symbol, timeframe, chartId, duration);
+      return result;
+    } finally {
+      activeRequests--;
+      console.log(`[QUEUE] ✅ 请求完成 (剩余: ${activeRequests}个)`);
+    }
+  });
+  
+  return requestQueue;
+}
+
 /**
  * 发送Discord通知（内部吞掉所有错误，永不抛异常）
  */
@@ -420,7 +448,8 @@ app.post('/scrape', async (req, res) => {
 
     console.log(`[REQUEST] 📊 采集请求: ${symbol} ${timeframe}分钟`);
 
-    const data = await scrapeData(symbol, timeframe, chartId, duration || 15);
+    // 🔒 使用队列化采集（防止并发冲突）
+    const data = await queuedScrapeData(symbol, timeframe, chartId, duration || 15);
 
     stats.successfulRequests++;
     res.json({
