@@ -462,12 +462,16 @@ async def get_signal_detail(signal_id: int):
         if not signal:
             raise HTTPException(status_code=404, detail="Signal not found")
         
-        if signal.get('created_at'):
-            signal['created_at'] = signal['created_at'].isoformat()
-        if signal.get('updated_at'):
-            signal['updated_at'] = signal['updated_at'].isoformat()
+        # 转换日期时间和Decimal类型
+        signal_dict = dict(signal)
+        if signal_dict.get('created_at'):
+            signal_dict['created_at'] = signal_dict['created_at'].isoformat()
+        if signal_dict.get('updated_at'):
+            signal_dict['updated_at'] = signal_dict['updated_at'].isoformat()
+        if signal_dict.get('price') is not None:
+            signal_dict['price'] = float(signal_dict['price'])
         
-        return JSONResponse(dict(signal))
+        return JSONResponse(signal_dict)
         
     except HTTPException:
         raise
