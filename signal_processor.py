@@ -1262,13 +1262,14 @@ class SignalProcessor:
         if tried_chart_ids is None:
             tried_chart_ids = []
         
-        max_url_attempts = 3  # 最多尝试3个不同的URL
+        max_url_attempts = 5  # 最多尝试5个不同的URL（与chart_urls.json中的URL数量一致）
         timeout_seconds = 90  # 进程执行超时（增加到90秒以解决冷启动问题）
         
         # 检查是否已达到最大URL尝试次数
         if len(tried_chart_ids) >= max_url_attempts:
             logger.error(f"❌ 已尝试 {len(tried_chart_ids)} 个URL，全部失败")
             logger.error(f"❌ 已尝试的Chart IDs: {', '.join(tried_chart_ids)}")
+            logger.error(f"❌ 可能原因：1) TradingView会话过期 2) 所有图表未配置指标 3) 网络问题")
             return None
         
         try:
@@ -1387,11 +1388,12 @@ class SignalProcessor:
             
             # 提取studies中的plot数据
             if 'studies' not in json_data or not json_data['studies']:
-                logger.warning(f"⚠️ 未找到指标数据")
+                logger.warning(f"⚠️ 未找到指标数据 (Chart ID={chart_id})")
+                logger.warning(f"⚠️ JSON响应: {str(json_data)[:200]}...")
                 
                 # 记录失败的chart_id并尝试下一个URL
                 tried_chart_ids.append(chart_id)
-                logger.warning(f"🔄 未找到指标数据，切换到下一个URL重试...")
+                logger.warning(f"🔄 未找到指标数据，切换到下一个URL重试... (已尝试{len(tried_chart_ids)}/{max_url_attempts})")
                 await asyncio.sleep(1)
                 return await self._collect_htf_data(symbol, timeframe, tried_chart_ids)
             
@@ -1410,11 +1412,12 @@ class SignalProcessor:
             
             # 检查指标数量是否足够（至少需要基本指标）
             if len(indicators) < 10:
-                logger.warning(f"⚠️ 指标数量不足: {len(indicators)} 个（预期至少10个）")
+                logger.warning(f"⚠️ 指标数量不足: {len(indicators)} 个（预期至少10个）, Chart ID={chart_id}")
+                logger.warning(f"⚠️ 已采集指标: {list(indicators.keys())}")
                 
                 # 记录失败的chart_id并尝试下一个URL
                 tried_chart_ids.append(chart_id)
-                logger.warning(f"🔄 指标数量不足，切换到下一个URL重试...")
+                logger.warning(f"🔄 指标数量不足，切换到下一个URL重试... (已尝试{len(tried_chart_ids)}/{max_url_attempts})")
                 await asyncio.sleep(1)
                 return await self._collect_htf_data(symbol, timeframe, tried_chart_ids)
             
