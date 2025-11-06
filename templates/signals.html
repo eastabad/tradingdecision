@@ -33,6 +33,11 @@
         <h4>失败</h4>
         <p class="stat-number">-</p>
     </div>
+    <div class="stat-card" id="microserviceCard">
+        <h4>🌐 TradingView服务</h4>
+        <p class="stat-number" id="microserviceStatus">检查中...</p>
+        <small id="microserviceDetails" style="font-size: 0.75em; color: #888;"></small>
+    </div>
 </div>
 
 <div class="signals-list">
@@ -188,6 +193,44 @@ window.onclick = function(event) {
         closeDetailModal();
     }
 }
+
+async function checkMicroserviceStatus() {
+    const card = document.getElementById('microserviceCard');
+    const status = document.getElementById('microserviceStatus');
+    const details = document.getElementById('microserviceDetails');
+    
+    try {
+        const response = await fetch('/api/microservice/health');
+        const data = await response.json();
+        
+        if (data.status === 'online') {
+            status.textContent = '🟢 在线';
+            card.style.borderLeft = '4px solid #28a745';
+            
+            if (data.microservice && data.microservice.stats) {
+                const stats = data.microservice.stats;
+                const successRate = stats.successRate || '0%';
+                details.textContent = `成功率: ${successRate} | 请求: ${stats.totalRequests || 0}`;
+            }
+        } else if (data.status === 'offline') {
+            status.textContent = '🔴 离线';
+            card.style.borderLeft = '4px solid #dc3545';
+            details.textContent = data.error || '无法连接';
+        } else {
+            status.textContent = '🟡 异常';
+            card.style.borderLeft = '4px solid #ffc107';
+            details.textContent = data.error || '状态异常';
+        }
+    } catch (error) {
+        status.textContent = '⚠️ 未知';
+        card.style.borderLeft = '4px solid #6c757d';
+        details.textContent = '检查失败';
+    }
+}
+
+checkMicroserviceStatus();
+
+setInterval(checkMicroserviceStatus, 10000);
 
 setInterval(() => {
     location.reload();
