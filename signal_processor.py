@@ -445,15 +445,14 @@ class SignalProcessor:
                 # 构建indicator字段值
                 indicator_value = final_rating
                 if htf_mismatch:
-                    # HTF不一致时，在最后一行添加警告标记
-                    # 将 "HTF: reject, WMvalue: -7.99" 改为 "HTF: reject, WMvalue: -7.99 (⚠️方向不一致)"
+                    # HTF不一致时，新增一行显示"HTF⚠️方向不一致"
                     lines = final_rating.split('\n')
                     if len(lines) >= 3 and lines[-1].startswith('HTF:'):
-                        lines[-1] = f"{lines[-1]} (⚠️方向不一致)"
+                        lines.append('HTF⚠️方向不一致')  # 新增一行警告
                         indicator_value = '\n'.join(lines)
                         # 同时更新analysis中的final_rating，这样Discord通知也能看到警告标记
                         analysis['final_rating'] = indicator_value
-                        logger.info(f"⚠️ HTF方向不一致，indicator最后一行添加警告标记")
+                        logger.info(f"⚠️ HTF方向不一致，新增警告行：HTF⚠️方向不一致")
                 
                 # 替换extras.indicator为"ABC+决策"格式（含HTF不一致标记）
                 if 'extras' in forward_data and isinstance(forward_data['extras'], dict):
