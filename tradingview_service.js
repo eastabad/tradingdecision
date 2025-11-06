@@ -155,8 +155,13 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
 
           console.log(`[INFO] 正在加载指标: ${matchedIndicator.name}`);
           
-          // 使用TradingView.getIndicator()获取指标实例
-          const indicatorInstance = await TradingView.getIndicator(matchedIndicator.pineId, matchedIndicator.pineVersion);
+          // 使用matchedIndicator.get()获取指标实例（与subprocess版本一致）
+          const indicatorLoadPromise = matchedIndicator.get();
+          const timeoutPromise = new Promise((_, reject) => 
+            setTimeout(() => reject(new Error('指标加载超时')), 10000)
+          );
+          
+          const indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
           const study = new chart.Study(indicatorInstance);
 
           study.onReady(() => {

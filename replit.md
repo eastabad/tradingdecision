@@ -3,32 +3,43 @@
 ## Project Overview
 Production TradingView webhook signal filtering system with three-stage intelligent filtering, deployed at https://webhook-migration.replit.app
 
-## Architecture (Nov 6, 2025 - Pure Async Refactor)
+## Architecture (Nov 6, 2025 - Microservice Migration)
 
-### ✅ NEW: Pure Async Architecture (Replaces ThreadPoolExecutor)
-**Problem Solved**: Previous ThreadPoolExecutor + subprocess + new event loop architecture caused webhook processing failures
+### ✅ NEW: Persistent Node.js Microservice Architecture
+**Problem Solved**: Cold-start subprocess calls caused 67% reliability → Target: 95%+
 
 **Current Architecture**:
 ```
-FastAPI async endpoint 
-  → asyncio.Queue (capacity: 100 signals)
-    → 3 background workers (asyncio.create_task)
-      → SignalProcessor.process_signal() 
-        → subprocess.run(['node', ...])  # In main event loop
+FastAPI Server (Port 5000)
+  → asyncio.Queue (100 signals)
+    → 3 async workers
+      → HTTP POST to Microservice (Port 3001) [DEFAULT]
+        ↓ (on failure)
+      → Subprocess fallback (tradingview_scraper.js)
+      
+TradingView Microservice (Port 3001)
+  → Express Server (persistent)
+    → TradingView Session Pool (days-weeks validity)
+    → Exponential backoff retry (2s/4s/8s + jitter)
+    → Automatic chart session cleanup
 ```
 
 **Benefits**:
-- ✅ No thread pool complexity
-- ✅ No new event loops in threads
-- ✅ Direct subprocess.run in main event loop (same as manual test)
-- ✅ Better resource management (3 workers vs 5 threads)
-- ✅ Queue-based buffering (100 signals)
-- ✅ Simpler debugging (unified event loop)
+- ✅ **0s cold start** (microservice always warm)
+- ✅ **Session reuse** (persistent TradingView login)
+- ✅ **Automatic fallback** (HTTP → subprocess on failure)
+- ✅ **Resource management** (chart cleanup prevents leaks)
+- ✅ **Reliability** (95%+ target vs 67% subprocess)
 
 **Configuration**:
-- `MAX_CONCURRENT_WORKERS=3` (env var)
-- `signal_queue.maxsize=100`
-- Workers started on FastAPI startup
+- `USE_MICROSERVICE=true` (default, env var to toggle)
+- Microservice: `http://localhost:3001/scrape`
+- Health check: `http://localhost:3001/health`
+- Frontend monitoring: Real-time 🟢/🔴 status display
+
+**Deployment Requirements**:
+- **Reserved VM** (persistent microservice needs always-on instance)
+- Both services start via: `bash -c "uvicorn ... & node tradingview_service.js"`
 
 ### Core Features
 1. **Webhook Reception**: FastAPI `/webhook/signal` endpoint
@@ -43,25 +54,42 @@ FastAPI async endpoint
 
 ## Recent Changes (Nov 6, 2025)
 
-### Major Refactor: ThreadPoolExecutor → Pure Async + Async Subprocess
-**Phase 1 - Queue Architecture** ✅
-- Removed: `concurrent.futures.ThreadPoolExecutor`
-- Removed: `process_signal_sync()` with `asyncio.new_event_loop()`
-- Added: `asyncio.Queue` for signal buffering (capacity: 100)
-- Added: `signal_worker()` async function (3 workers)
-- Modified: `receive_signal()` uses `await signal_queue.put()`
+### Microservice Architecture Migration ✅
+**Goal**: Improve data collection reliability from 67% to 95%+
 
-**Phase 2 - Async Subprocess** ✅
-- Replaced: `subprocess.run()` → `asyncio.create_subprocess_exec()`
-- Benefit: No longer blocks event loop (~40s → concurrent execution)
-- Performance: True parallel data collection (20s vs 40-45s)
-- Files modified: `signal_processor.py`, `main.py`
+**Implementation**:
+1. **Created `tradingview_service.js`** - Persistent Express microservice
+   - Port 3001, keeps TradingView Session alive
+   - Exponential backoff retry (2s/4s/8s intervals)
+   - Automatic chart cleanup (prevents resource leaks)
+   
+2. **Modified `signal_processor.py`** - Dual-mode support
+   - Default: HTTP to microservice (`httpx` async client)
+   - Fallback: Subprocess on HTTP failure (preserves old behavior)
+   - Environment toggle: `USE_MICROSERVICE` env variable
+   
+3. **Added `/api/microservice/health`** - Monitoring endpoint
+   - Returns microservice online status
+   - Frontend displays real-time 🟢/🔴 indicator
+   
+4. **Configured dual workflows**:
+   - FastAPI Server (Port 5000, webview)
+   - TradingView Service (Port 3001, console)
+   
+5. **Updated deployment config**:
+   - Changed: `cloudrun` → `vm` (Reserved VM required)
+   - Run command: Both services start together
 
-**Test Results** (signal_id=15, TSLA):
-- ✅ Concurrent data collection: 20.49 seconds
-- ✅ Full three-layer filtering completed
-- ✅ Discord notification sent
-- ✅ Multiple tasks ran simultaneously (warmup + worker + HTTP requests)
+**Critical Fixes** (Architect reviewed):
+- ✅ Chart session cleanup on all termination paths
+- ✅ HTTP failure triggers automatic subprocess fallback
+- ✅ Fixed indicator loading API (`matchedIndicator.get()` not `TradingView.getIndicator()`)
+
+**Test Results**:
+- ✅ Microservice shows 🟢 在线 on frontend
+- ✅ Health check responds 200 OK
+- ✅ Session persists across requests
+- ✅ Cleanup prevents resource leaks
 
 ### Chart URL Retry Enhancement (Nov 5, 2025)
 - Increased `max_url_attempts` from 3 to 5
@@ -84,8 +112,9 @@ FastAPI async endpoint
 ## Deployment
 - Platform: Replit
 - URL: https://webhook-migration.replit.app
-- Runtime: FastAPI + Node.js (for TradingView scraper)
+- Runtime: FastAPI (Port 5000) + Node.js Microservice (Port 3001)
 - Database: PostgreSQL (Neon)
+- **Deployment Type**: Reserved VM (required for persistent microservice)
 
 ## User Preferences
 - Architecture: Pure async (no threads)
