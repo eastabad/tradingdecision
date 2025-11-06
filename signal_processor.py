@@ -1297,21 +1297,17 @@ class SignalProcessor:
                         if result.get('success') and result.get('data'):
                             data = result['data']
                             
-                            # 验证数据有效性
-                            if data.get('studies') and len(data['studies']) > 0:
-                                # 🔒 关键修复：将plots数组转换为扁平字典（与subprocess模式保持一致）
-                                indicators = {}
-                                for study in data['studies']:
-                                    if 'plots' in study and study['plots']:
-                                        for plot in study['plots']:
-                                            if isinstance(plot, dict) and 'name' in plot and 'value' in plot:
-                                                indicators[plot['name']] = plot['value']
-                                
+                            # 🔄 微服务已经返回扁平化的数据，直接提取指标
+                            # 过滤掉元数据字段（symbol, timeframe, chartId, error）
+                            metadata_fields = {'symbol', 'timeframe', 'chartId', 'error'}
+                            indicators = {k: v for k, v in data.items() if k not in metadata_fields and v is not None}
+                            
+                            if indicators and len(indicators) > 0:
                                 logger.info(f"✅ 微服务采集成功: {len(indicators)} 个指标")
                                 logger.info(f"📊 关键指标: TSI={indicators.get('TSI', 0):.2f}, Wavematrixtrend={indicators.get('Wavematrixtrend', 0)}")
                                 return indicators  # 返回扁平字典
                             else:
-                                logger.warning(f"⚠️ 微服务返回空数据")
+                                logger.warning(f"⚠️ 微服务返回空数据（无有效指标）")
                         else:
                             logger.error(f"❌ 微服务返回错误: {result.get('error')}")
                     else:
