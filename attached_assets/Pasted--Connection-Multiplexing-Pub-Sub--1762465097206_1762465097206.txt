@@ -1,0 +1,59 @@
+核心原理：连接多路复用 (Connection Multiplexing)
+这个库的并发能力，其根本实现原理是连接多路复用，以及在应用层实现的发布/订阅 (Pub/Sub) 模型。
+简单来说，整个库的设计哲学是：
+建立一条“高速公路”：与 TradingView 服务器只建立一个底层的 WebSocket 连接。这条连接是所有数据交换的唯一通道。
+给数据“贴标签”：每当您想订阅一个新的图表数据（比如 BTCUSDT-1m），库并不会创建新连接，而是通过现有的连接发送一个“订阅请求”。这个请求包含一个本地生成的、唯一的图表标识符（标签）。
+服务器按“标签”回复：TradingView 的 WebSocket 服务器在设计上就支持这种模式。当它收到带标签的请求后，后续推送的所有关于这个图表的数据更新，都会原样带上这个标签。
+客户端进行“分拣”：库的客户端在收到服务器推送的任何数据后，会先查看数据上的“标签”，然后根据这个标签将数据分发给程序中对应的 Chart 对象。这个过程也叫解复用 (Demultiplexing)。
+关键组件解析 (深入库的内部)
+要理解这个流程，我们需要看库中的三个关键角色：Client, Session, 和 Chart。
+1. Client 类：全局连接与中央分发器
+角色：Client 是整个库的根对象，也是一个单例管理者。它的核心职责是创建并终身持有一个 WebSocket 实例。
+实现细节：
+在 Client 的构造函数中，它会初始化一个 WebSocket 客户端。
+它拥有一个唯一的 onmessage 事件监听器。所有从服务器返回的数据，无论是什么类型、属于哪个图表，都必须经过这个监听器。
+这个 onmessage 监听器就是我们上面提到的中央分拣中心。它负责解析收到的原始数据包，识别出数据包上的“标签”（即图表标识符），然后将数据派发给内部注册的相应 Chart 实例。
+它还维护着一个所有 Chart 实例的列表或映射表，以便于进行数据分发。
+2. Session 模块：共享的身份凭证
+角色：Session 并不是一个每次都新建的独立对象，它更像是 Client 内部的一个状态管理器。
+实现细节：
+当 Client 的 WebSocket 连接成功建立并完成认证后，服务器会返回一个会话 ID（例如 "qs_..." 或 "user_..."）。
+这个会话 ID 被 Session 模块捕获并存储起来。
+之后，所有通过此 Client 发送出去的请求（无论是订阅图表、获取指标等），都会自动附加上这个共享的会话ID。这就像是所有请求都盖上了同一个“通行章”，服务器凭此章识别整个连接的身份。
+3. Chart 类：轻量级的数据订阅者
+角色：Chart 实例是最关键的抽象。它在库的内部并不代表一个网络连接，而仅仅代表一个数据订阅请求及其后续的数据流。
+实现细节：
+当您执行 new client.Session.Chart() 时，库的内部会执行一个关键操作：生成一个唯一的、客户端侧的图表会话ID。这个ID通常以 cs_ (Chart Session) 开头，后面跟着一串随机字符（例如 cs_jKl8fPq7bXyZ）。这个ID就是我们之前说的“标签”。
+这个新创建的 Chart 对象会被注册到 Client 的内部管理列表中，键就是这个 cs_... ID。
+当您调用 chart.setMarket() 时，Chart 实例会构建一个JSON消息，内容大致是：“请用我所属 Client 的共享会话ID，为我这个 cs_jKl8fPq7bXyZ 标签订阅 BTCUSDT-1m 的数据”。
+这条消息随后被交给 Client，通过那条唯一的 WebSocket 管道发送出去。
+工作流程详解 (一步步追踪)
+初始化：new TradingView.Client() 创建 Client 实例，准备建立 WebSocket 连接。
+连接与认证：WebSocket 连接成功，Client 发送认证信息，服务器返回一个全局会话ID（如 qs_12345），被 Client 的 Session 模块存下。
+创建第一个订阅：
+const chart1 = new client.Session.Chart()。
+库内部生成 chart1 的本地标签 cs_AAAAA。
+chart1 对象（及其标签）被注册到 Client 的一个 Map 结构中：client.charts.set('cs_AAAAA', chart1)。
+创建第二个订阅：
+const chart2 = new client.Session.Chart()。
+库内部生成 chart2 的本地标签 cs_BBBBB。
+chart2 被注册：client.charts.set('cs_BBBBB', chart2)。
+发送订阅请求：
+chart1.setMarket('BTCUSDT', { timeframe: '1' })。
+库构建消息 {"m": "chart_create_session", "p": ["cs_AAAAA"]} 和 {"m": "resolve_symbol", "p": ["cs_AAAAA", "BINANCE:BTCUSDT"]} 等。这些消息都通过 Client 的单一 WebSocket 发送。
+chart2.setMarket('ETHUSDT', { timeframe: '5' }) 也会做同样的事，只是标签是 cs_BBBBB。
+接收和分发数据：
+服务器开始推送数据，例如一个BTC的K线更新包。这个数据包的结构会类似：{"m": "du", "p": ["cs_AAAAA", {"$time": ..., "close": ...}]}。
+Client 的唯一 onmessage 监听器收到这个包。
+它解析出 p 数组的第一个元素是 "cs_AAAAA"。
+它在内部的 charts 映射中查找 'cs_AAAAA'，找到了 chart1 对象。
+它调用 chart1 内部的数据处理方法，将 {"$time": ..., "close": ...} 这部分数据传递给它。
+chart1 更新自己的状态（例如 chart1.periods 数组），并触发 onUpdate 事件，您的代码得以执行。
+当服务器推送ETH的数据包 {"m": "du", "p": ["cs_BBBBB", ...]} 时，上述流程会完全一样地在 chart2 上发生。
+总结
+这个库的设计非常精巧，它通过在客户端侧模拟出多个独立的 Chart 对象，但在底层网络层面将所有请求和响应都在一个WebSocket连接上进行多路复用，从而实现了高效的并发数据采集。
+它支持并发的关键在于：
+协议支持：TradingView 的 WebSocket 协议本身就支持通过会话内ID来区分不同的数据流。
+客户端抽象：库的作者将这种协议能力巧妙地封装成了面向对象的 Chart 类，让开发者感觉像是在操作多个独立的图表，而无需关心底层的复用细节。
+中央调度：Client 类作为中央调度器，是实现这一切的核心枢纽。
+因此，您可以放心地按照“一个Client，多个Chart”的模式去使用，因为这正是该库被设计出来的初衷和优势所在。

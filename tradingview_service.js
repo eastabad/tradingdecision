@@ -41,17 +41,23 @@ const stats = {
   reconnectCount: 0
 };
 
-// 🔒 请求队列：防止并发采集冲突
+// 🔒 请求队列：已弃用（保留代码用于回退）
+// ✅ 库支持真并发：通过连接多路复用 (Connection Multiplexing)
+//    - 单个WebSocket连接
+//    - 每个Chart有独立的cs_ID标识符
+//    - Client的onmessage分发器保证数据不混淆
 let requestQueue = Promise.resolve();
 let activeRequests = 0;
 
 /**
- * 串行化执行采集请求（防止竞态条件）
+ * [已弃用] 串行化执行采集请求
  * 
- * 问题：并发采集不同时间框架会导致数据混乱
- * 解决：使用队列确保一次只处理一个请求
+ * 原因：@mathieuc/tradingview库设计初衷就是支持并发
+ * - 协议层面支持多路复用（每个Chart有唯一cs_ID）
+ * - Client中央调度器保证数据正确分发
+ * - 无需队列限制
  * 
- * 关键修复：每个请求返回独立的Promise，避免结果混淆
+ * 保留此函数用于紧急回退
  */
 async function queuedScrapeData(symbol, timeframe, chartId, duration) {
   // 创建当前请求的Promise（独立的）
@@ -459,8 +465,9 @@ app.post('/scrape', async (req, res) => {
 
     console.log(`[REQUEST] 📊 采集请求: ${symbol} ${timeframe}分钟`);
 
-    // 🔒 使用队列化采集（防止并发冲突）
-    const data = await queuedScrapeData(symbol, timeframe, chartId, duration || 15);
+    // 🚀 直接采集（库支持并发 - 连接多路复用）
+    // 每个Chart有独立的cs_ID，Client的onmessage会正确分发数据
+    const data = await scrapeData(symbol, timeframe, chartId, duration || 15);
 
     // 🔄 扁平化数据：将 studies[0].plots 数组转换为字典
     const flatData = {
