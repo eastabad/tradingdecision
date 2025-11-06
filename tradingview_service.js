@@ -112,6 +112,20 @@ async function initializeTradingViewClient(isReconnect = false) {
       throw new Error('TRADINGVIEW_SESSION_ID environment variable is required');
     }
 
+    // 🔒 关键修复：重连时完全关闭旧client
+    if (isReconnect && tvClient) {
+      try {
+        console.log('[INFO] 正在关闭旧的TradingView客户端...');
+        if (tvClient.end) {
+          await tvClient.end();
+        }
+        tvClient = null;
+        console.log('[INFO] ✅ 旧客户端已关闭');
+      } catch (err) {
+        console.warn('[WARN] 关闭旧客户端失败:', err.message);
+      }
+    }
+
     const clientConfig = { token: sessionId };
     if (signature) {
       clientConfig.signature = signature;
@@ -230,6 +244,11 @@ async function attemptReconnect() {
  * 采集TradingView数据（核心逻辑）
  */
 async function scrapeData(symbol, timeframe, chartId, duration = 15) {
+  // 🔒 关键修复：在重连期间阻塞所有请求
+  if (isReconnecting) {
+    throw new Error('Service temporarily unavailable: TradingView client is reconnecting');
+  }
+  
   if (!clientInitialized || !tvClient) {
     throw new Error('TradingView client not initialized');
   }
@@ -415,8 +434,17 @@ app.post('/scrape', async (req, res) => {
 
     console.error('[ERROR] 采集失败:', error);
     
+    // 🔒 关键修复：重连期间返回503，让客户端知道需要重试
+    if (error.message.includes('temporarily unavailable') || error.message.includes('reconnecting')) {
+      return res.status(503).json({
+        success: false,
+        error: 'Service temporarily unavailable during reconnection',
+        retryAfter: 5 // 建议5秒后重试
+      });
+    }
+    
     // 检测Session相关错误，触发重连
-    const sessionErrors = ['not initialized', 'session', 'unauthorized', 'authentication'];
+    const sessionErrors = ['not initialized', 'session', 'unauthorized', 'authentication', 'invalid symbol'];
     const isSessionError = sessionErrors.some(keyword => 
       error.message.toLowerCase().includes(keyword)
     );

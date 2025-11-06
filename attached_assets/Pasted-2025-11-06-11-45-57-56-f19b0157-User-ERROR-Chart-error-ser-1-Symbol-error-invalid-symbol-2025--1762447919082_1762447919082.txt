@@ -1,0 +1,97 @@
+2025-11-06 11:45:57.56
+f19b0157
+User
+[ERROR] Chart error: (ser_1) Symbol error: invalid symbol
+2025-11-06 11:45:57.56
+f19b0157
+User
+[ERROR] Chart error: (ser_1) Symbol error: invalid symbol
+2025-11-06 11:45:57.56
+f19b0157
+User
+[ERROR] 采集失败: Error: (ser_1) Symbol error: invalid symbol
+2025-11-06 11:45:57.56
+f19b0157
+User
+at /home/runner/workspace/tradingview_service.js:273:14
+2025-11-06 11:45:57.56
+f19b0157
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:40
+2025-11-06 11:45:57.56
+f19b0157
+User
+at Array.forEach ()
+2025-11-06 11:45:57.56
+f19b0157
+User
+at #handleEvent (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:25)
+2025-11-06 11:45:57.56
+f19b0157
+User
+at #handleError (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:180:27)
+2025-11-06 11:45:57.56
+f19b0157
+User
+at Object.onData (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:236:28)
+2025-11-06 11:45:57.56
+f19b0157
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:183:35
+2025-11-06 11:45:57.56
+f19b0157
+User
+at Array.forEach ()
+2025-11-06 11:45:57.56
+f19b0157
+User
+at #parsePacket (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:160:33)
+2025-11-06 11:45:57.56
+f19b0157
+User
+at WebSocket. (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:273:55)
+2025-11-06 11:45:57.56
+f19b0157
+User
+[ERROR] 采集失败: Error: (ser_1) Symbol error: invalid symbol
+2025-11-06 11:45:57.56
+f19b0157
+User
+at /home/runner/workspace/tradingview_service.js:273:14
+2025-11-06 11:45:57.56
+f19b0157
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:40
+2025-11-06 11:45:57.56
+f19b0157
+User
+at Array.forEach ()
+2025-11-06 11:45:57.56
+f19b0157
+User
+at #handleEvent (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:25)
+
+2025-11-06 11:45:57.56
+f19b0157
+User
+at #handleError (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:180:27)
+2025-11-06 11:45:57.56
+f19b0157
+User
+at Object.onData (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:236:28)
+2025-11-06 11:45:57.56
+f19b0157
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:183:35
+2025-11-06 11:45:57.56
+f19b0157
+User
+at Array.forEach ()
+2025-11-06 11:45:57.56
+f19b0157
+User
+at #parsePacket (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:160:33)
+2025-11-06 11:45:57.56
+f19b0157
+User
+at WebSocket. (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:273:55)
