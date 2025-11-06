@@ -1,0 +1,101 @@
+2025-11-06 12:17:23.75
+2eab7945
+User
+WARNING:signal_processor:⚠️ 未找到指标数据 (Chart ID=DyooFBfn)
+2025-11-06 12:17:23.75
+2eab7945
+User
+WARNING:signal_processor:⚠️ JSON响应: {'symbol': 'NASDAQ:BA', 'timeframe': '60', 'chartId': 'DyooFBfn', 'ohlcv': [], 'studies': [], 'error': 'Series error: resolve error'}...
+2025-11-06 12:17:23.75
+2eab7945
+User
+WARNING:signal_processor:🔄 未找到指标数据，切换到下一个URL重试... (已尝试5/5)
+2025-11-06 12:17:24.75
+2eab7945
+User
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+2025-11-06 12:17:24.75
+2eab7945
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [1]: https://www.tradingview.com/chart/TGjcIVxo/... (使用次数: 5)
+2025-11-06 12:17:24.75
+2eab7945
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:BA 60
+2025-11-06 12:17:24.75
+2eab7945
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-06 12:17:24.77
+2eab7945
+User
+[REQUEST] 📊 采集请求: NASDAQ:BA 60分钟
+2025-11-06 12:17:24.87
+2eab7945
+User
+[INFO] Chart session已清理
+2025-11-06 12:17:24.87
+2eab7945
+User
+[ERROR] Chart error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:17:24.88
+2eab7945
+User
+[ERROR] 采集失败: Error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:17:24.88
+2eab7945
+User
+at /home/runner/workspace/tradingview_service.js:292:14
+2025-11-06 12:17:24.88
+2eab7945
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:40
+2025-11-06 12:17:24.88
+2eab7945
+User
+at Array.forEach ()
+2025-11-06 12:17:24.88
+2eab7945
+User
+at #handleEvent (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:25)
+2025-11-06 12:17:24.88
+2eab7945
+User
+at #handleError (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:180:27)
+2025-11-06 12:17:24.88
+2eab7945
+User
+at Object.onData (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:236:28)
+
+2025-11-06 12:17:24.88
+2eab7945
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:183:35
+2025-11-06 12:17:24.88
+2eab7945
+User
+at Array.forEach ()
+2025-11-06 12:17:24.88
+2eab7945
+User
+at #parsePacket (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:160:33)
+2025-11-06 12:17:24.88
+2eab7945
+User
+at WebSocket. (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:273:55)
+2025-11-06 12:17:24.88
+2eab7945
+User
+[ERROR] 检测到Session错误，触发自动重连
+2025-11-06 12:17:24.88
+2eab7945
+User
+[ERROR] ⚠️ TradingView Session断开，开始自动重连...
+2025-11-06 12:17:24.88
+2eab7945
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+2025-11-06 12:17:24.88
+2eab7945
+User
+ERROR:signal_processor:❌ 微服务HTTP错误: 500

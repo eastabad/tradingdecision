@@ -1,0 +1,92 @@
+2025-11-06 12:17:31.22
+2eab7945
+User
+[ERROR] Chart error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:17:31.22
+2eab7945
+User
+[ERROR] 采集失败: Error: (ser_1) Symbol error: invalid symbol
+2025-11-06 12:17:31.22
+2eab7945
+User
+at /home/runner/workspace/tradingview_service.js:292:14
+2025-11-06 12:17:31.22
+2eab7945
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:40
+2025-11-06 12:17:31.22
+2eab7945
+User
+at Array.forEach ()
+2025-11-06 12:17:31.22
+2eab7945
+User
+at #handleEvent (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:174:25)
+2025-11-06 12:17:31.22
+2eab7945
+User
+at #handleError (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:180:27)
+2025-11-06 12:17:31.22
+2eab7945
+User
+at Object.onData (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/chart/session.js:236:28)
+2025-11-06 12:17:31.22
+2eab7945
+User
+at /home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:183:35
+2025-11-06 12:17:31.22
+2eab7945
+User
+at Array.forEach ()
+2025-11-06 12:17:31.22
+2eab7945
+User
+at #parsePacket (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:160:33)
+2025-11-06 12:17:31.22
+2eab7945
+User
+at WebSocket. (/home/runner/workspace/node_modules/@mathieuc/tradingview/src/client.js:273:55)
+2025-11-06 12:17:31.22
+2eab7945
+User
+[ERROR] 检测到Session错误，触发自动重连
+2025-11-06 12:17:31.22
+2eab7945
+User
+[ERROR] ⚠️ TradingView Session断开，开始自动重连...
+2025-11-06 12:17:31.23
+2eab7945
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+2025-11-06 12:17:31.23
+2eab7945
+User
+ERROR:signal_processor:❌ 微服务HTTP错误: 500
+2025-11-06 12:17:31.23
+2eab7945
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+2025-11-06 12:17:31.23
+2eab7945
+User
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+2025-11-06 12:17:31.23
+2eab7945
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+2025-11-06 12:17:31.23
+2eab7945
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+2025-11-06 12:17:31.23
+2eab7945
+User
+ERROR:signal_processor:❌ 已尝试 5 个URL，全部失败
+2025-11-06 12:17:31.23
+2eab7945
+User
+ERROR:signal_processor:❌ 已尝试的Chart IDs: VpDgMxod, VpDgMxod, Joo0biWO, TGjcIVxo, mkVUNRgW
+2025-11-06 12:17:31.23
+2eab7945
+User
+ERROR:signal_processor:❌ 可能原因：1) TradingView会话过期 2) 所有图表未配置指标 3) 网络问题

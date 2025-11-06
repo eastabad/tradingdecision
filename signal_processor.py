@@ -1012,17 +1012,16 @@ class SignalProcessor:
                     'collection_time': elapsed
                 })
                 
-                # 🔒 关键修复：数据采集失败时跳过Discord通知，避免发送不完整数据导致"Unknown"显示
-                logger.warning(f"⚠️ 跳过Discord通知（数据采集失败，无有效指标数据）")
-                # await self._send_discord_notification(signal_id, signal_data, {
-                #     'decision': decision,
-                #     'reason': reason,
-                #     'analysis': {
-                #         'failed_stage': 'both_parallel',
-                #         'retry_attempts': 6,
-                #         'collection_time': elapsed
-                #     }
-                # })
+                # ✅ 无论成功或失败，都发送Discord通知（原始设计）
+                await self._send_discord_notification(signal_id, signal_data, {
+                    'decision': decision,
+                    'reason': reason,
+                    'analysis': {
+                        'failed_stage': 'both_parallel',
+                        'retry_attempts': 6,
+                        'collection_time': elapsed
+                    }
+                })
                 
                 self._update_signal_status(signal_id, 'completed')
                 logger.info("=" * 80)
@@ -1045,17 +1044,16 @@ class SignalProcessor:
                     'collection_time': elapsed
                 })
                 
-                # 🔒 关键修复：当前级别采集失败时跳过Discord通知
-                logger.warning(f"⚠️ 跳过Discord通知（当前级别数据采集失败）")
-                # await self._send_discord_notification(signal_id, signal_data, {
-                #     'decision': decision,
-                #     'reason': reason,
-                #     'analysis': {
-                #         'failed_stage': 'current_tf_parallel',
-                #         'htf_data_wasted': True,
-                #         'collection_time': elapsed
-                #     }
-                # })
+                # ✅ 无论成功或失败，都发送Discord通知（原始设计）
+                await self._send_discord_notification(signal_id, signal_data, {
+                    'decision': decision,
+                    'reason': reason,
+                    'analysis': {
+                        'failed_stage': 'current_tf_parallel',
+                        'htf_data_wasted': True,
+                        'collection_time': elapsed
+                    }
+                })
                 
                 self._update_signal_status(signal_id, 'completed')
                 logger.info("=" * 80)
