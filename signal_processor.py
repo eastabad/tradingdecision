@@ -451,6 +451,8 @@ class SignalProcessor:
                     if len(lines) >= 3 and lines[-1].startswith('HTF:'):
                         lines[-1] = f"{lines[-1]} (⚠️方向不一致)"
                         indicator_value = '\n'.join(lines)
+                        # 同时更新analysis中的final_rating，这样Discord通知也能看到警告标记
+                        analysis['final_rating'] = indicator_value
                         logger.info(f"⚠️ HTF方向不一致，indicator最后一行添加警告标记")
                 
                 # 替换extras.indicator为"ABC+决策"格式（含HTF不一致标记）
@@ -458,11 +460,11 @@ class SignalProcessor:
                     forward_data['extras']['indicator'] = indicator_value
                     logger.info(f"📝 替换indicator字段:\n{indicator_value}")
                 
-                # 添加完整的过滤结果
+                # 添加完整的过滤结果（使用可能已更新的analysis['final_rating']）
                 forward_data['filter_result'] = {
                     'decision': decision,
                     'rating': rating,
-                    'final_rating': final_rating,
+                    'final_rating': analysis.get('final_rating', final_rating),  # 使用更新后的值
                     'reason': reason,
                     'scores': scores,
                     'htf_mismatch': htf_mismatch
