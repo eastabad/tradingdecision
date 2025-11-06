@@ -72,6 +72,30 @@ def clean_nan_values(obj):
     return obj
 
 
+def convert_db_record_to_json(record):
+    """
+    将数据库记录转换为可JSON序列化的字典
+    处理Decimal、datetime等PostgreSQL特殊类型
+    """
+    from decimal import Decimal
+    from datetime import datetime, date
+    
+    if record is None:
+        return None
+    
+    result = dict(record)
+    
+    for key, value in result.items():
+        # 转换Decimal为float
+        if isinstance(value, Decimal):
+            result[key] = float(value)
+        # 转换datetime为ISO格式字符串
+        elif isinstance(value, (datetime, date)):
+            result[key] = value.isoformat()
+    
+    return result
+
+
 @app.post("/webhook/signal")
 @limiter.limit("100/minute")
 async def receive_signal(request: Request):
@@ -509,14 +533,8 @@ async def get_signal_detail(signal_id: int):
         if not signal:
             raise HTTPException(status_code=404, detail="Signal not found")
         
-        # 转换日期时间和Decimal类型
-        signal_dict = dict(signal)
-        if signal_dict.get('created_at'):
-            signal_dict['created_at'] = signal_dict['created_at'].isoformat()
-        if signal_dict.get('updated_at'):
-            signal_dict['updated_at'] = signal_dict['updated_at'].isoformat()
-        if signal_dict.get('price') is not None:
-            signal_dict['price'] = float(signal_dict['price'])
+        # 使用通用转换函数处理所有特殊类型
+        signal_dict = convert_db_record_to_json(signal)
         
         return JSONResponse(signal_dict)
         
