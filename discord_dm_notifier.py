@@ -70,6 +70,10 @@ def format_filter_result_message(signal_data: Dict, decision: str,
     Returns:
         交易报文JSON字典
     """
+    # 清理ticker：去掉交易所前缀（NASDAQ:TSLA -> TSLA）
+    original_ticker = signal_data.get('ticker', '')
+    clean_ticker = original_ticker.split(':', 1)[-1] if ':' in original_ticker else original_ticker
+    
     # 检查是否为智能过滤模式
     is_intelligent_mode = analysis.get('filter_mode') == 'current'
     grade = analysis.get('grade', 'N/A')
@@ -78,7 +82,7 @@ def format_filter_result_message(signal_data: Dict, decision: str,
     if is_intelligent_mode and decision == 'reject' and grade == 'C':
         logger.info(f"📊 智能过滤C级拒绝，发送简化JSON: ticker + indicator")
         return {
-            "ticker": signal_data.get('ticker'),
+            "ticker": clean_ticker,
             "extras": {
                 "indicator": "C+reject"
             }
@@ -145,10 +149,13 @@ def format_filter_result_message(signal_data: Dict, decision: str,
     # 基于原始信号重组报文（保留所有字段）
     trading_signal = {}
     
-    # 复制所有原始字段（除了extras，我们单独处理）
+    # 复制所有原始字段（除了extras和ticker，我们单独处理）
     for key, value in signal_data.items():
-        if key not in ['extras', 'direction', 'exchange', 'source', 'user_id', 'payload_json', 'status']:
+        if key not in ['extras', 'ticker', 'direction', 'exchange', 'source', 'user_id', 'payload_json', 'status']:
             trading_signal[key] = value
+    
+    # 使用清理后的ticker（已去掉交易所前缀）
+    trading_signal['ticker'] = clean_ticker
     
     # 设置action（优先从action字段，其次从direction）
     if 'action' in signal_data:
