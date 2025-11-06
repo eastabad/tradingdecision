@@ -61,9 +61,31 @@ async def receive_signal(request: Request):
     """
     接收TradingView webhook信号（纯异步架构）
     """
+    body_bytes = None
     try:
-        body = await request.body()
-        payload = await request.json()
+        # 先获取原始body用于调试
+        body_bytes = await request.body()
+        body_str = body_bytes.decode('utf-8')
+        
+        # 记录原始请求（前200字符）
+        logger.info(f"📥 收到webhook请求 (前200字符): {body_str[:200]}")
+        
+        # 尝试解析JSON
+        try:
+            payload = json.loads(body_str)
+        except json.JSONDecodeError as json_err:
+            # JSON解析失败，记录详细错误
+            logger.error(f"❌ JSON解析失败: {json_err}")
+            logger.error(f"❌ 错误位置: line {json_err.lineno}, column {json_err.colno}")
+            logger.error(f"❌ 原始body (前500字符): {body_str[:500]}")
+            logger.error(f"❌ 错误附近内容: ...{body_str[max(0, json_err.pos-50):json_err.pos+50]}...")
+            
+            return JSONResponse({
+                "status": "error",
+                "message": f"Invalid JSON format: {str(json_err)}",
+                "error_position": f"line {json_err.lineno}, column {json_err.colno}",
+                "body_preview": body_str[:200]
+            }, status_code=400)
         
         extras = payload.get('extras', {})
         timeframe = payload.get('timeframe') or extras.get('timeframe', '1h')

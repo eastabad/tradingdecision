@@ -1,0 +1,148 @@
+2025-11-06 10:45:26.99
+fad0845c
+User
+File "/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/json/__init__.py", line 346, in loads
+2025-11-06 10:45:26.99
+fad0845c
+User
+return _default_decoder.decode(s)
+2025-11-06 10:45:26.99
+fad0845c
+User
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-06 10:45:26.99
+fad0845c
+User
+File "/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/json/decoder.py", line 337, in decode
+2025-11-06 10:45:26.99
+fad0845c
+User
+obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2025-11-06 10:45:26.99
+fad0845c
+User
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-06 10:45:26.99
+fad0845c
+User
+File "/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2025-11-06 10:45:26.99
+fad0845c
+User
+raise JSONDecodeError("Expecting value", s, err.value) from None
+2025-11-06 10:45:26.99
+fad0845c
+User
+json.decoder.JSONDecodeError: Expecting value: line 1 column 79 (char 78)
+2025-11-06 10:45:27.06
+fad0845c
+User
+Traceback (most recent call last):
+2025-11-06 10:45:27.06
+fad0845c
+User
+File "/home/runner/workspace/main.py", line 66, in receive_signal
+2025-11-06 10:45:27.06
+fad0845c
+User
+payload = await request.json()
+2025-11-06 10:45:27.06
+fad0845c
+User
+^^^^^^^^^^^^^^^^^^^^
+2025-11-06 10:45:27.06
+fad0845c
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/starlette/requests.py", line 251, in json
+2025-11-06 10:45:27.06
+fad0845c
+User
+^^^^^^^^^^^^^^^^
+2025-11-06 10:45:27.06
+fad0845c
+User
+File "/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/json/__init__.py", line 346, in loads
+2025-11-06 10:45:27.06
+fad0845c
+User
+obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2025-11-06 10:45:27.06
+fad0845c
+User
+File "/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2025-11-06 10:45:27.06
+fad0845c
+User
+raise JSONDecodeError("Expecting value", s, err.value) from None
+2025-11-06 10:45:27.06
+fad0845c
+User
+json.decoder.JSONDecodeError: Expecting value: line 1 column 81 (char 80)
+2025-11-06 10:45:32.29
+fad0845c
+User
+ERROR:main:❌ 处理webhook请求失败: Expecting value: line 1 column 81 (char 80)
+2025-11-06 10:45:32.29
+fad0845c
+User
+Traceback (most recent call last):
+2025-11-06 10:45:32.29
+fad0845c
+User
+File "/home/runner/workspace/main.py", line 66, in receive_signal
+2025-11-06 10:45:32.29
+fad0845c
+User
+payload = await request.json()
+2025-11-06 10:45:32.29
+fad0845c
+User
+^^^^^^^^^^^^^^^^^^^^
+2025-11-06 10:45:32.29
+fad0845c
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/starlette/requests.py", line 251, in json
+2025-11-06 10:45:32.29
+fad0845c
+User
+self._json = json.loads(body)
+2025-11-06 10:45:32.29
+fad0845c
+User
+^^^^^^^^^^^^^^^^
+2025-11-06 10:45:32.29
+fad0845c
+User
+File "/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/json/__init__.py", line 346, in loads
+2025-11-06 10:45:32.29
+fad0845c
+User
+return _default_decoder.decode(s)
+2025-11-06 10:45:32.29
+fad0845c
+User
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-06 10:45:32.29
+fad0845c
+User
+File "/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/json/decoder.py", line 337, in decode
+2025-11-06 10:45:32.29
+fad0845c
+User
+obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2025-11-06 10:45:32.29
+fad0845c
+User
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-06 10:45:32.29
+fad0845c
+User
+File "/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2025-11-06 10:45:32.29
+fad0845c
+User
+raise JSONDecodeError("Expecting value", s, err.value) from None
+2025-11-06 10:45:32.29
+fad0845c
+User
+json.decoder.JSONDecodeError: Expecting value: line 1 column 81 (char 80)
