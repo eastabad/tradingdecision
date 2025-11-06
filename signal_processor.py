@@ -1288,7 +1288,7 @@ class SignalProcessor:
                             'symbol': symbol,
                             'timeframe': timeframe,
                             'chartId': chart_id,
-                            'duration': 15  # 15秒采集时间
+                            'duration': 25  # 25秒采集时间（生产环境需要更长时间加载指标）
                         }
                     )
                     
