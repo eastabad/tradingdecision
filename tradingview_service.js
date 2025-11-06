@@ -11,6 +11,7 @@
 
 const express = require('express');
 const TradingView = require('@mathieuc/tradingview');
+const https = require('https');
 
 const app = express();
 app.use(express.json());
@@ -23,6 +24,12 @@ let tvClient = null;
 let clientInitialized = false;
 let initializationError = null;
 
+// Session重连状态
+let isReconnecting = false;
+let reconnectAttempts = 0;
+let lastDisconnectTime = null;
+let lastReconnectTime = null;
+
 // 服务统计
 const stats = {
   startTime: new Date(),
@@ -30,13 +37,73 @@ const stats = {
   successfulRequests: 0,
   failedRequests: 0,
   lastRequestTime: null,
-  lastError: null
+  lastError: null,
+  reconnectCount: 0
 };
 
 /**
- * 初始化TradingView客户端（仅在启动时执行一次）
+ * 发送Discord通知（内部吞掉所有错误，永不抛异常）
  */
-async function initializeTradingViewClient() {
+async function sendDiscordNotification(title, message, color = 0xFF5555) {
+  try {
+    const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+    if (!webhookUrl) {
+      console.warn('[WARN] DISCORD_WEBHOOK_URL未配置，跳过通知');
+      return;
+    }
+
+    const url = new URL(webhookUrl);
+    const payload = JSON.stringify({
+      embeds: [{
+        title: title,
+        description: message,
+        color: color,
+        timestamp: new Date().toISOString(),
+        footer: { text: 'TradingView Microservice' }
+      }]
+    });
+
+    const options = {
+      hostname: url.hostname,
+      port: url.port || 443,
+      path: url.pathname + url.search,
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload)
+      }
+    };
+
+    await new Promise((resolve, reject) => {
+      const req = https.request(options, (res) => {
+        if (res.statusCode === 204 || res.statusCode === 200) {
+          console.log('[INFO] ✅ Discord通知已发送');
+          resolve();
+        } else {
+          console.warn(`[WARN] Discord通知失败: HTTP ${res.statusCode}`);
+          resolve(); // 失败也resolve，不reject
+        }
+      });
+
+      req.on('error', (error) => {
+        console.warn('[WARN] Discord通知发送失败:', error.message);
+        resolve(); // 网络错误也resolve
+      });
+
+      req.write(payload);
+      req.end();
+    });
+  } catch (error) {
+    // 捕获所有异常（如URL解析错误），只记录日志
+    console.warn('[WARN] Discord通知异常:', error.message);
+  }
+  // 函数永远不抛异常
+}
+
+/**
+ * 初始化TradingView客户端（支持重连）
+ */
+async function initializeTradingViewClient(isReconnect = false) {
   try {
     const sessionId = process.env.TRADINGVIEW_SESSION_ID;
     const signature = process.env.TRADINGVIEW_SESSIONID_SIGN;
@@ -51,10 +118,38 @@ async function initializeTradingViewClient() {
     }
 
     tvClient = new TradingView.Client(clientConfig);
-    clientInitialized = true;
     
-    console.log('[INFO] ✅ TradingView客户端初始化成功（Session已建立）');
-    console.log('[INFO] 🔄 Session将在服务运行期间保持连接');
+    // 监听客户端错误和断开事件
+    if (tvClient && tvClient.onError) {
+      tvClient.onError((error) => {
+        console.error('[ERROR] ❌ TradingView客户端错误:', error);
+        handleClientDisconnect();
+      });
+    }
+    
+    clientInitialized = true;
+    initializationError = null;
+    
+    if (isReconnect) {
+      lastReconnectTime = new Date();
+      stats.reconnectCount++;
+      console.log('[INFO] 🔄 TradingView Session重连成功');
+      
+      reconnectAttempts = 0;
+      isReconnecting = false;
+      
+      // 发送重连成功通知（sendDiscordNotification内部已吞掉错误）
+      await sendDiscordNotification(
+        '✅ TradingView Session重连成功',
+        `微服务已恢复正常\n` +
+        `重连尝试: ${stats.reconnectCount}\n` +
+        `离线时长: ${lastDisconnectTime ? Math.floor((Date.now() - lastDisconnectTime.getTime()) / 1000) : 0}秒`,
+        0x00FF00 // 绿色
+      );
+    } else {
+      console.log('[INFO] ✅ TradingView客户端初始化成功（Session已建立）');
+      console.log('[INFO] 🔄 Session将在服务运行期间保持连接');
+    }
     
     return true;
   } catch (error) {
@@ -62,6 +157,73 @@ async function initializeTradingViewClient() {
     console.error('[ERROR] ❌ TradingView客户端初始化失败:', error);
     return false;
   }
+}
+
+/**
+ * 处理客户端断开（触发自动重连）
+ */
+async function handleClientDisconnect() {
+  if (isReconnecting) {
+    console.log('[INFO] 已在重连中，跳过');
+    return;
+  }
+
+  lastDisconnectTime = new Date();
+  clientInitialized = false;
+  isReconnecting = true;
+  reconnectAttempts = 0;
+
+  console.error('[ERROR] ⚠️ TradingView Session断开，开始自动重连...');
+
+  // 发送离线告警（sendDiscordNotification内部已吞掉错误）
+  await sendDiscordNotification(
+    '⚠️ TradingView Session离线',
+    `微服务检测到Session断开\n` +
+    `时间: ${lastDisconnectTime.toLocaleString('zh-CN', { timeZone: 'America/New_York' })} EST\n` +
+    `正在尝试自动重连...`,
+    0xFF5555 // 红色
+  );
+
+  // 启动指数退避重连
+  attemptReconnect();
+}
+
+/**
+ * 尝试重连（指数退避策略）
+ */
+async function attemptReconnect() {
+  reconnectAttempts++;
+  const delay = Math.min(1000 * Math.pow(2, reconnectAttempts - 1), 60000); // 最大60秒
+  
+  console.log(`[INFO] 第${reconnectAttempts}次重连尝试，${delay / 1000}秒后执行...`);
+
+  setTimeout(async () => {
+    try {
+      const success = await initializeTradingViewClient(true);
+      
+      if (!success && reconnectAttempts < 10) {
+        // 失败且未超过最大次数，继续重试
+        attemptReconnect();
+      } else if (reconnectAttempts >= 10) {
+        console.error('[ERROR] ❌ 重连失败超过10次，停止重试');
+        isReconnecting = false;
+        
+        // 发送重连失败通知（sendDiscordNotification内部已吞掉错误）
+        await sendDiscordNotification(
+          '❌ TradingView Session重连失败',
+          `已尝试${reconnectAttempts}次重连，均失败\n` +
+          `请检查TradingView凭证或手动重启服务`,
+          0xFF0000 // 深红色
+        );
+      }
+    } catch (error) {
+      // 捕获所有意外异常，确保重试不中断
+      console.error('[ERROR] 重连尝试异常:', error);
+      if (reconnectAttempts < 10) {
+        attemptReconnect(); // 继续重试
+      }
+    }
+  }, delay);
 }
 
 /**
@@ -253,6 +415,17 @@ app.post('/scrape', async (req, res) => {
 
     console.error('[ERROR] 采集失败:', error);
     
+    // 检测Session相关错误，触发重连
+    const sessionErrors = ['not initialized', 'session', 'unauthorized', 'authentication'];
+    const isSessionError = sessionErrors.some(keyword => 
+      error.message.toLowerCase().includes(keyword)
+    );
+    
+    if (isSessionError && !isReconnecting) {
+      console.error('[ERROR] 检测到Session错误，触发自动重连');
+      handleClientDisconnect();
+    }
+    
     res.status(500).json({
       success: false,
       error: error.message
@@ -270,10 +443,17 @@ app.get('/health', (req, res) => {
     : 0;
 
   res.json({
-    status: clientInitialized ? 'healthy' : 'unhealthy',
+    status: clientInitialized ? 'healthy' : (isReconnecting ? 'reconnecting' : 'unhealthy'),
     initialized: clientInitialized,
     initializationError: initializationError,
     uptime: `${uptime}秒`,
+    reconnect: {
+      isReconnecting: isReconnecting,
+      reconnectAttempts: reconnectAttempts,
+      totalReconnects: stats.reconnectCount,
+      lastDisconnectTime: lastDisconnectTime,
+      lastReconnectTime: lastReconnectTime
+    },
     stats: {
       totalRequests: stats.totalRequests,
       successfulRequests: stats.successfulRequests,
