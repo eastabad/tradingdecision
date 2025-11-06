@@ -795,13 +795,32 @@ class SignalProcessor:
             
             logger.info(f"🎯 高级过滤决策: {decision} - {reason}")
             
-            # Step 6: 如果通过过滤，转发到目标API
+            # Step 6: 转发决策逻辑
+            should_forward = False
+            htf_mismatch = False
+            
             if decision in ['pass', 'strongpass']:
+                # HTF通过，正常转发
+                should_forward = True
                 logger.info("✅ 信号通过所有过滤，准备转发到目标API")
-                forward_success = await self._forward_signal_to_api(signal_data, signal_type='filtered', filter_result=filter_result)
-                filter_result['analysis']['forwarded'] = forward_success
+            elif abc_rating in ['A', 'A+'] and decision == 'reject':
+                # A/A+级信号，即使HTF reject也转发，但标记HTF不一致
+                should_forward = True
+                htf_mismatch = True
+                logger.info(f"⚠️ A/A+级信号HTF方向不一致，但仍转发到目标API")
+                logger.info(f"📊 当前级别评级: {abc_rating}, HTF决策: {decision}")
+                
+                # 更新决策和原因，标记HTF不一致
+                filter_result['decision'] = 'pass_with_htf_mismatch'
+                filter_result['reason'] = f"阶段1: {abc_rating}级 (总分{abc_score}, WMvalue: {wm_value}) | 阶段2: ⚠️ HTF方向不一致"
+                filter_result['analysis']['htf_mismatch'] = True
             else:
                 logger.info(f"❌ 高级过滤拒绝，不转发")
+            
+            # 执行转发
+            if should_forward:
+                forward_success = await self._forward_signal_to_api(signal_data, signal_type='filtered', filter_result=filter_result)
+                filter_result['analysis']['forwarded'] = forward_success
             
             # Step 7: 保存结果
             self._save_filter_result(signal_id, decision, reason, filter_result['analysis'])
@@ -1213,17 +1232,36 @@ class SignalProcessor:
             logger.info(f"🎯 最终决策: {decision} - {reason}")
             logger.info(f"⚡ 性能提升: 并发采集耗时 {elapsed}秒（对比顺序采集约40-45秒）")
             
-            # 如果通过过滤，转发到API
+            # 转发决策逻辑
+            should_forward = False
+            htf_mismatch = False
+            
             if decision in ['pass', 'strongpass']:
+                # HTF通过，正常转发
+                should_forward = True
                 logger.info("✅ 信号通过所有过滤，准备转发到目标API")
+            elif abc_rating in ['A', 'A+'] and decision == 'reject':
+                # A/A+级信号，即使HTF reject也转发，但标记HTF不一致
+                should_forward = True
+                htf_mismatch = True
+                logger.info(f"⚠️ A/A+级信号HTF方向不一致，但仍转发到目标API")
+                logger.info(f"📊 当前级别评级: {abc_rating}, HTF决策: {decision}")
+                
+                # 更新决策和原因，标记HTF不一致
+                filter_result['decision'] = 'pass_with_htf_mismatch'
+                filter_result['reason'] = f"阶段1: {abc_rating}级 (总分{abc_score}, WMvalue: {wm_value}) | 阶段2: ⚠️ HTF方向不一致"
+                filter_result['analysis']['htf_mismatch'] = True
+            else:
+                logger.info(f"❌ 过滤拒绝，不转发")
+            
+            # 执行转发
+            if should_forward:
                 forward_success = await self._forward_signal_to_api(
                     signal_data,
                     signal_type='filtered',
                     filter_result=filter_result
                 )
                 filter_result['analysis']['forwarded'] = forward_success
-            else:
-                logger.info(f"❌ 过滤拒绝，不转发")
             
             # 保存结果
             self._save_filter_result(signal_id, decision, reason, filter_result['analysis'])
