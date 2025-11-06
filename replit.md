@@ -54,6 +54,35 @@ TradingView Microservice (Port 3001)
 
 ## Recent Changes (Nov 6, 2025)
 
+### TradingView Session Auto-Reconnect ✅ NEW
+**Goal**: Ensure 24/7 reliability with automatic session recovery
+
+**Implementation**:
+1. **Session Disconnect Detection** - Monitors client errors for session failures
+2. **Exponential Backoff Reconnection** - 1s/2s/4s/.../60s, max 10 retries
+3. **Discord Notifications** - Real-time alerts for operations team
+   - ⚠️ Session Offline (Red) - Immediate alert with timestamp
+   - ✅ Reconnection Success (Green) - Shows retry count & downtime
+   - ❌ Reconnection Failed (Dark Red) - After 10 failed attempts
+4. **Enhanced Health Endpoint** - `/health` now includes:
+   - `isReconnecting`: Current reconnection status
+   - `reconnectAttempts`: Current retry attempt number
+   - `totalReconnects`: Lifetime reconnection count
+   - `lastDisconnectTime`: Last session loss timestamp
+   - `lastReconnectTime`: Last successful recovery timestamp
+
+**Critical Design Principles** (Architect reviewed 3 times):
+- ✅ **Discord notifications are "best effort"** - Never block reconnection flow
+- ✅ **Reconnection is "must be reliable"** - All errors handled gracefully
+- ✅ **sendDiscordNotification never throws** - Internal error swallowing
+- ✅ **attemptReconnect protected by try/catch** - Retries never terminate
+
+**Test Results**:
+- ✅ Health endpoint returns reconnection stats
+- ✅ Service survives Discord webhook failures
+- ✅ Reconnection loop continues regardless of notification issues
+- ✅ Exponential backoff prevents thundering herd
+
 ### Microservice Architecture Migration ✅
 **Goal**: Improve data collection reliability from 67% to 95%+
 
