@@ -8,7 +8,6 @@ import json
 import logging
 from datetime import datetime
 from typing import Dict, List, Optional
-from concurrent.futures import ThreadPoolExecutor
 import asyncio
 import pytz
 
@@ -44,12 +43,10 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 DATABASE_URL = os.getenv('DATABASE_URL')
 WEBHOOK_SECRET = os.getenv('WEBHOOK_SECRET', 'your-secret-key')
 
-MAX_CONCURRENT_SIGNALS = int(os.getenv('MAX_CONCURRENT_SIGNALS', '5'))
-signal_executor = ThreadPoolExecutor(
-    max_workers=MAX_CONCURRENT_SIGNALS,
-    thread_name_prefix='SignalWorker'
-)
-logger.info(f"✅ 线程池初始化: 最大并发数 = {MAX_CONCURRENT_SIGNALS}")
+# ========== 纯异步架构：使用asyncio.Queue替代ThreadPoolExecutor ==========
+MAX_CONCURRENT_WORKERS = int(os.getenv('MAX_CONCURRENT_WORKERS', '3'))
+signal_queue = asyncio.Queue(maxsize=100)  # 最多缓存100个待处理信号
+logger.info(f"✅ 异步队列初始化: 最大worker数 = {MAX_CONCURRENT_WORKERS}, 队列容量 = 100")
 
 
 def get_db_connection():
@@ -61,7 +58,7 @@ def get_db_connection():
 @limiter.limit("100/minute")
 async def receive_signal(request: Request):
     """
-    接收TradingView webhook信号
+    接收TradingView webhook信号（纯异步架构）
     """
     try:
         body = await request.body()
@@ -100,19 +97,16 @@ async def receive_signal(request: Request):
         
         logger.info(f"✅ 信号已保存到数据库: ID={signal_id}, Ticker={payload.get('ticker')}")
         
-        loop = asyncio.get_event_loop()
-        loop.run_in_executor(
-            signal_executor,
-            process_signal_sync,
-            signal_id
-        )
-        
-        logger.info(f"🚀 信号 {signal_id} 已提交到线程池")
+        # ========== 使用异步队列替代线程池 ==========
+        await signal_queue.put(signal_id)
+        queue_size = signal_queue.qsize()
+        logger.info(f"🚀 信号 {signal_id} 已加入异步队列 (当前队列长度: {queue_size})")
         
         return JSONResponse({
             "status": "success",
             "message": "Signal received and queued for processing",
-            "signal_id": signal_id
+            "signal_id": signal_id,
+            "queue_size": queue_size
         })
         
     except Exception as e:
@@ -120,48 +114,54 @@ async def receive_signal(request: Request):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-def process_signal_sync(signal_id: int):
+async def signal_worker(worker_id: int):
     """
-    同步处理信号（在线程池中运行）
-    """
-    import threading
-    thread_id = threading.get_ident()
-    logger.info(f"🔵 [线程 {thread_id}] 开始处理信号 {signal_id}")
+    异步信号处理worker（在主event loop中运行，无需ThreadPoolExecutor）
     
-    loop = None
-    try:
-        conn = get_db_connection()
-        cursor = conn.cursor(cursor_factory=RealDictCursor)
-        
-        cursor.execute("SELECT * FROM signal_events WHERE id = %s", (signal_id,))
-        signal_record = cursor.fetchone()
-        
-        cursor.close()
-        conn.close()
-        
-        if not signal_record:
-            logger.error(f"❌ 信号 {signal_id} 不存在")
-            return
-        
-        signal_data = dict(signal_record.get('raw_data', {}))
-        
-        processor = SignalProcessor()
-        
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
+    Args:
+        worker_id: Worker编号（用于日志标识）
+    """
+    logger.info(f"🟢 [Worker-{worker_id}] 启动")
+    
+    while True:
         try:
-            loop.run_until_complete(processor.process_signal(signal_id, signal_data))
-        finally:
-            # 确保event loop总是被关闭（即使发生异常）
-            loop.close()
-        
-        logger.info(f"✅ [线程 {thread_id}] 信号 {signal_id} 处理完成")
-        
-    except Exception as e:
-        logger.error(f"❌ [线程 {thread_id}] 处理信号 {signal_id} 失败: {e}", exc_info=True)
-        # 确保loop被清理
-        if loop and not loop.is_closed():
-            loop.close()
+            # 从队列获取信号ID
+            signal_id = await signal_queue.get()
+            logger.info(f"🟢 [Worker-{worker_id}] 开始处理信号 {signal_id}")
+            
+            try:
+                # 从数据库读取信号数据
+                conn = get_db_connection()
+                cursor = conn.cursor(cursor_factory=RealDictCursor)
+                
+                cursor.execute("SELECT * FROM signal_events WHERE id = %s", (signal_id,))
+                signal_record = cursor.fetchone()
+                
+                cursor.close()
+                conn.close()
+                
+                if not signal_record:
+                    logger.error(f"❌ [Worker-{worker_id}] 信号 {signal_id} 不存在")
+                    continue
+                
+                signal_data = dict(signal_record.get('raw_data', {}))
+                
+                # 直接在主event loop中异步处理（不创建新loop！）
+                processor = SignalProcessor()
+                await processor.process_signal(signal_id, signal_data)
+                
+                logger.info(f"✅ [Worker-{worker_id}] 信号 {signal_id} 处理完成")
+                
+            except Exception as e:
+                logger.error(f"❌ [Worker-{worker_id}] 处理信号 {signal_id} 失败: {e}", exc_info=True)
+            
+            finally:
+                # 标记任务完成
+                signal_queue.task_done()
+                
+        except Exception as e:
+            logger.error(f"❌ [Worker-{worker_id}] Worker异常: {e}", exc_info=True)
+            await asyncio.sleep(1)  # 避免错误循环
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -488,18 +488,35 @@ async def test_collection_api(request: Request):
         
         logger.info(f"📡 执行采集命令: node tradingview_scraper.js {symbol} {timeframe} {chart_id} (过滤: {indicator_filter or '无'})")
         
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=90,
-            cwd=os.getcwd()
-        )
+        # ========== 使用异步subprocess避免阻塞event loop ==========
+        try:
+            process = await asyncio.create_subprocess_exec(
+                *cmd,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+                cwd=os.getcwd()
+            )
+            
+            stdout_bytes, stderr_bytes = await asyncio.wait_for(
+                process.communicate(),
+                timeout=90
+            )
+            
+            returncode = process.returncode
+            stdout_str = stdout_bytes.decode('utf-8')
+            stderr_str = stderr_bytes.decode('utf-8')
+            
+        except asyncio.TimeoutError:
+            logger.error("❌ 数据采集超时（90秒）")
+            return JSONResponse({
+                "success": False,
+                "error": "采集超时，请检查网络连接或TradingView会话"
+            })
         
         elapsed = time.time() - start_time
         
-        if result.returncode != 0:
-            error_msg = result.stderr.strip() if result.stderr else "未知错误"
+        if returncode != 0:
+            error_msg = stderr_str.strip() if stderr_str else "未知错误"
             logger.error(f"❌ 数据采集失败: {error_msg}")
             return JSONResponse({
                 "success": False,
@@ -508,7 +525,7 @@ async def test_collection_api(request: Request):
             })
         
         try:
-            output_lines = result.stdout.strip().split('\n')
+            output_lines = stdout_str.strip().split('\n')
             last_line = output_lines[-1] if output_lines else '{}'
             data = json.loads(last_line)
             
@@ -537,12 +554,6 @@ async def test_collection_api(request: Request):
                 "elapsed": elapsed
             })
         
-    except subprocess.TimeoutExpired:
-        logger.error("❌ 数据采集超时（60秒）")
-        return JSONResponse({
-            "success": False,
-            "error": "采集超时，请检查网络连接或TradingView会话"
-        })
     except Exception as e:
         logger.error(f"❌ 测试采集失败: {e}")
         return JSONResponse({
@@ -943,11 +954,18 @@ async def warmup_data_collection():
 async def startup_event():
     """应用启动时执行"""
     logger.info("=" * 80)
-    logger.info("🚀 Webhook Signal Filter System 启动")
+    logger.info("🚀 Webhook Signal Filter System 启动（纯异步架构）")
     logger.info("=" * 80)
     logger.info(f"📊 数据库: {DATABASE_URL[:30]}...")
-    logger.info(f"🔧 最大并发: {MAX_CONCURRENT_SIGNALS}")
+    logger.info(f"🔧 异步Worker数量: {MAX_CONCURRENT_WORKERS}")
+    logger.info(f"📦 信号队列容量: {signal_queue.maxsize}")
     logger.info("=" * 80)
+    
+    # 启动异步workers
+    logger.info(f"🟢 启动 {MAX_CONCURRENT_WORKERS} 个异步workers...")
+    for i in range(MAX_CONCURRENT_WORKERS):
+        asyncio.create_task(signal_worker(i + 1))
+    logger.info(f"✅ {MAX_CONCURRENT_WORKERS} 个异步workers已启动")
     
     # 启动预热任务
     logger.info("🔥 启动智能预热任务（交易时段13分钟/次，非交易时段60分钟/次）")

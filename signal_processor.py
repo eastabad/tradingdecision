@@ -1322,14 +1322,36 @@ class SignalProcessor:
             
             start_time = time.time()
             
-            # 执行采集脚本（超时90秒 - 为冷启动预留更多时间）
-            result = subprocess.run(
-                cmd,
-                capture_output=True,
-                text=True,
-                timeout=timeout_seconds,
-                cwd=os.getcwd()
-            )
+            # ========== 使用异步subprocess避免阻塞event loop ==========
+            try:
+                process = await asyncio.create_subprocess_exec(
+                    *cmd,
+                    stdout=asyncio.subprocess.PIPE,
+                    stderr=asyncio.subprocess.PIPE,
+                    cwd=os.getcwd()
+                )
+                
+                # 等待进程完成（带超时）
+                stdout_bytes, stderr_bytes = await asyncio.wait_for(
+                    process.communicate(),
+                    timeout=timeout_seconds
+                )
+                
+                # 转换bytes为string
+                stdout_str = stdout_bytes.decode('utf-8')
+                stderr_str = stderr_bytes.decode('utf-8')
+                returncode = process.returncode
+                
+            except asyncio.TimeoutError:
+                logger.error(f"❌ 采集脚本超时（{timeout_seconds}秒）")
+                process.kill()
+                await process.wait()
+                
+                # 记录失败的chart_id并尝试下一个URL
+                tried_chart_ids.append(chart_id)
+                logger.warning(f"🔄 切换到下一个URL重试...")
+                await asyncio.sleep(1)
+                return await self._collect_htf_data(symbol, timeframe, tried_chart_ids)
             
             elapsed_time = round(time.time() - start_time, 2)
             
@@ -1339,14 +1361,14 @@ class SignalProcessor:
             logger.info(f"⏱️ 采集耗时: {elapsed_time}秒")
             
             # 输出JavaScript调试日志（stderr）
-            if result.stderr:
-                for line in result.stderr.strip().split('\n'):
+            if stderr_str:
+                for line in stderr_str.strip().split('\n'):
                     if line.strip():
                         logger.info(f"[Node.js] {line}")
             
-            if result.returncode != 0:
-                logger.error(f"❌ 采集脚本执行失败，返回码: {result.returncode}")
-                logger.error(f"❌ 错误输出: {result.stderr[:500]}")
+            if returncode != 0:
+                logger.error(f"❌ 采集脚本执行失败，返回码: {returncode}")
+                logger.error(f"❌ 错误输出: {stderr_str[:500]}")
                 
                 # 记录失败的chart_id并尝试下一个URL
                 tried_chart_ids.append(chart_id)
@@ -1355,7 +1377,7 @@ class SignalProcessor:
                 return await self._collect_htf_data(symbol, timeframe, tried_chart_ids)
             
             # 解析JSON输出（stdout最后一行是JSON数据）
-            output_lines = result.stdout.strip().split('\n')
+            output_lines = stdout_str.strip().split('\n')
             if not output_lines:
                 logger.error(f"❌ 采集脚本无输出")
                 
