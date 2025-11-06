@@ -6,6 +6,8 @@
     "start": "node tradingview_scraper.js"
   },
   "dependencies": {
-    "@mathieuc/tradingview": "^3.5.2"
+    "@mathieuc/tradingview": "^3.5.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
   }
 }
