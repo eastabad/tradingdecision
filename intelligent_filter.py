@@ -230,20 +230,20 @@ class IntelligentFilter:
             aligned_indicators.append('Wavematrixtrend')
             wavematrix_aligned = True
         
-        # Wavematrixtrend状态描述
-        if wavematrixtrend >= 2:
-            wavematrix_status = "强势上涨"
-        elif wavematrixtrend >= 1:
-            wavematrix_status = "上涨"
-        elif wavematrixtrend <= -2:
-            wavematrix_status = "强势下跌"
-        elif wavematrixtrend <= -1:
-            wavematrix_status = "下跌"
-        else:
-            wavematrix_status = "中性"
-        
+        # 计算一致性指标数量
         aligned_count = len(aligned_indicators)
         passed = aligned_count >= 3  # 4个指标至少3个一致
+        
+        # 一致性强度描述（基于aligned_count，更清晰）
+        # 不显示趋势方向，避免与信号方向混淆
+        if aligned_count == 4:
+            wavematrix_status = "强一致"
+        elif aligned_count == 3:
+            wavematrix_status = "一致"
+        elif aligned_count == 2:
+            wavematrix_status = "较弱"
+        else:
+            wavematrix_status = "分歧"
         
         direction_cn = "看涨" if direction == "long" else "看跌"
         details = f"{aligned_count}/4个指标{direction_cn}: {', '.join(aligned_indicators) if aligned_indicators else '无'}"
