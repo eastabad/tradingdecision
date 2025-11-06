@@ -355,6 +355,55 @@ async def delete_rule(rule_id: int):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.get("/webhook-logs", response_class=HTMLResponse)
+async def webhook_logs_page(request: Request, limit: int = 50):
+    """Webhook实时日志查看页面 - 显示最近收到的信号和Discord发送状态"""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor(cursor_factory=RealDictCursor)
+        
+        # 获取最近的信号（包含原始payload和处理状态）
+        cursor.execute("""
+            SELECT 
+                id,
+                ticker,
+                action,
+                timeframe,
+                price,
+                indicator,
+                status,
+                final_decision,
+                decision_reason,
+                raw_data,
+                created_at,
+                updated_at,
+                TO_CHAR(created_at, 'MM-DD HH24:MI:SS') as created_time
+            FROM signal_events
+            ORDER BY created_at DESC
+            LIMIT %s
+        """, (limit,))
+        
+        signals = cursor.fetchall()
+        
+        # 获取Discord webhook配置数量
+        cursor.execute("SELECT COUNT(*) FROM discord_dm_targets WHERE is_active = true")
+        webhook_count = cursor.fetchone()['count']
+        
+        cursor.close()
+        conn.close()
+        
+        return templates.TemplateResponse("webhook_logs.html", {
+            "request": request,
+            "signals": signals,
+            "webhook_count": webhook_count,
+            "limit": limit
+        })
+        
+    except Exception as e:
+        logger.error(f"❌ 获取webhook日志失败: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @app.get("/signals", response_class=HTMLResponse)
 async def signals_page(request: Request, page: int = 1, status: str = None):
     """信号处理列表页面"""
