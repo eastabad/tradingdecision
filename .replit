@@ -55,13 +55,9 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 34895
-externalPort = 3002
-
-[[ports]]
 localPort = 39545
 externalPort = 3000
 
 [deployment]
-deploymentTarget = "cloudrun"
-run = ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5000"]
+deploymentTarget = "vm"
+run = ["bash", "-c", "uvicorn main:app --host 0.0.0.0 --port 5000 & node tradingview_service.js"]
