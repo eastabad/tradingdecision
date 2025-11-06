@@ -1,0 +1,125 @@
+2025-11-06 11:45:28.53
+f19b0157
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:UNH 60
+2025-11-06 11:45:28.53
+f19b0157
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-06 11:45:28.54
+f19b0157
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-06 11:45:28.54
+f19b0157
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-06 11:45:28.56
+f19b0157
+User
+INFO:signal_processor:✅ 微服务采集成功: 46 个指标
+2025-11-06 11:45:28.56
+f19b0157
+User
+INFO:signal_processor:✅ 微服务采集成功: 46 个指标
+2025-11-06 11:45:28.56
+f19b0157
+User
+INFO:signal_processor:✅ 微服务采集成功，返回数据
+2025-11-06 11:45:28.56
+f19b0157
+User
+INFO:signal_processor:✅ 微服务采集成功，返回数据
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:signal_processor:⏱️ 并发采集总耗时: 18.65秒
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:signal_processor:📊 采集结果汇总:
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:signal_processor: 当前级别(15分钟): ✅成功
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:signal_processor: HTF(60分钟): ✅成功
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:signal_processor:✅ 两个时间框架数据采集都成功
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:signal_processor:✅ 当前级别: 5 个指标
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:signal_processor:✅ HTF: 5 个指标
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:intelligent_filter:============================================================
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:intelligent_filter:🧠 开始当前级别自我信号智能评级
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:intelligent_filter:📊 方向: short, 参考价格: 0
+2025-11-06 11:45:28.57
+f19b0157
+User
+INFO:intelligent_filter:📊 TSI=0, TSIHA=0, TSIMASTATUS=0, RSIHA=0, Wavematrixtrend=0
+2025-11-06 11:45:32.15
+f19b0157
+User
+INFO:signal_processor:🔄 第2次尝试（共3次）
+2025-11-06 11:45:32.17
+f19b0157
+User
+[ERROR] 采集失败: Error: TradingView client not initialized
+2025-11-06 11:45:32.17
+f19b0157
+User
+at scrapeData (/home/runner/workspace/tradingview_service.js:234:11)
+2025-11-06 11:45:32.17
+f19b0157
+User
+at /home/runner/workspace/tradingview_service.js:401:24
+2025-11-06 11:45:32.17
+f19b0157
+User
+at Layer.handleRequest (/home/runner/workspace/node_modules/router/lib/layer.js:152:17)
+2025-11-06 11:45:32.17
+f19b0157
+User
+at next (/home/runner/workspace/node_modules/router/lib/route.js:157:13)
+2025-11-06 11:45:32.17
+f19b0157
+User
+at Route.dispatch (/home/runner/workspace/node_modules/router/lib/route.js:117:3)
+2025-11-06 11:45:32.17
+f19b0157
+User
+at handle (/home/runner/workspace/node_modules/router/index.js:435:11)
+2025-11-06 11:45:32.17
+f19b0157
+User
+at Layer.handleRequest (/home/runner/workspace/node_modules/router/lib/layer.js:152:17)
+2025-11-06 11:45:32.17
+f19b0157
+User
+at /home/runner/workspace/node_modules/router/index.js:295:15
+2025-11-06 11:45:32.17
+f19b0157
+User
+at processParams (/home/runner/workspace/node_modules/router/index.js:582:12)
+
+2025-11-06 11:45:32.17
+f19b0157
+User
+at next (/home/runner/workspace/node_modules/router/index.js:291:5)
