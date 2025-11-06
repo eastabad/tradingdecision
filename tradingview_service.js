@@ -339,7 +339,7 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
           // 使用matchedIndicator.get()获取指标实例（与subprocess版本一致）
           const indicatorLoadPromise = matchedIndicator.get();
           const timeoutPromise = new Promise((_, reject) => 
-            setTimeout(() => reject(new Error('指标加载超时')), 10000)
+            setTimeout(() => reject(new Error('指标加载超时')), 30000)
           );
           
           const indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
