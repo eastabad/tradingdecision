@@ -1,0 +1,57 @@
+{
+    "ticker": "TSLA",
+    "action": "sell",
+    "quantity": 50,
+    "data": {
+        "symbol": "TSLA",
+        "Current_timeframe": "15",
+        "CVDsignal": "cvdBelowMA",
+        "choppiness": "40.0175904099",
+        "adxValue": "22.9846716809",
+        "BBPsignal": "bullpower ",
+        "RSIHAsignal": "BearishHA",
+        "SQZsignal": "no squeeze",
+        "choppingrange_signal": "no chopping",
+        "rsi_state_trend": "Bearish",
+        "center_trend": "Strong Bearish",
+        "adaptive_timeframe_1": "60",
+        "adaptive_timeframe_2": "240",
+        "MAtrend": "-1",
+        "MAtrend_timeframe1": "1",
+        "MAtrend_timeframe2": "1",
+        "MOMOsignal": "bearishmomo",
+        "Middle_smooth_trend": "Bearish +",
+        "TrendTracersignal": "-1",
+        "TrendTracerHTF": "-1",
+        "pmaText": "PMA Strong Bearish",
+        "trend_change_volatility_stop": "356.74",
+        "AIbandsignal": "red downtrend",
+        "wavemarket_state": "Short Strong",
+        "HTFwave_signal": "Bearish",
+        "ratingstatus": "Bearish-Strong-TrendDriven",
+        "lastSupplyText": "355.87 - 353.18 | 1H",
+        "lastDemandText": "333.87 - 331.49 | 1H",
+        "obData": "Timeframe: 15; Bullish OB: 345.01 - 343.73; Bearish OB: 358.48 - 355.19",
+        "poc_summary": "Daily POC: 347.00; Prev DailyPOC: 347.68; Weekly POC: 347.00; Prev Weekly POC: 348.00; Monthly POC: 348.00; Prev Monthly POC: 333.00",
+        "POCtrend": "-1",
+        "ewotrend_state": "Strong Bearish"
+    },
+    "takeProfit": {
+        "limitPrice": 338.6
+    },
+    "stopLoss": {
+        "stopPrice": 351.14
+    },
+    "extras": {
+        "indicator": "X SniperSell MainTrend AI",
+        "timeframe": "15m",
+        "oscrating": 80,
+        "trendrating": 100,
+        "referencePrice": 346.12,
+        "risk": 1
+    },
+    "poc_summary": "Daily POC: 347.00; Prev DailyPOC: 347.68; Weekly POC: 347.00; Prev Weekly POC: 348.00; Monthly POC: 348.00; Prev Monthly POC: 333.00",
+    "poc_trend": -1,
+    "poc_trend_description": "\u77ed\u671f\u504f\u5f31\u4f46\u4e2d\u671f\u5f3a\u52bf\uff1a\u77ed\u7ebf\u56de\u8c03\uff0c\u4f46\u4e2d\u671f\u8d44\u91d1\u4f9d\u7136\u770b\u591a\uff0c\u53ef\u7b49\u5f85\u4f4e\u5438\u673a\u4f1a",
+    "analysis_summary": ""
+}
