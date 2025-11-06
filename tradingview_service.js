@@ -152,14 +152,14 @@ async function initializeTradingViewClient(isReconnect = false) {
       reconnectAttempts = 0;
       isReconnecting = false;
       
-      // 发送重连成功通知（sendDiscordNotification内部已吞掉错误）
-      await sendDiscordNotification(
-        '✅ TradingView Session重连成功',
-        `微服务已恢复正常\n` +
-        `重连尝试: ${stats.reconnectCount}\n` +
-        `离线时长: ${lastDisconnectTime ? Math.floor((Date.now() - lastDisconnectTime.getTime()) / 1000) : 0}秒`,
-        0x00FF00 // 绿色
-      );
+      // 不再发送Discord通知（已禁用）
+      // await sendDiscordNotification(
+      //   '✅ TradingView Session重连成功',
+      //   `微服务已恢复正常\n` +
+      //   `重连尝试: ${stats.reconnectCount}\n` +
+      //   `离线时长: ${lastDisconnectTime ? Math.floor((Date.now() - lastDisconnectTime.getTime()) / 1000) : 0}秒`,
+      //   0x00FF00 // 绿色
+      // );
     } else {
       console.log('[INFO] ✅ TradingView客户端初始化成功（Session已建立）');
       console.log('[INFO] 🔄 Session将在服务运行期间保持连接');
@@ -189,14 +189,14 @@ async function handleClientDisconnect() {
 
   console.error('[ERROR] ⚠️ TradingView Session断开，开始自动重连...');
 
-  // 发送离线告警（sendDiscordNotification内部已吞掉错误）
-  await sendDiscordNotification(
-    '⚠️ TradingView Session离线',
-    `微服务检测到Session断开\n` +
-    `时间: ${lastDisconnectTime.toLocaleString('zh-CN', { timeZone: 'America/New_York' })} EST\n` +
-    `正在尝试自动重连...`,
-    0xFF5555 // 红色
-  );
+  // 不再发送Discord通知（已禁用）
+  // await sendDiscordNotification(
+  //   '⚠️ TradingView Session离线',
+  //   `微服务检测到Session断开\n` +
+  //   `时间: ${lastDisconnectTime.toLocaleString('zh-CN', { timeZone: 'America/New_York' })} EST\n` +
+  //   `正在尝试自动重连...`,
+  //   0xFF5555 // 红色
+  // );
 
   // 启动指数退避重连
   attemptReconnect();
@@ -222,13 +222,13 @@ async function attemptReconnect() {
         console.error('[ERROR] ❌ 重连失败超过10次，停止重试');
         isReconnecting = false;
         
-        // 发送重连失败通知（sendDiscordNotification内部已吞掉错误）
-        await sendDiscordNotification(
-          '❌ TradingView Session重连失败',
-          `已尝试${reconnectAttempts}次重连，均失败\n` +
-          `请检查TradingView凭证或手动重启服务`,
-          0xFF0000 // 深红色
-        );
+        // 不再发送Discord通知（已禁用）
+        // await sendDiscordNotification(
+        //   '❌ TradingView Session重连失败',
+        //   `已尝试${reconnectAttempts}次重连，均失败\n` +
+        //   `请检查TradingView凭证或手动重启服务`,
+        //   0xFF0000 // 深红色
+        // );
       }
     } catch (error) {
       // 捕获所有意外异常，确保重试不中断
