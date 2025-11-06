@@ -50,23 +50,34 @@ let activeRequests = 0;
  * 
  * 问题：并发采集不同时间框架会导致数据混乱
  * 解决：使用队列确保一次只处理一个请求
+ * 
+ * 关键修复：每个请求返回独立的Promise，避免结果混淆
  */
 async function queuedScrapeData(symbol, timeframe, chartId, duration) {
-  // 将请求添加到队列末尾
-  requestQueue = requestQueue.then(async () => {
-    activeRequests++;
-    console.log(`[QUEUE] 🔄 处理请求 (队列中: ${activeRequests}个): ${symbol} ${timeframe}分钟`);
-    
-    try {
-      const result = await scrapeData(symbol, timeframe, chartId, duration);
-      return result;
-    } finally {
-      activeRequests--;
-      console.log(`[QUEUE] ✅ 请求完成 (剩余: ${activeRequests}个)`);
-    }
+  // 创建当前请求的Promise（独立的）
+  const currentRequest = new Promise((resolve, reject) => {
+    // 将请求添加到队列末尾
+    requestQueue = requestQueue.then(async () => {
+      activeRequests++;
+      console.log(`[QUEUE] 🔄 处理请求 (队列中: ${activeRequests}个): ${symbol} ${timeframe}分钟`);
+      
+      try {
+        const result = await scrapeData(symbol, timeframe, chartId, duration);
+        activeRequests--;
+        console.log(`[QUEUE] ✅ 请求完成 (剩余: ${activeRequests}个)`);
+        resolve(result);  // 解析当前请求的Promise
+      } catch (error) {
+        activeRequests--;
+        console.log(`[QUEUE] ❌ 请求失败 (剩余: ${activeRequests}个)`);
+        reject(error);  // 拒绝当前请求的Promise
+      }
+    }).catch(error => {
+      // 队列中前面的请求失败，不影响当前请求
+      console.warn('[QUEUE] ⚠️ 队列中前置请求失败，继续处理当前请求');
+    });
   });
   
-  return requestQueue;
+  return currentRequest;  // 返回当前请求的独立Promise
 }
 
 /**
