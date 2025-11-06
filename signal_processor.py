@@ -425,12 +425,18 @@ class SignalProcessor:
             import copy
             forward_data = copy.deepcopy(signal_data)
             
+            # 去掉ticker中的交易所前缀（NASDAQ:TSLA -> TSLA）
+            if 'ticker' in forward_data and ':' in forward_data['ticker']:
+                exchange, symbol = forward_data['ticker'].split(':', 1)
+                forward_data['ticker'] = symbol
+                logger.info(f"📝 去掉交易所前缀: {exchange}:{symbol} -> {symbol}")
+            
             # 如果是过滤后的信号，添加过滤结果并替换indicator
             if signal_type == 'filtered' and filter_result:
                 # 提取评级和评分信息
                 analysis = filter_result.get('analysis', {})
                 rating = analysis.get('rating', 'N/A')
-                final_rating = analysis.get('final_rating', rating)  # 如 "B+pass"
+                final_rating = analysis.get('final_rating', rating)  # 多行字符串
                 scores = analysis.get('scores', {})
                 decision = filter_result.get('decision', 'unknown')
                 reason = filter_result.get('reason', '')
@@ -439,14 +445,18 @@ class SignalProcessor:
                 # 构建indicator字段值
                 indicator_value = final_rating
                 if htf_mismatch:
-                    # HTF不一致时，在indicator中添加标记
-                    indicator_value = f"{final_rating} (HTF不一致)"
-                    logger.info(f"⚠️ HTF方向不一致，indicator标记: {indicator_value}")
+                    # HTF不一致时，在最后一行添加警告标记
+                    # 将 "HTF: reject, WMvalue: -7.99" 改为 "HTF: reject, WMvalue: -7.99 (⚠️方向不一致)"
+                    lines = final_rating.split('\n')
+                    if len(lines) >= 3 and lines[-1].startswith('HTF:'):
+                        lines[-1] = f"{lines[-1]} (⚠️方向不一致)"
+                        indicator_value = '\n'.join(lines)
+                        logger.info(f"⚠️ HTF方向不一致，indicator最后一行添加警告标记")
                 
                 # 替换extras.indicator为"ABC+决策"格式（含HTF不一致标记）
                 if 'extras' in forward_data and isinstance(forward_data['extras'], dict):
                     forward_data['extras']['indicator'] = indicator_value
-                    logger.info(f"📝 替换indicator字段: {indicator_value}")
+                    logger.info(f"📝 替换indicator字段:\n{indicator_value}")
                 
                 # 添加完整的过滤结果
                 forward_data['filter_result'] = {
