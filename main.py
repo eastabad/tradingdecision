@@ -890,6 +890,48 @@ async def health_check():
         )
 
 
+@app.get("/api/microservice/health")
+async def microservice_health_check():
+    """
+    检查TradingView微服务健康状态
+    返回微服务的运行状态和统计信息
+    """
+    try:
+        microservice_url = os.getenv('TRADINGVIEW_SERVICE_URL', 'http://localhost:3001')
+        
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            response = await client.get(f'{microservice_url}/health')
+            
+            if response.status_code == 200:
+                data = response.json()
+                return {
+                    "status": "online",
+                    "microservice": data
+                }
+            else:
+                return {
+                    "status": "error",
+                    "error": f"HTTP {response.status_code}"
+                }
+                
+    except httpx.TimeoutException:
+        return {
+            "status": "offline",
+            "error": "连接超时（5秒）"
+        }
+    except httpx.ConnectError:
+        return {
+            "status": "offline",
+            "error": "无法连接到微服务"
+        }
+    except Exception as e:
+        logger.error(f"微服务健康检查失败: {e}")
+        return {
+            "status": "error",
+            "error": str(e)
+        }
+
+
 async def warmup_data_collection():
     """
     智能预热机制 - 定期采集数据保持系统温暖，避免冷启动
