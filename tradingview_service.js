@@ -393,8 +393,8 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
               return;
             }
 
-            // 🔒 关键修复：取最新的K线数据（最后一个），而不是倒数第二个
-            const latestPeriod = study.periods[study.periods.length - 1];
+            // 🔒 关键修复：study.periods是倒序（从新到旧），索引0是最新数据！
+            const latestPeriod = study.periods[0];  // ✅ 取索引0（最新）
             if (!latestPeriod) return;
 
             const plots = [];
