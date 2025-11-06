@@ -1063,6 +1063,47 @@ async def manual_test_api(request: Request):
         })
 
 
+@app.get("/admin/sync-stock-pool")
+async def sync_stock_pool_admin():
+    """
+    【管理员】同步stock_pool数据到生产数据库
+    
+    一次性执行脚本，用于将531个股票代码同步到生产环境
+    部署到生产后访问此端点即可完成同步
+    """
+    try:
+        from sync_production_stock_pool import sync_stock_pool
+        
+        logger.info("🔄 开始同步stock_pool数据到生产环境...")
+        success = sync_stock_pool()
+        
+        if success:
+            return JSONResponse({
+                "success": True,
+                "message": "✅ stock_pool数据同步成功！",
+                "info": "已同步531个股票代码到生产数据库",
+                "next_step": "现在可以重新测试TSM、BA等信号，应该会使用正确的交易所"
+            })
+        else:
+            return JSONResponse(
+                status_code=500,
+                content={
+                    "success": False,
+                    "error": "同步失败，请查看日志"
+                }
+            )
+            
+    except Exception as e:
+        logger.error(f"❌ stock_pool同步失败: {e}", exc_info=True)
+        return JSONResponse(
+            status_code=500,
+            content={
+                "success": False,
+                "error": str(e)
+            }
+        )
+
+
 @app.get("/health")
 async def health_check():
     """健康检查"""
