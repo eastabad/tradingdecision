@@ -58,10 +58,6 @@ externalPort = 80
 localPort = 39545
 externalPort = 3000
 
-[[ports]]
-localPort = 44601
-externalPort = 3002
-
 [deployment]
 deploymentTarget = "vm"
 run = ["bash", "-c", "node tradingview_service.js & uvicorn main:app --host 0.0.0.0 --port 5000"]
