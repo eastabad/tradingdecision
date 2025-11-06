@@ -16,6 +16,7 @@ from datetime import datetime
 from typing import Dict, Optional, List
 import psycopg2
 from psycopg2.extras import Json
+import httpx
 
 from timeframe_mapper import TimeframeMapper, calculate_adaptive_timeframe
 from trend_filter import TrendFilter, filter_signal
@@ -28,6 +29,10 @@ logger = logging.getLogger(__name__)
 
 # 配置：是否启用并发数据采集（从环境变量读取，默认启用）
 ENABLE_PARALLEL_COLLECTION = os.getenv('ENABLE_PARALLEL_COLLECTION', 'true').lower() == 'true'
+
+# 配置：是否使用微服务模式（从环境变量读取，默认启用）
+USE_MICROSERVICE = os.getenv('USE_MICROSERVICE', 'true').lower() == 'true'
+MICROSERVICE_URL = os.getenv('TRADINGVIEW_SERVICE_URL', 'http://localhost:3001')
 
 
 # 全局URL池状态（线程安全，跨所有SignalProcessor实例共享）
@@ -1238,10 +1243,77 @@ class SignalProcessor:
             logger.info("🔄 使用顺序数据采集模式（ENABLE_PARALLEL_COLLECTION=false）")
             return await self.process_signal_sequential(signal_id, signal_data)
     
+    async def _collect_via_microservice(self, symbol: str, timeframe: str, chart_id: str = None, max_retries: int = 3) -> Optional[Dict]:
+        """
+        通过微服务采集TradingView数据（带指数退避重试）
+        
+        Args:
+            symbol: 股票代码
+            timeframe: 时间框架
+            chart_id: Chart ID（可选）
+            max_retries: 最大重试次数
+            
+        Returns:
+            采集的数据，失败返回None
+        """
+        logger.info(f"🌐 使用微服务模式采集数据: {symbol} {timeframe}")
+        
+        for attempt in range(max_retries):
+            try:
+                logger.info(f"🔄 第{attempt+1}次尝试（共{max_retries}次）")
+                
+                # 调用微服务
+                async with httpx.AsyncClient(timeout=95.0) as client:
+                    resp = await client.post(
+                        f'{MICROSERVICE_URL}/scrape',
+                        json={
+                            'symbol': symbol,
+                            'timeframe': timeframe,
+                            'chartId': chart_id,
+                            'duration': 15  # 15秒采集时间
+                        }
+                    )
+                    
+                    if resp.status_code == 200:
+                        result = resp.json()
+                        if result.get('success') and result.get('data'):
+                            data = result['data']
+                            
+                            # 验证数据有效性
+                            if data.get('studies') and len(data['studies']) > 0:
+                                logger.info(f"✅ 微服务采集成功: {len(data['studies'][0].get('plots', {}))} 个指标")
+                                return data
+                            else:
+                                logger.warning(f"⚠️ 微服务返回空数据")
+                        else:
+                            logger.error(f"❌ 微服务返回错误: {result.get('error')}")
+                    else:
+                        logger.error(f"❌ 微服务HTTP错误: {resp.status_code}")
+                        
+            except httpx.TimeoutException:
+                logger.error(f"❌ 微服务请求超时（95秒）")
+            except Exception as e:
+                logger.error(f"❌ 微服务请求异常: {e}")
+            
+            # 指数退避（带抖动）
+            if attempt < max_retries - 1:
+                base_wait = 2 ** attempt  # 2秒, 4秒, 8秒
+                jitter = random.uniform(-base_wait * 0.25, base_wait * 0.25)
+                wait_time = max(0.5, base_wait + jitter)
+                logger.info(f"⏱️ 等待 {wait_time:.1f} 秒后重试...")
+                await asyncio.sleep(wait_time)
+        
+        logger.error(f"❌ 微服务采集失败（已重试{max_retries}次）")
+        return None
+    
     async def _collect_htf_data(self, symbol: str, timeframe: str, tried_chart_ids: Optional[List[str]] = None) -> Optional[Dict]:
         """
         实时采集更高时间框架的指标数据
         每次收到信号都会重新采集最新数据，不使用数据库旧数据
+        
+        支持两种模式：
+        1. 微服务模式（USE_MICROSERVICE=true，默认）：调用持久化Node.js服务，无冷启动
+        2. Subprocess模式（USE_MICROSERVICE=false）：传统subprocess调用
         
         失败时自动切换URL重试机制：
         - 最多尝试3个不同的URL
@@ -1257,6 +1329,30 @@ class SignalProcessor:
             指标数据字典，如果失败返回None
         """
         import time
+        
+        # === 模式选择：微服务 vs Subprocess ===
+        if USE_MICROSERVICE:
+            logger.info(f"📡 使用微服务模式采集数据")
+            
+            # 确保symbol格式正确
+            if ':' not in symbol:
+                full_symbol = f"NASDAQ:{symbol}"
+            else:
+                full_symbol = symbol
+            
+            # 标准化时间框架格式
+            mapper = TimeframeMapper()
+            normalized_tf = mapper._normalize_timeframe(timeframe)
+            
+            # 从URL池获取Chart ID
+            chart_url = _url_pool.get_next_url()
+            chart_id = self._extract_chart_id_static(chart_url) if chart_url else None
+            
+            # 调用微服务（内置指数退避重试）
+            return await self._collect_via_microservice(full_symbol, normalized_tf, chart_id)
+        
+        # === Subprocess模式（传统方式，保留作为备份） ===
+        logger.info(f"🔧 使用Subprocess模式采集数据（传统方式）")
         
         # 初始化已尝试列表
         if tried_chart_ids is None:
