@@ -1,0 +1,85 @@
+2025-11-06 13:14:02.50
+a61041cb
+User
+[REQUEST] 📊 采集请求: NASDAQ:TSM 60分钟
+2025-11-06 13:14:02.50
+a61041cb
+User
+[ERROR] 采集失败: Error: Service temporarily unavailable: TradingView client is reconnecting
+2025-11-06 13:14:02.50
+a61041cb
+User
+at scrapeData (/home/runner/workspace/tradingview_service.js:249:11)
+2025-11-06 13:14:02.50
+a61041cb
+User
+at /home/runner/workspace/tradingview_service.js:420:24
+2025-11-06 13:14:02.50
+a61041cb
+User
+at Layer.handleRequest (/home/runner/workspace/node_modules/router/lib/layer.js:152:17)
+2025-11-06 13:14:02.50
+a61041cb
+User
+at next (/home/runner/workspace/node_modules/router/lib/route.js:157:13)
+2025-11-06 13:14:02.50
+a61041cb
+User
+at Route.dispatch (/home/runner/workspace/node_modules/router/lib/route.js:117:3)
+2025-11-06 13:14:02.50
+a61041cb
+User
+at handle (/home/runner/workspace/node_modules/router/index.js:435:11)
+
+2025-11-06 13:14:02.50
+a61041cb
+User
+at Layer.handleRequest (/home/runner/workspace/node_modules/router/lib/layer.js:152:17)
+2025-11-06 13:14:02.50
+a61041cb
+User
+at /home/runner/workspace/node_modules/router/index.js:295:15
+2025-11-06 13:14:02.50
+a61041cb
+User
+at processParams (/home/runner/workspace/node_modules/router/index.js:582:12)
+2025-11-06 13:14:02.50
+a61041cb
+User
+at next (/home/runner/workspace/node_modules/router/index.js:291:5)
+2025-11-06 13:14:02.51
+a61041cb
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 503 Service Unavailable"
+2025-11-06 13:14:02.51
+a61041cb
+User
+ERROR:signal_processor:❌ 微服务HTTP错误: 503
+2025-11-06 13:14:02.51
+a61041cb
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+2025-11-06 13:14:02.51
+a61041cb
+User
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+2025-11-06 13:14:02.51
+a61041cb
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+2025-11-06 13:14:02.51
+a61041cb
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+2025-11-06 13:14:02.51
+a61041cb
+User
+ERROR:signal_processor:❌ 已尝试 5 个URL，全部失败
+2025-11-06 13:14:02.51
+a61041cb
+User
+ERROR:signal_processor:❌ 已尝试的Chart IDs: DyooFBfn, VpDgMxod, Joo0biWO, TGjcIVxo, DyooFBfn
+2025-11-06 13:14:02.51
+a61041cb
+User
+ERROR:signal_processor:❌ 可能原因：1) TradingView会话过期 2) 所有图表未配置指标 3) 网络问题
