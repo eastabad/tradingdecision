@@ -595,25 +595,33 @@ class SignalProcessor:
             signal_direction = signal_data.get('direction') or signal_data.get('action', 'unknown')
             
             # 构造完整的symbol（优先使用股票池中的交易所）
+            # 🔒 关键修复：始终优先使用stock_pool，即使ticker包含交易所前缀
+            
+            # 提取纯ticker（去除交易所前缀）
             if ':' in ticker:
-                # ticker已包含交易所前缀（如NASDAQ:AAPL），直接使用
-                full_symbol = ticker
+                _, pure_ticker = ticker.split(':', 1)
             else:
-                # 从股票池查询正确的交易所
-                pool_exchange = self._get_exchange_from_pool(ticker)
-                
-                if pool_exchange:
-                    # 使用股票池中的交易所
-                    full_symbol = f"{pool_exchange}:{ticker}"
-                    logger.info(f"✅ 使用股票池交易所: {full_symbol}")
-                elif webhook_exchange:
-                    # fallback：使用webhook提供的交易所
-                    full_symbol = f"{webhook_exchange}:{ticker}"
-                    logger.warning(f"⚠️ 使用webhook交易所: {full_symbol}")
-                else:
-                    # 最后fallback：默认NASDAQ
-                    full_symbol = f"NASDAQ:{ticker}"
-                    logger.warning(f"⚠️ 使用默认交易所: {full_symbol}")
+                pure_ticker = ticker
+            
+            # 从股票池查询正确的交易所（优先级最高）
+            pool_exchange = self._get_exchange_from_pool(pure_ticker)
+            
+            if pool_exchange:
+                # 使用股票池中的交易所（最可靠）
+                full_symbol = f"{pool_exchange}:{pure_ticker}"
+                logger.info(f"✅ 使用股票池交易所: {full_symbol}")
+            elif webhook_exchange:
+                # fallback：使用webhook提供的交易所
+                full_symbol = f"{webhook_exchange}:{pure_ticker}"
+                logger.warning(f"⚠️ 使用webhook交易所: {full_symbol}")
+            elif ':' in ticker:
+                # fallback：使用ticker自带的交易所前缀
+                full_symbol = ticker
+                logger.warning(f"⚠️ 使用ticker自带交易所: {full_symbol}")
+            else:
+                # 最后fallback：默认NASDAQ
+                full_symbol = f"NASDAQ:{pure_ticker}"
+                logger.warning(f"⚠️ 使用默认交易所: {full_symbol}")
             
             # ========== 阶段1：当前级别ABC评分 ==========
             logger.info("📊 阶段1：当前级别ABC评分")
@@ -925,25 +933,33 @@ class SignalProcessor:
             signal_direction = signal_data.get('direction') or signal_data.get('action', 'unknown')
             
             # 构造完整的symbol（优先使用股票池中的交易所）
+            # 🔒 关键修复：始终优先使用stock_pool，即使ticker包含交易所前缀
+            
+            # 提取纯ticker（去除交易所前缀）
             if ':' in ticker:
-                # ticker已包含交易所前缀（如NASDAQ:AAPL），直接使用
-                full_symbol = ticker
+                _, pure_ticker = ticker.split(':', 1)
             else:
-                # 从股票池查询正确的交易所
-                pool_exchange = self._get_exchange_from_pool(ticker)
-                
-                if pool_exchange:
-                    # 使用股票池中的交易所
-                    full_symbol = f"{pool_exchange}:{ticker}"
-                    logger.info(f"✅ 使用股票池交易所: {full_symbol}")
-                elif webhook_exchange:
-                    # fallback：使用webhook提供的交易所
-                    full_symbol = f"{webhook_exchange}:{ticker}"
-                    logger.warning(f"⚠️ 使用webhook交易所: {full_symbol}")
-                else:
-                    # 最后fallback：默认NASDAQ
-                    full_symbol = f"NASDAQ:{ticker}"
-                    logger.warning(f"⚠️ 使用默认交易所: {full_symbol}")
+                pure_ticker = ticker
+            
+            # 从股票池查询正确的交易所（优先级最高）
+            pool_exchange = self._get_exchange_from_pool(pure_ticker)
+            
+            if pool_exchange:
+                # 使用股票池中的交易所（最可靠）
+                full_symbol = f"{pool_exchange}:{pure_ticker}"
+                logger.info(f"✅ 使用股票池交易所: {full_symbol}")
+            elif webhook_exchange:
+                # fallback：使用webhook提供的交易所
+                full_symbol = f"{webhook_exchange}:{pure_ticker}"
+                logger.warning(f"⚠️ 使用webhook交易所: {full_symbol}")
+            elif ':' in ticker:
+                # fallback：使用ticker自带的交易所前缀
+                full_symbol = ticker
+                logger.warning(f"⚠️ 使用ticker自带交易所: {full_symbol}")
+            else:
+                # 最后fallback：默认NASDAQ
+                full_symbol = f"NASDAQ:{pure_ticker}"
+                logger.warning(f"⚠️ 使用默认交易所: {full_symbol}")
             
             # 获取HTF时间框架
             higher_timeframe = self.timeframe_mapper.get_higher_timeframe(source_timeframe)
