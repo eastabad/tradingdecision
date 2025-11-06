@@ -55,6 +55,23 @@ def get_db_connection():
     return psycopg2.connect(DATABASE_URL)
 
 
+def clean_nan_values(obj):
+    """
+    递归清理JSON中的NaN、Infinity等非法值
+    将它们替换为null，确保可以正确序列化到PostgreSQL
+    """
+    import math
+    
+    if isinstance(obj, dict):
+        return {k: clean_nan_values(v) for k, v in obj.items()}
+    elif isinstance(obj, list):
+        return [clean_nan_values(item) for item in obj]
+    elif isinstance(obj, float):
+        if math.isnan(obj) or math.isinf(obj):
+            return None
+    return obj
+
+
 @app.post("/webhook/signal")
 @limiter.limit("100/minute")
 async def receive_signal(request: Request):
@@ -70,9 +87,17 @@ async def receive_signal(request: Request):
         # 记录原始请求（前200字符）
         logger.info(f"📥 收到webhook请求 (前200字符): {body_str[:200]}")
         
+        # 清理JavaScript特有的NaN值（TradingView可能发送NaN）
+        # 将 NaN 替换为 null，因为JSON标准不支持NaN
+        body_str_cleaned = body_str.replace(': NaN', ': null').replace(':NaN', ':null')
+        body_str_cleaned = body_str_cleaned.replace(': Infinity', ': null').replace(':Infinity', ':null')
+        body_str_cleaned = body_str_cleaned.replace(': -Infinity', ': null').replace(':-Infinity', ':null')
+        
         # 尝试解析JSON
         try:
-            payload = json.loads(body_str)
+            payload = json.loads(body_str_cleaned)
+            # 再次清理可能遗漏的NaN值
+            payload = clean_nan_values(payload)
         except json.JSONDecodeError as json_err:
             # JSON解析失败，记录详细错误
             logger.error(f"❌ JSON解析失败: {json_err}")
