@@ -434,11 +434,19 @@ class SignalProcessor:
                 scores = analysis.get('scores', {})
                 decision = filter_result.get('decision', 'unknown')
                 reason = filter_result.get('reason', '')
+                htf_mismatch = analysis.get('htf_mismatch', False)
                 
-                # 替换extras.indicator为"ABC+决策"格式
+                # 构建indicator字段值
+                indicator_value = final_rating
+                if htf_mismatch:
+                    # HTF不一致时，在indicator中添加标记
+                    indicator_value = f"{final_rating} (HTF不一致)"
+                    logger.info(f"⚠️ HTF方向不一致，indicator标记: {indicator_value}")
+                
+                # 替换extras.indicator为"ABC+决策"格式（含HTF不一致标记）
                 if 'extras' in forward_data and isinstance(forward_data['extras'], dict):
-                    forward_data['extras']['indicator'] = final_rating
-                    logger.info(f"📝 替换indicator字段: {final_rating}")
+                    forward_data['extras']['indicator'] = indicator_value
+                    logger.info(f"📝 替换indicator字段: {indicator_value}")
                 
                 # 添加完整的过滤结果
                 forward_data['filter_result'] = {
@@ -446,10 +454,11 @@ class SignalProcessor:
                     'rating': rating,
                     'final_rating': final_rating,
                     'reason': reason,
-                    'scores': scores
+                    'scores': scores,
+                    'htf_mismatch': htf_mismatch
                 }
                 
-                logger.info(f"✅ 添加过滤结果: 最终评级={final_rating}, 决策={decision}")
+                logger.info(f"✅ 添加过滤结果: 最终评级={final_rating}, 决策={decision}, HTF不一致={htf_mismatch}")
             
             # 添加系统字段
             forward_data['signal_type'] = signal_type
