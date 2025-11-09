@@ -1003,32 +1003,30 @@ class SignalProcessor:
             # 获取HTF时间框架
             higher_timeframe = self.timeframe_mapper.get_higher_timeframe(source_timeframe)
             
-            # ========== 并发采集两个时间框架数据 ==========
-            logger.info("🚀 开始并发采集两个时间框架数据")
+            # ========== 错开采集两个时间框架数据（避免TradingView限流）==========
+            logger.info("🚀 开始错开采集两个时间框架数据（间隔1.5秒）")
             logger.info(f"📊 当前级别: {source_timeframe} 分钟 | HTF: {higher_timeframe} 分钟")
-            logger.info("⏱️ 预计耗时: 20-25秒（并发模式）")
+            logger.info("⏱️ 预计耗时: 6-8秒（错开模式，避免触发TradingView限流）")
             
             start_time = time.time()
             
-            # 创建两个并发任务
-            current_task = asyncio.create_task(
-                self._collect_htf_data(full_symbol, source_timeframe),
-                name=f"current_tf_{signal_id}"
-            )
-            htf_task = asyncio.create_task(
-                self._collect_htf_data(full_symbol, higher_timeframe),
-                name=f"htf_{signal_id}"
-            )
+            # 🔄 步骤1: 先采集当前时间框架数据
+            logger.info(f"📊 [1/2] 采集当前级别数据 ({source_timeframe}分钟)")
+            current_tf_data_result = await self._collect_htf_data(full_symbol, source_timeframe)
             
-            # 等待两个都完成（或失败）
-            results = await asyncio.gather(
-                current_task,
-                htf_task,
-                return_exceptions=True
-            )
+            # ⏸️ 间隔1.5秒，避免触发TradingView "max sessions rate" 限流
+            logger.info("⏸️ 等待1.5秒后采集HTF数据（避免TradingView限流）")
+            await asyncio.sleep(1.5)
+            
+            # 🔄 步骤2: 再采集HTF数据
+            logger.info(f"📊 [2/2] 采集HTF数据 ({higher_timeframe}分钟)")
+            htf_data_result = await self._collect_htf_data(full_symbol, higher_timeframe)
+            
+            # 构造results数组（兼容原有代码结构）
+            results = [current_tf_data_result, htf_data_result]
             
             elapsed = round(time.time() - start_time, 2)
-            logger.info(f"⏱️ 并发采集总耗时: {elapsed}秒")
+            logger.info(f"⏱️ 错开采集总耗时: {elapsed}秒（避免TradingView限流）")
             
             # 提取结果
             current_tf_data = results[0]
