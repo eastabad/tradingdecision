@@ -1,0 +1,161 @@
+2025-11-08 21:38:54.11
+d2a94788
+User
+INFO:signal_processor:🔄 第3次尝试（共3次）
+2025-11-08 21:38:54.13
+d2a94788
+User
+[REQUEST] 📊 采集请求: NASDAQ:ALAB 60分钟
+2025-11-08 21:38:54.18
+d2a94788
+User
+[INFO] 发现 410 个私有指标
+2025-11-08 21:38:54.18
+d2a94788
+User
+[INFO] 正在加载指标: @TDindicator ABAD
+2025-11-08 21:38:54.40
+d2a94788
+User
+[INFO] 发现 410 个私有指标
+2025-11-08 21:38:54.40
+d2a94788
+User
+[INFO] 正在加载指标: @TDindicator ABAD
+2025-11-08 21:38:56.50
+d2a94788
+User
+INFO: 35.191.114.13:0 - "GET /webhook-logs HTTP/1.1" 200 OK
+2025-11-08 21:38:56.51
+d2a94788
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:38:56.51
+d2a94788
+User
+INFO: 35.191.65.150:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:38:56.79
+d2a94788
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:38:56.79
+d2a94788
+User
+INFO: 35.191.65.149:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:39:02.26
+d2a94788
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:39:02.26
+d2a94788
+User
+INFO: 35.191.65.150:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:39:07.25
+d2a94788
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:39:07.25
+d2a94788
+User
+INFO: 35.191.65.149:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:39:12.26
+d2a94788
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:39:12.26
+d2a94788
+User
+INFO: 35.191.65.151:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:39:14.47
+d2a94788
+User
+[INFO] Chart session已清理
+2025-11-08 21:39:14.47
+d2a94788
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-08 21:39:14.47
+d2a94788
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-08 21:39:14.47
+d2a94788
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+2025-11-08 21:39:14.47
+d2a94788
+User
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+2025-11-08 21:39:14.47
+d2a94788
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+2025-11-08 21:39:14.47
+d2a94788
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+2025-11-08 21:39:14.47
+d2a94788
+User
+INFO:signal_processor:🔄 时间框架标准化: 15 → 15
+2025-11-08 21:39:14.47
+d2a94788
+User
+INFO:signal_processor:🚀 开始实时采集 NASDAQ:ALAB 的 15 分钟数据...
+2025-11-08 21:39:14.47
+d2a94788
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [1]: https://www.tradingview.com/chart/TGjcIVxo/... (使用次数: 91)
+2025-11-08 21:39:14.47
+d2a94788
+User
+INFO:signal_processor:📌 使用全局URL池: Chart ID = TGjcIVxo
+2025-11-08 21:39:14.47
+d2a94788
+User
+INFO:signal_processor:💻 执行命令: node tradingview_scraper.js ... NASDAQ:ALAB 15 TGjcIVxo 20 @TDindicator_ABAD
+2025-11-08 21:39:14.47
+d2a94788
+User
+INFO:signal_processor:⏱️ 超时设置: 90秒
+2025-11-08 21:39:14.62
+d2a94788
+User
+[INFO] Chart session已清理
+2025-11-08 21:39:14.62
+d2a94788
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-08 21:39:14.62
+d2a94788
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-08 21:39:14.62
+d2a94788
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+2025-11-08 21:39:14.62
+d2a94788
+User
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+
+2025-11-08 21:39:14.62
+d2a94788
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+2025-11-08 21:39:14.62
+d2a94788
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+2025-11-08 21:39:14.62
+d2a94788
+User
+INFO:signal_processor:🔄 时间框架标准化: 60 → 60
+2025-11-08 21:39:14.62
+d2a94788
+User
+INFO:signal_processor:🚀 开始实时采集 NASDAQ:ALAB 的 60 分钟数据...
+2025-11-08 21:39:14.62
+d2a94788
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [2]: https://www.tradingview.com/chart/Joo0biWO/... (使用次数: 91)

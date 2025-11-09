@@ -390,18 +390,29 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
           const indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
           const study = new chart.Study(indicatorInstance);
 
+          // 🔒 数据收集状态追踪
+          let dataCollected = false;
+          let updateCount = 0;
+
           study.onReady(() => {
             console.log(`[INFO] 指标 "${matchedIndicator.name}" 已就绪`);
           });
 
           study.onUpdate(() => {
+            updateCount++;
+            console.log(`[DEBUG] study.onUpdate() 触发 (第${updateCount}次)`);
+            
             if (!study.periods || study.periods.length === 0) {
+              console.log(`[WARN] study.periods 为空或长度为0`);
               return;
             }
 
             // 🔒 关键修复：study.periods是倒序（从新到旧），索引0是最新数据！
             const latestPeriod = study.periods[0];  // ✅ 取索引0（最新）
-            if (!latestPeriod) return;
+            if (!latestPeriod) {
+              console.log(`[WARN] latestPeriod 为空`);
+              return;
+            }
 
             const plots = [];
             
@@ -414,17 +425,42 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
               }
             });
 
-            collectedData.studies = [{
-              name: matchedIndicator.name,
-              plots: plots,
-            }];
-
-            console.log(`[INFO] ✅ 采集成功: ${plots.length} 个指标`);
+            if (plots.length > 0) {
+              collectedData.studies = [{
+                name: matchedIndicator.name,
+                plots: plots,
+              }];
+              dataCollected = true;
+              console.log(`[INFO] ✅ 采集成功: ${plots.length} 个指标`);
+            } else {
+              console.log(`[WARN] plots 数组为空，跳过此次更新`);
+            }
           });
 
-          // 等待数据收集
+          // 🔄 智能等待：检查数据是否已收集
+          const checkInterval = setInterval(() => {
+            if (dataCollected) {
+              console.log(`[INFO] 数据已收集，提前结束等待`);
+              clearInterval(checkInterval);
+              clearTimeout(timeout);
+              cleanup();
+              resolve(collectedData);
+            }
+          }, 1000);  // 每秒检查一次
+
+          // 等待数据收集（最长等待时间）
           setTimeout(() => {
+            clearInterval(checkInterval);
             clearTimeout(timeout);
+            
+            if (dataCollected) {
+              console.log(`[INFO] 数据收集完成（用时${duration}秒）`);
+            } else {
+              console.warn(`[WARN] ⚠️ 等待${duration}秒后未收集到数据！`);
+              console.warn(`[WARN] onUpdate()触发次数: ${updateCount}`);
+              console.warn(`[WARN] study.periods长度: ${study.periods ? study.periods.length : 'undefined'}`);
+            }
+            
             cleanup();
             resolve(collectedData);
           }, duration * 1000);
