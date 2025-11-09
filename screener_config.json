@@ -1,0 +1,42 @@
+{
+  "screeners": [
+    {
+      "name": "main_long",
+      "url": "https://www.tradingview.com/screener/",
+      "source": "main",
+      "direction": "long",
+      "enabled": true,
+      "description": "主要做多筛选器"
+    },
+    {
+      "name": "short_stocks",
+      "url": "https://www.tradingview.com/screener/",
+      "source": "short",
+      "direction": "short",
+      "enabled": false,
+      "description": "做空筛选器（需配置不同的screener URL）"
+    },
+    {
+      "name": "tdindicator_long",
+      "url": "https://www.tradingview.com/screener/",
+      "source": "tdindicator",
+      "direction": "long",
+      "enabled": false,
+      "description": "TD Indicator长线筛选器（支持HTF列）"
+    },
+    {
+      "name": "short15_stocks",
+      "url": "https://www.tradingview.com/screener/",
+      "source": "short15",
+      "direction": "short",
+      "enabled": false,
+      "description": "Short15筛选器（支持HTF列）"
+    }
+  ],
+  "settings": {
+    "retention_days": 10,
+    "timeout_ms": 120000,
+    "auto_clean_old_data": true,
+    "generate_images": true
+  }
+}
