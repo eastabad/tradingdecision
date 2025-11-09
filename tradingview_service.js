@@ -548,14 +548,17 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
         }
       });
       
-      // 🔒 Fallback: 如果5秒内onSymbolLoaded未触发，使用固定延迟
-      //    - 并发情况下onSymbolLoaded可能不可靠
-      //    - 固定延迟确保不会永久挂起
+      // 🔒 Fallback: 如果5秒内onSymbolLoaded未触发，视为失败
+      //    - 并发情况下onSymbolLoaded延迟/失败说明TradingView拒绝订阅
+      //    - 必须abort防止在未初始化Chart上创建Study
       setTimeout(() => {
         if (!symbolLoadedResolved) {
           symbolLoadedResolved = true;
-          console.warn(`[WARN] ⚠️ onSymbolLoaded未在5秒内触发，使用fallback延迟`);
-          resolveSymbol();  // Fallback: 使用延迟代替事件
+          clearInterval(clientStateCheckInterval);
+          clearTimeout(timeout);
+          cleanup();
+          console.error(`[ERROR] ⚠️ onSymbolLoaded未在5秒内触发，Chart初始化失败`);
+          reject(new Error('Symbol load timeout: chart.setMarket() handshake failed'));
         }
       }, 5000);
     });
