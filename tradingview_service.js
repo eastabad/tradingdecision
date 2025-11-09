@@ -28,6 +28,7 @@ let initializationError = null;
 let cachedIndicatorInstance = null;
 let indicatorCacheTime = null;
 const INDICATOR_CACHE_TTL = 3600000; // 1小时缓存有效期
+let indicatorRefreshPromise = null; // 🔒 并发保护：防止同时刷新缓存
 
 // Session重连状态
 let isReconnecting = false;
@@ -330,6 +331,11 @@ async function attemptReconnect() {
 
 /**
  * 获取缓存的私有指标实例（避免重复查询410个指标）
+ * 
+ * 优化特性：
+ * 1. 🔒 并发保护：多个请求同时过期时，只有一个会刷新缓存
+ * 2. 🔄 失败重试：获取失败时重试3次，不缓存失败结果
+ * 3. ✅ 健壮性：确保返回有效指标实例
  */
 async function getCachedIndicatorInstance() {
   const now = Date.now();
@@ -340,51 +346,111 @@ async function getCachedIndicatorInstance() {
     return cachedIndicatorInstance;
   }
   
-  // 缓存失效或不存在，重新获取
-  console.log('[INFO] 📡 首次获取私有指标列表（将缓存1小时）');
-  
-  const sessionId = process.env.TRADINGVIEW_SESSION_ID;
-  const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
-  
-  if (!indicatorsList || indicatorsList.length === 0) {
-    console.warn('[WARN] 未找到私有指标');
-    return null;
+  // 🔒 并发保护：如果已经有刷新正在进行，等待它完成
+  if (indicatorRefreshPromise) {
+    console.log('[INFO] ⏳ 等待其他请求完成指标刷新...');
+    return await indicatorRefreshPromise;
   }
   
-  console.log(`[INFO] 发现 ${indicatorsList.length} 个私有指标`);
-  
-  // 匹配目标指标
-  const indicatorFilter = '@TDindicator ABAD';
-  let matchedIndicator = null;
-  
-  for (const ind of indicatorsList) {
-    if (ind.name && ind.name.includes(indicatorFilter)) {
-      matchedIndicator = ind;
-      break;
+  // 创建刷新Promise（其他并发请求会等待这个）
+  indicatorRefreshPromise = (async () => {
+    console.log('[INFO] 📡 刷新私有指标缓存（将缓存1小时）');
+    
+    // 🔄 重试逻辑：最多重试3次
+    const maxRetries = 3;
+    let lastError = null;
+    
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        const sessionId = process.env.TRADINGVIEW_SESSION_ID;
+        const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
+        
+        if (!indicatorsList || indicatorsList.length === 0) {
+          throw new Error('未找到私有指标列表');
+        }
+        
+        console.log(`[INFO] 发现 ${indicatorsList.length} 个私有指标`);
+        
+        // 匹配目标指标
+        const indicatorFilter = '@TDindicator ABAD';
+        let matchedIndicator = null;
+        
+        for (const ind of indicatorsList) {
+          if (ind.name && ind.name.includes(indicatorFilter)) {
+            matchedIndicator = ind;
+            break;
+          }
+        }
+        
+        if (!matchedIndicator) {
+          throw new Error(`未找到匹配的指标: ${indicatorFilter}`);
+        }
+        
+        console.log(`[INFO] 正在加载指标: ${matchedIndicator.name}`);
+        
+        // 获取指标实例（带超时保护）
+        const indicatorLoadPromise = matchedIndicator.get();
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('指标加载超时')), 30000)
+        );
+        
+        const indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
+        
+        if (!indicatorInstance) {
+          throw new Error('指标实例为空');
+        }
+        
+        // ✅ 成功：缓存并返回
+        cachedIndicatorInstance = indicatorInstance;
+        indicatorCacheTime = now;
+        console.log(`[INFO] ✅ 指标实例已缓存（有效期: ${INDICATOR_CACHE_TTL / 1000 / 60}分钟）`);
+        
+        return indicatorInstance;
+        
+      } catch (error) {
+        lastError = error;
+        console.error(`[ERROR] 指标加载失败（第${attempt}/${maxRetries}次）: ${error.message}`);
+        
+        if (attempt < maxRetries) {
+          // 指数退避重试
+          const waitTime = Math.pow(2, attempt - 1) * 1000;
+          console.log(`[INFO] ⏳ ${waitTime}ms后重试...`);
+          await new Promise(resolve => setTimeout(resolve, waitTime));
+        }
+      }
     }
+    
+    // 🔥 所有重试都失败：返回旧缓存（如果存在）或null
+    console.error(`[ERROR] ❌ 指标加载失败，已重试${maxRetries}次`);
+    
+    if (cachedIndicatorInstance) {
+      console.warn('[WARN] ⚠️ 使用过期缓存（避免服务中断）');
+      indicatorCacheTime = now; // 延长过期缓存的有效期
+      return cachedIndicatorInstance;
+    }
+    
+    // 返回null会导致请求失败，但不会缓存失败结果
+    throw new Error(`无法加载指标: ${lastError?.message || '未知错误'}`);
+    
+  })();
+  
+  try {
+    const result = await indicatorRefreshPromise;
+    return result;
+  } finally {
+    // 清除刷新Promise，允许下次刷新
+    indicatorRefreshPromise = null;
   }
-  
-  if (!matchedIndicator) {
-    console.warn(`[WARN] 未找到匹配的指标: ${indicatorFilter}`);
-    return null;
-  }
-  
-  console.log(`[INFO] 正在加载指标: ${matchedIndicator.name}`);
-  
-  // 获取指标实例
-  const indicatorLoadPromise = matchedIndicator.get();
-  const timeoutPromise = new Promise((_, reject) => 
-    setTimeout(() => reject(new Error('指标加载超时')), 30000)
-  );
-  
-  const indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
-  
-  // 缓存
-  cachedIndicatorInstance = indicatorInstance;
-  indicatorCacheTime = now;
-  console.log(`[INFO] ✅ 指标实例已缓存（有效期: ${INDICATOR_CACHE_TTL / 1000 / 60}分钟）`);
-  
-  return indicatorInstance;
+}
+
+/**
+ * 手动使缓存失效（当检测到TradingView错误时调用）
+ */
+function invalidateIndicatorCache() {
+  console.warn('[WARN] 🗑️ 指标缓存已失效（检测到TradingView错误）');
+  cachedIndicatorInstance = null;
+  indicatorCacheTime = null;
+  indicatorRefreshPromise = null;
 }
 
 /**
