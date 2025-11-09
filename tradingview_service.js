@@ -198,8 +198,19 @@ async function initializeTradingViewClient(isReconnect = false) {
         // 特别关注packet.p（第二个参数）
         if (args.length > 1) {
           console.error('[ERROR] 🔑 关键信息 packet.p:', args[1]);
+          
+          // 🔒 关键修复：忽略unknown_session_id错误
+          // 这是Chart删除时的预期错误（TradingView服务器已自动清理session）
+          const packetData = JSON.stringify(args[1]);
+          if (packetData.includes('unknown_session_id') && packetData.includes('chart_delete_session')) {
+            console.log('[INFO] ℹ️ 忽略Chart删除错误（session已被服务器清理，这是正常现象）');
+            console.log('[INFO] ✅ 不触发断开重连，保持连接');
+            return; // 不触发handleClientDisconnect()
+          }
         }
         
+        // 只有非预期错误才触发断开重连
+        console.error('[ERROR] ⚠️ 检测到非预期错误，触发断开重连');
         handleClientDisconnect();
       });
     }
@@ -332,11 +343,24 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
     try {
       if (chart && chart.delete) {
         console.log('[DEBUG] 准备清理Chart session...');
-        chart.delete();
-        console.log('[INFO] Chart session已清理');
+        
+        // 🔒 关键修复：异步删除，忽略unknown_session_id错误
+        // TradingView服务器可能已经自动清理了session，导致delete失败
+        // 但这不影响数据采集结果（数据已经返回）
+        try {
+          chart.delete();
+          console.log('[INFO] ✅ Chart session已清理');
+        } catch (deleteErr) {
+          // 预期内的错误：session已被TradingView服务器清理
+          if (deleteErr.message && deleteErr.message.includes('unknown_session_id')) {
+            console.log('[INFO] ℹ️ Chart session已被服务器自动清理（无需手动删除）');
+          } else {
+            console.warn('[WARN] Chart delete失败:', deleteErr.message);
+          }
+        }
       }
     } catch (err) {
-      console.warn('[WARN] Chart cleanup失败:', err);
+      console.warn('[WARN] Chart cleanup异常:', err);
       console.warn('[WARN] Cleanup错误详情:', err.message, err.stack);
     }
   };
