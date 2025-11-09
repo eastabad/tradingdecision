@@ -73,6 +73,10 @@ async function scrapeData() {
       studies: [],
       error: null,
     };
+    
+    // 🔒 数据收集状态追踪（定义在外层作用域，供所有代码访问）
+    let dataCollected = false;
+    let updateCount = 0;
 
     // 错误处理
     chart.onError((...err) => {
@@ -192,10 +196,6 @@ async function scrapeData() {
           // 存储已加载的指标 Study 对象
           const loadedStudies = [];
           
-          // 🔒 数据收集状态追踪
-          let dataCollected = false;
-          let updateCount = 0;
-          
           // 遍历过滤后的私有指标（添加超时保护）
           for (const indicMeta of filteredList) {
             try {
@@ -251,7 +251,6 @@ async function scrapeData() {
           
           // 保存 loadedStudies 到外层作用域，等待数据收集后使用
           collectedData.loadedStudies = loadedStudies;
-          collectedData.dataCollected = dataCollected;
         }
       } catch (err) {
         console.error(`[WARN] 获取私有指标失败: ${err.message}`);
@@ -266,15 +265,14 @@ async function scrapeData() {
     
     const startTime = Date.now();
     const checkInterval = 500; // 每500ms检查一次
-    let dataCollected = collectedData.dataCollected || false;
     
     await new Promise(resolve => {
       const intervalId = setInterval(() => {
         const elapsed = (Date.now() - startTime) / 1000;
         
-        // 检查数据是否已收集
-        if (collectedData.dataCollected) {
-          dataCollected = true;
+        // 🔒 关键修复：直接检查外层作用域的 dataCollected 变量
+        // （该变量在 study.onUpdate() 回调中被设置为 true）
+        if (dataCollected) {
           console.error(`[INFO] ✅ 数据已收集，提前结束等待（用时${elapsed.toFixed(2)}秒）`);
           clearInterval(intervalId);
           resolve();
