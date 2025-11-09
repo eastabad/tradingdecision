@@ -1,0 +1,169 @@
+2025-11-09 09:05:43.49
+e902ea8c
+User
+INFO: 35.191.77.76:0 - "GET /webhook-logs HTTP/1.1" 200 OK
+2025-11-09 09:05:43.51
+e902ea8c
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 09:05:43.52
+e902ea8c
+User
+INFO: 35.191.77.72:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 09:05:43.94
+e902ea8c
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 09:05:43.94
+e902ea8c
+User
+INFO: 35.191.77.74:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 09:05:45.31
+e902ea8c
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-09 09:05:45.31
+e902ea8c
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-09 09:05:45.31
+e902ea8c
+User
+[WARN] study.periods长度: 0
+2025-11-09 09:05:45.31
+e902ea8c
+User
+[DEBUG] 准备清理Chart session...
+2025-11-09 09:05:45.31
+e902ea8c
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-09 09:05:45.32
+e902ea8c
+User
+[INFO] ✅ Chart session已清理
+2025-11-09 09:05:45.32
+e902ea8c
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-09 09:05:45.32
+e902ea8c
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-09 09:05:45.32
+e902ea8c
+User
+INFO:signal_processor:⏱️ 等待 1.8 秒后重试...
+2025-11-09 09:05:47.13
+e902ea8c
+User
+INFO:signal_processor:🔄 第3次尝试（共3次）
+2025-11-09 09:05:47.16
+e902ea8c
+User
+[REQUEST] 📊 采集请求: NASDAQ:ALAB 60分钟
+2025-11-09 09:05:47.39
+e902ea8c
+User
+[INFO] 发现 410 个私有指标
+2025-11-09 09:05:47.39
+e902ea8c
+User
+[INFO] 正在加载指标: @TDindicator ABAD
+2025-11-09 09:05:49.22
+e902ea8c
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 09:05:49.23
+e902ea8c
+User
+INFO: 35.191.77.76:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 09:05:54.31
+e902ea8c
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 09:05:54.31
+e902ea8c
+User
+INFO: 35.191.77.74:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 09:05:59.31
+e902ea8c
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 09:05:59.31
+e902ea8c
+User
+INFO: 35.191.77.72:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 09:06:04.32
+e902ea8c
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 09:06:04.32
+e902ea8c
+User
+INFO: 35.191.77.73:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 09:06:07.67
+e902ea8c
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-09 09:06:07.67
+e902ea8c
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-09 09:06:07.67
+e902ea8c
+User
+[WARN] study.periods长度: 0
+2025-11-09 09:06:07.67
+e902ea8c
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-09 09:06:07.67
+e902ea8c
+User
+[DEBUG] 准备清理Chart session...
+2025-11-09 09:06:07.67
+e902ea8c
+User
+[INFO] ✅ Chart session已清理
+2025-11-09 09:06:07.67
+e902ea8c
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-09 09:06:07.67
+e902ea8c
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+
+2025-11-09 09:06:07.67
+e902ea8c
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+2025-11-09 09:06:07.67
+e902ea8c
+User
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+2025-11-09 09:06:07.67
+e902ea8c
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+2025-11-09 09:06:07.67
+e902ea8c
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+2025-11-09 09:06:07.67
+e902ea8c
+User
+INFO:signal_processor:🔄 时间框架标准化: 60 → 60
+2025-11-09 09:06:07.67
+e902ea8c
+User
+INFO:signal_processor:🚀 开始实时采集 NASDAQ:ALAB 的 60 分钟数据...
+2025-11-09 09:06:07.67
+e902ea8c
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [4]: https://www.tradingview.com/chart/DyooFBfn/... (使用次数: 1)
+2025-11-09 09:06:07.67
+e902ea8c
+User
+INFO:signal_processor:📌 使用全局URL池: Chart ID = DyooFBfn
