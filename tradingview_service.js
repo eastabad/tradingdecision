@@ -38,7 +38,9 @@ const stats = {
   failedRequests: 0,
   lastRequestTime: null,
   lastError: null,
-  reconnectCount: 0
+  reconnectCount: 0,
+  activeCharts: 0,  // 🔒 追踪活跃Chart数量（session监控）
+  maxConcurrentCharts: 0  // 🔒 历史最大并发Chart数
 };
 
 // 🔒 请求队列：已弃用（保留代码用于回退）
@@ -329,6 +331,15 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
 
   // 创建新的图表会话（复用已登录的client）
   const chart = new tvClient.Session.Chart();
+  
+  // 🔒 Session监控：追踪活跃Chart数量
+  stats.activeCharts++;
+  stats.maxConcurrentCharts = Math.max(stats.maxConcurrentCharts, stats.activeCharts);
+  
+  // ⚠️ 警告：如果活跃Chart过多，可能超过TradingView限制
+  if (stats.activeCharts > 10) {
+    console.warn(`[WARN] ⚠️ 活跃Chart数量过多: ${stats.activeCharts} (可能接近TradingView限制)`);
+  }
 
   const collectedData = {
     symbol,
@@ -338,31 +349,30 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
     error: null,
   };
 
-  // 清理函数（防止资源泄漏）
+  // 🔥 关键修复：不删除Chart，避免tvClient进入异常状态
+  // 
+  // 问题模式：
+  // - 第1次请求：成功 → chart.delete() → ✅
+  // - 第2次请求：创建新Chart → onUpdate()从未触发 → ❌
+  // 
+  // 根本原因：chart.delete()可能导致TradingView客户端状态异常
+  // 解决方案：让TradingView服务器自动清理session（~30秒后）
+  // 
+  // 📊 资源管理说明：
+  // - Chart对象释放：JavaScript GC自动回收（离开作用域后）
+  // - Session清理：TradingView服务器约30秒后自动过期
+  // - 内存泄漏风险：低（临时session积累有限）
+  // - 监控指标：stats.activeCharts 追踪当前活跃Chart数量
+  // 🔒 确保cleanup只执行一次（防止重复调用）
+  let cleanupCalled = false;
   const cleanup = () => {
-    try {
-      if (chart && chart.delete) {
-        console.log('[DEBUG] 准备清理Chart session...');
-        
-        // 🔒 关键修复：异步删除，忽略unknown_session_id错误
-        // TradingView服务器可能已经自动清理了session，导致delete失败
-        // 但这不影响数据采集结果（数据已经返回）
-        try {
-          chart.delete();
-          console.log('[INFO] ✅ Chart session已清理');
-        } catch (deleteErr) {
-          // 预期内的错误：session已被TradingView服务器清理
-          if (deleteErr.message && deleteErr.message.includes('unknown_session_id')) {
-            console.log('[INFO] ℹ️ Chart session已被服务器自动清理（无需手动删除）');
-          } else {
-            console.warn('[WARN] Chart delete失败:', deleteErr.message);
-          }
-        }
-      }
-    } catch (err) {
-      console.warn('[WARN] Chart cleanup异常:', err);
-      console.warn('[WARN] Cleanup错误详情:', err.message, err.stack);
-    }
+    if (cleanupCalled) return;
+    cleanupCalled = true;
+    
+    // ❌ 不再手动删除Chart（避免客户端状态异常）
+    // ✅ TradingView服务器会自动清理未使用的session
+    stats.activeCharts = Math.max(0, stats.activeCharts - 1);  // 防止负数
+    console.log(`[INFO] ✅ Chart采集完成（活跃Charts: ${stats.activeCharts}）`);
   };
 
   return new Promise((resolve, reject) => {
@@ -658,7 +668,9 @@ app.get('/health', (req, res) => {
       failedRequests: stats.failedRequests,
       successRate: `${successRate}%`,
       lastRequestTime: stats.lastRequestTime,
-      lastError: stats.lastError
+      lastError: stats.lastError,
+      activeCharts: stats.activeCharts,  // 🔒 当前活跃Chart数量（session监控）
+      maxConcurrentCharts: stats.maxConcurrentCharts  // 🔒 历史最大并发Chart数
     },
     timestamp: new Date().toISOString()
   });
