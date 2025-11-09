@@ -1,0 +1,105 @@
+2025-11-08 21:54:42.88
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:54:48.32
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:54:48.32
+9d7f8e99
+User
+INFO: 35.191.65.151:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:54:53.27
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:54:53.27
+9d7f8e99
+User
+INFO: 35.191.65.149:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:54:58.27
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:54:58.28
+9d7f8e99
+User
+INFO: 35.191.114.13:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:55:03.28
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:55:03.28
+9d7f8e99
+User
+INFO: 35.191.65.151:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:55:08.26
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:55:08.26
+9d7f8e99
+User
+INFO: 35.191.65.148:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:55:13.26
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:55:13.27
+9d7f8e99
+User
+INFO: 35.191.114.12:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:55:13.53
+9d7f8e99
+User
+INFO: 35.191.65.149:0 - "GET /webhook-logs HTTP/1.1" 200 OK
+
+2025-11-08 21:55:13.93
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:55:13.93
+9d7f8e99
+User
+INFO: 35.191.65.151:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:55:19.27
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:55:19.27
+9d7f8e99
+User
+INFO: 35.191.65.148:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:55:24.28
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:55:24.28
+9d7f8e99
+User
+INFO: 35.191.114.12:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:55:29.33
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:55:29.33
+9d7f8e99
+User
+INFO: 35.191.114.13:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:55:34.26
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:55:34.27
+9d7f8e99
+User
+INFO: 35.191.65.151:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-08 21:55:39.18
+9d7f8e99
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-08 21:55:39.18
+9d7f8e99
+User
+INFO: 35.191.65.151:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
