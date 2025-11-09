@@ -1336,14 +1336,13 @@ class SignalProcessor:
             try:
                 logger.info(f"🔄 第{attempt+1}次尝试（共{max_retries}次）")
                 
-                # 调用微服务
+                # 调用微服务（🔥 移除chartId，使用缓存的私有指标）
                 async with httpx.AsyncClient(timeout=95.0) as client:
                     resp = await client.post(
                         f'{MICROSERVICE_URL}/scrape',
                         json={
                             'symbol': symbol,
                             'timeframe': timeframe,
-                            'chartId': chart_id,
                             'duration': 20  # 20秒采集时间（优化后的生产配置）
                         }
                     )

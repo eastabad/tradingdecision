@@ -24,6 +24,10 @@ let tvClient = null;
 let clientInitialized = false;
 let initializationError = null;
 
+// 🔥 私有指标缓存（避免每次查询410个指标）
+let cachedIndicatorInstance = null;
+let indicatorCacheTime = null;
+const INDICATOR_CACHE_TTL = 3600000; // 1小时缓存有效期
 
 // Session重连状态
 let isReconnecting = false;
@@ -325,6 +329,65 @@ async function attemptReconnect() {
 }
 
 /**
+ * 获取缓存的私有指标实例（避免重复查询410个指标）
+ */
+async function getCachedIndicatorInstance() {
+  const now = Date.now();
+  
+  // 检查缓存是否有效
+  if (cachedIndicatorInstance && indicatorCacheTime && (now - indicatorCacheTime) < INDICATOR_CACHE_TTL) {
+    console.log('[INFO] 🔥 使用缓存的指标实例（避免查询410个指标）');
+    return cachedIndicatorInstance;
+  }
+  
+  // 缓存失效或不存在，重新获取
+  console.log('[INFO] 📡 首次获取私有指标列表（将缓存1小时）');
+  
+  const sessionId = process.env.TRADINGVIEW_SESSION_ID;
+  const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
+  
+  if (!indicatorsList || indicatorsList.length === 0) {
+    console.warn('[WARN] 未找到私有指标');
+    return null;
+  }
+  
+  console.log(`[INFO] 发现 ${indicatorsList.length} 个私有指标`);
+  
+  // 匹配目标指标
+  const indicatorFilter = '@TDindicator ABAD';
+  let matchedIndicator = null;
+  
+  for (const ind of indicatorsList) {
+    if (ind.name && ind.name.includes(indicatorFilter)) {
+      matchedIndicator = ind;
+      break;
+    }
+  }
+  
+  if (!matchedIndicator) {
+    console.warn(`[WARN] 未找到匹配的指标: ${indicatorFilter}`);
+    return null;
+  }
+  
+  console.log(`[INFO] 正在加载指标: ${matchedIndicator.name}`);
+  
+  // 获取指标实例
+  const indicatorLoadPromise = matchedIndicator.get();
+  const timeoutPromise = new Promise((_, reject) => 
+    setTimeout(() => reject(new Error('指标加载超时')), 30000)
+  );
+  
+  const indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
+  
+  // 缓存
+  cachedIndicatorInstance = indicatorInstance;
+  indicatorCacheTime = now;
+  console.log(`[INFO] ✅ 指标实例已缓存（有效期: ${INDICATOR_CACHE_TTL / 1000 / 60}分钟）`);
+  
+  return indicatorInstance;
+}
+
+/**
  * 采集TradingView数据（核心逻辑）
  */
 async function scrapeData(symbol, timeframe, chartId, duration = 15) {
@@ -418,92 +481,72 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
       console.log(`[INFO] 市场 "${chart.infos.description}" 加载成功`);
     });
 
-    // 加载私有指标（不依赖chartId）
+    // 🔥 加载私有指标（使用缓存，避免重复查询410个指标）
     (async () => {
       try {
-        const sessionId = process.env.TRADINGVIEW_SESSION_ID;
-        const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
+        // 🔥 使用缓存获取指标实例
+        const indicatorInstance = await getCachedIndicatorInstance();
+        
+        if (!indicatorInstance) {
+          console.warn('[WARN] 无法获取指标实例');
+          setTimeout(() => {
+            clearTimeout(timeout);
+            clearInterval(clientStateCheckInterval);
+            cleanup();
+            resolve(collectedData);
+          }, duration * 1000);
+          return;
+        }
+        
+        // 创建Study对象
+        const study = new chart.Study(indicatorInstance);
 
-          if (!indicatorsList || indicatorsList.length === 0) {
-            console.warn('[WARN] 未找到私有指标');
+        // 🔒 数据收集状态追踪
+        let dataCollected = false;
+        let updateCount = 0;
+
+        study.onReady(() => {
+          console.log(`[INFO] 指标 "@TDindicator ABAD" 已就绪`);
+        });
+
+        study.onUpdate(() => {
+          updateCount++;
+          console.log(`[DEBUG] study.onUpdate() 触发 (第${updateCount}次)`);
+          
+          if (!study.periods || study.periods.length === 0) {
+            console.log(`[WARN] study.periods 为空或长度为0`);
             return;
           }
 
-          console.log(`[INFO] 发现 ${indicatorsList.length} 个私有指标`);
-
-          // 匹配指标（使用原有逻辑）
-          let matchedIndicator = null;
-          const indicatorFilter = '@TDindicator ABAD'; // 固定使用这个指标
-
-          for (const ind of indicatorsList) {
-            if (ind.name && ind.name.includes(indicatorFilter)) {
-              matchedIndicator = ind;
-              break;
-            }
-          }
-
-          if (!matchedIndicator) {
-            console.warn(`[WARN] 未找到匹配的指标: ${indicatorFilter}`);
+          // 🔒 关键修复：study.periods是倒序（从新到旧），索引0是最新数据！
+          const latestPeriod = study.periods[0];  // ✅ 取索引0（最新）
+          if (!latestPeriod) {
+            console.log(`[WARN] latestPeriod 为空`);
             return;
           }
 
-          console.log(`[INFO] 正在加载指标: ${matchedIndicator.name}`);
+          const plots = [];
           
-          // 使用matchedIndicator.get()获取指标实例（与subprocess版本一致）
-          const indicatorLoadPromise = matchedIndicator.get();
-          const timeoutPromise = new Promise((_, reject) => 
-            setTimeout(() => reject(new Error('指标加载超时')), 30000)
-          );
-          
-          const indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
-          const study = new chart.Study(indicatorInstance);
-
-          // 🔒 数据收集状态追踪
-          let dataCollected = false;
-          let updateCount = 0;
-
-          study.onReady(() => {
-            console.log(`[INFO] 指标 "${matchedIndicator.name}" 已就绪`);
+          Object.keys(latestPeriod).forEach(key => {
+            if (key !== '$time' && !key.endsWith('_colorer')) {
+              plots.push({
+                name: key,
+                value: latestPeriod[key]
+              });
+            }
           });
 
-          study.onUpdate(() => {
-            updateCount++;
-            console.log(`[DEBUG] study.onUpdate() 触发 (第${updateCount}次)`);
-            
-            if (!study.periods || study.periods.length === 0) {
-              console.log(`[WARN] study.periods 为空或长度为0`);
-              return;
-            }
-
-            // 🔒 关键修复：study.periods是倒序（从新到旧），索引0是最新数据！
-            const latestPeriod = study.periods[0];  // ✅ 取索引0（最新）
-            if (!latestPeriod) {
-              console.log(`[WARN] latestPeriod 为空`);
-              return;
-            }
-
-            const plots = [];
-            
-            Object.keys(latestPeriod).forEach(key => {
-              if (key !== '$time' && !key.endsWith('_colorer')) {
-                plots.push({
-                  name: key,
-                  value: latestPeriod[key]
-                });
-              }
-            });
-
-            if (plots.length > 0) {
-              collectedData.studies = [{
-                name: matchedIndicator.name,
-                plots: plots,
-              }];
-              dataCollected = true;
-              console.log(`[INFO] ✅ 采集成功: ${plots.length} 个指标`);
-            } else {
-              console.log(`[WARN] plots 数组为空，跳过此次更新`);
-            }
-          });
+          if (plots.length > 0) {
+            collectedData.studies = [{
+              name: '@TDindicator ABAD',
+              plots: plots,
+            }];
+            dataCollected = true;
+            console.log(`[INFO] ✅ 采集成功: ${plots.length} 个指标`);
+          } else {
+            console.log(`[WARN] plots 数组为空，跳过此次更新`);
+          }
+        });
 
           // 🔄 智能等待：检查数据是否已收集
           const checkInterval = setInterval(() => {
