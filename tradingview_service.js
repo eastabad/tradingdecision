@@ -30,6 +30,10 @@ let indicatorCacheTime = null;
 const INDICATOR_CACHE_TTL = 3600000; // 1小时缓存有效期
 let indicatorRefreshPromise = null; // 🔒 并发保护：防止同时刷新缓存
 
+// 🔥 指标ID持久化缓存（一次查询，永久使用）
+let cachedIndicatorId = null;  // 格式: 'USER;xxxxxxxxxx'
+const INDICATOR_NAME = '@TDindicator ABAD';  // 目标指标名称
+
 // Session重连状态
 let isReconnecting = false;
 let reconnectAttempts = 0;
@@ -362,39 +366,73 @@ async function getCachedIndicatorInstance() {
     
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
-        const sessionId = process.env.TRADINGVIEW_SESSION_ID;
-        const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
+        let indicatorInstance = null;
         
-        if (!indicatorsList || indicatorsList.length === 0) {
-          throw new Error('未找到私有指标列表');
-        }
-        
-        console.log(`[INFO] 发现 ${indicatorsList.length} 个私有指标`);
-        
-        // 匹配目标指标
-        const indicatorFilter = '@TDindicator ABAD';
-        let matchedIndicator = null;
-        
-        for (const ind of indicatorsList) {
-          if (ind.name && ind.name.includes(indicatorFilter)) {
-            matchedIndicator = ind;
-            break;
+        // 🔥 优化路径1：如果已有指标ID，直接通过ID获取（跳过410查询）
+        if (cachedIndicatorId) {
+          console.log(`[INFO] 🚀 使用缓存的指标ID直接获取（跳过410个指标查询）`);
+          console.log(`[INFO] 指标ID: ${cachedIndicatorId}`);
+          
+          try {
+            const indicatorLoadPromise = TradingView.getIndicator(cachedIndicatorId);
+            const timeoutPromise = new Promise((_, reject) => 
+              setTimeout(() => reject(new Error('指标加载超时')), 30000)
+            );
+            
+            indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
+            
+            if (indicatorInstance) {
+              console.log(`[INFO] ✅ 通过ID直接获取成功`);
+            }
+          } catch (idError) {
+            console.warn(`[WARN] 通过ID获取失败: ${idError.message}，降级到完整查询`);
+            cachedIndicatorId = null;  // 清除无效ID
+            indicatorInstance = null;
           }
         }
         
-        if (!matchedIndicator) {
-          throw new Error(`未找到匹配的指标: ${indicatorFilter}`);
+        // 🔥 优化路径2：如果ID获取失败或无ID，则查询410个指标
+        if (!indicatorInstance) {
+          console.log('[INFO] 📡 查询私有指标列表（将缓存指标ID供后续使用）');
+          const sessionId = process.env.TRADINGVIEW_SESSION_ID;
+          const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
+          
+          if (!indicatorsList || indicatorsList.length === 0) {
+            throw new Error('未找到私有指标列表');
+          }
+          
+          console.log(`[INFO] 发现 ${indicatorsList.length} 个私有指标`);
+          
+          // 匹配目标指标
+          let matchedIndicator = null;
+          
+          for (const ind of indicatorsList) {
+            if (ind.name && ind.name.includes(INDICATOR_NAME)) {
+              matchedIndicator = ind;
+              break;
+            }
+          }
+          
+          if (!matchedIndicator) {
+            throw new Error(`未找到匹配的指标: ${INDICATOR_NAME}`);
+          }
+          
+          // 🔥 缓存指标ID（后续请求直接使用）
+          if (matchedIndicator.id) {
+            cachedIndicatorId = matchedIndicator.id;
+            console.log(`[INFO] ✅ 指标ID已缓存: ${cachedIndicatorId}`);
+          }
+          
+          console.log(`[INFO] 正在加载指标: ${matchedIndicator.name}`);
+          
+          // 获取指标实例（带超时保护）
+          const indicatorLoadPromise = matchedIndicator.get();
+          const timeoutPromise = new Promise((_, reject) => 
+            setTimeout(() => reject(new Error('指标加载超时')), 30000)
+          );
+          
+          indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
         }
-        
-        console.log(`[INFO] 正在加载指标: ${matchedIndicator.name}`);
-        
-        // 获取指标实例（带超时保护）
-        const indicatorLoadPromise = matchedIndicator.get();
-        const timeoutPromise = new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('指标加载超时')), 30000)
-        );
-        
-        const indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
         
         if (!indicatorInstance) {
           throw new Error('指标实例为空');
