@@ -24,15 +24,12 @@ let tvClient = null;
 let clientInitialized = false;
 let initializationError = null;
 
-// 🔥 私有指标缓存（避免每次查询410个指标）
-let cachedIndicatorInstance = null;
-let indicatorCacheTime = null;
-const INDICATOR_CACHE_TTL = 3600000; // 1小时缓存有效期
-let indicatorRefreshPromise = null; // 🔒 并发保护：防止同时刷新缓存
-
-// 🔥 指标ID持久化缓存（一次查询，永久使用）
-let cachedIndicatorId = null;  // 格式: 'USER;xxxxxxxxxx'
+// 🔥 指标metadata持久化缓存（一次查询，永久使用）
+// ⚠️ 重要：不缓存indicator instance对象，因为每个Chart需要独立的instance
+//    缓存metadata对象，每次通过metadata.get()获取新实例
+let cachedIndicatorMetadata = null;  // Indicator metadata对象（包含.get()方法）
 const INDICATOR_NAME = '@TDindicator ABAD';  // 目标指标名称
+let indicatorMetadataRefreshPromise = null; // 🔒 并发保护：防止同时查询metadata
 
 // Session重连状态
 let isReconnecting = false;
@@ -334,31 +331,71 @@ async function attemptReconnect() {
 }
 
 /**
- * 获取缓存的私有指标实例（避免重复查询410个指标）
+ * 获取指标实例（为每个Chart创建独立instance）
+ * 
+ * ⚠️ 关键修复：每个Chart必须有独立的indicator instance
+ *    - 共享instance会导致TradingView拒绝Chart初始化
+ *    - 只缓存ID，每次通过TradingView.getIndicator(id)获取新instance
  * 
  * 优化特性：
- * 1. 🔒 并发保护：多个请求同时过期时，只有一个会刷新缓存
- * 2. 🔄 失败重试：获取失败时重试3次，不缓存失败结果
- * 3. ✅ 健壮性：确保返回有效指标实例
+ * 1. 🔒 并发保护：多个请求同时查询ID时，只有一个会查询410个指标
+ * 2. 🔄 失败重试：获取失败时重试3次
+ * 3. ✅ 持久化：ID一旦获取，永久缓存
  */
 async function getCachedIndicatorInstance() {
-  const now = Date.now();
-  
-  // 检查缓存是否有效
-  if (cachedIndicatorInstance && indicatorCacheTime && (now - indicatorCacheTime) < INDICATOR_CACHE_TTL) {
-    console.log('[INFO] 🔥 使用缓存的指标实例（避免查询410个指标）');
-    return cachedIndicatorInstance;
+  // 🔥 步骤1：确保metadata已缓存（首次会查询410个指标）
+  if (!cachedIndicatorMetadata) {
+    cachedIndicatorMetadata = await getCachedIndicatorMetadata();
   }
   
-  // 🔒 并发保护：如果已经有刷新正在进行，等待它完成
-  if (indicatorRefreshPromise) {
-    console.log('[INFO] ⏳ 等待其他请求完成指标刷新...');
-    return await indicatorRefreshPromise;
+  // 🔥 步骤2：使用metadata的.get()方法获取新instance（每个Chart独立）
+  console.log('[INFO] 🚀 为当前Chart创建独立的indicator instance');
+  console.log(`[INFO] 使用指标: ${cachedIndicatorMetadata.name}`);
+  
+  try {
+    const indicatorLoadPromise = cachedIndicatorMetadata.get();
+    const timeoutPromise = new Promise((_, reject) => 
+      setTimeout(() => reject(new Error('指标加载超时')), 30000)
+    );
+    
+    const indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
+    
+    if (!indicatorInstance) {
+      throw new Error('指标实例为空');
+    }
+    
+    console.log(`[INFO] ✅ 独立indicator instance创建成功`);
+    return indicatorInstance;
+    
+  } catch (error) {
+    console.error(`[ERROR] 获取indicator instance失败: ${error.message}`);
+    // 如果获取失败，清除缓存强制下次重新查询
+    cachedIndicatorMetadata = null;
+    throw error;
+  }
+}
+
+/**
+ * 获取并缓存指标metadata对象（仅在首次或失效时查询410个指标）
+ * 
+ * ⚠️ 关键修复：私有指标必须通过getPrivateIndicators获取metadata对象
+ *    - 不能直接调用TradingView.getIndicator(id)（仅支持公开指标）
+ *    - 缓存indicator metadata对象，每个Chart调用.get()获取instance
+ */
+async function getCachedIndicatorMetadata() {
+  if (cachedIndicatorMetadata) {
+    return cachedIndicatorMetadata;
   }
   
-  // 创建刷新Promise（其他并发请求会等待这个）
-  indicatorRefreshPromise = (async () => {
-    console.log('[INFO] 📡 刷新私有指标缓存（将缓存1小时）');
+  // 🔒 并发保护：如果已经有查询正在进行，等待它完成
+  if (indicatorMetadataRefreshPromise) {
+    console.log('[INFO] ⏳ 等待其他请求完成指标metadata查询...');
+    return await indicatorMetadataRefreshPromise;
+  }
+  
+  // 创建查询Promise（其他并发请求会等待这个）
+  indicatorMetadataRefreshPromise = (async () => {
+    console.log('[INFO] 📡 查询私有指标metadata（将永久缓存）');
     
     // 🔄 重试逻辑：最多重试3次
     const maxRetries = 3;
@@ -366,88 +403,42 @@ async function getCachedIndicatorInstance() {
     
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
-        let indicatorInstance = null;
+        const sessionId = process.env.TRADINGVIEW_SESSION_ID;
+        const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
         
-        // 🔥 优化路径1：如果已有指标ID，直接通过ID获取（跳过410查询）
-        if (cachedIndicatorId) {
-          console.log(`[INFO] 🚀 使用缓存的指标ID直接获取（跳过410个指标查询）`);
-          console.log(`[INFO] 指标ID: ${cachedIndicatorId}`);
-          
-          try {
-            const indicatorLoadPromise = TradingView.getIndicator(cachedIndicatorId);
-            const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error('指标加载超时')), 30000)
-            );
-            
-            indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
-            
-            if (indicatorInstance) {
-              console.log(`[INFO] ✅ 通过ID直接获取成功`);
-            }
-          } catch (idError) {
-            console.warn(`[WARN] 通过ID获取失败: ${idError.message}，降级到完整查询`);
-            cachedIndicatorId = null;  // 清除无效ID
-            indicatorInstance = null;
+        if (!indicatorsList || indicatorsList.length === 0) {
+          throw new Error('未找到私有指标列表');
+        }
+        
+        console.log(`[INFO] 发现 ${indicatorsList.length} 个私有指标`);
+        
+        // 匹配目标指标
+        let matchedIndicator = null;
+        
+        for (const ind of indicatorsList) {
+          if (ind.name && ind.name.includes(INDICATOR_NAME)) {
+            matchedIndicator = ind;
+            break;
           }
         }
         
-        // 🔥 优化路径2：如果ID获取失败或无ID，则查询410个指标
-        if (!indicatorInstance) {
-          console.log('[INFO] 📡 查询私有指标列表（将缓存指标ID供后续使用）');
-          const sessionId = process.env.TRADINGVIEW_SESSION_ID;
-          const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
-          
-          if (!indicatorsList || indicatorsList.length === 0) {
-            throw new Error('未找到私有指标列表');
-          }
-          
-          console.log(`[INFO] 发现 ${indicatorsList.length} 个私有指标`);
-          
-          // 匹配目标指标
-          let matchedIndicator = null;
-          
-          for (const ind of indicatorsList) {
-            if (ind.name && ind.name.includes(INDICATOR_NAME)) {
-              matchedIndicator = ind;
-              break;
-            }
-          }
-          
-          if (!matchedIndicator) {
-            throw new Error(`未找到匹配的指标: ${INDICATOR_NAME}`);
-          }
-          
-          // 🔥 缓存指标ID（后续请求直接使用）
-          if (matchedIndicator.id) {
-            cachedIndicatorId = matchedIndicator.id;
-            console.log(`[INFO] ✅ 指标ID已缓存: ${cachedIndicatorId}`);
-          }
-          
-          console.log(`[INFO] 正在加载指标: ${matchedIndicator.name}`);
-          
-          // 获取指标实例（带超时保护）
-          const indicatorLoadPromise = matchedIndicator.get();
-          const timeoutPromise = new Promise((_, reject) => 
-            setTimeout(() => reject(new Error('指标加载超时')), 30000)
-          );
-          
-          indicatorInstance = await Promise.race([indicatorLoadPromise, timeoutPromise]);
+        if (!matchedIndicator) {
+          throw new Error(`未找到匹配的指标: ${INDICATOR_NAME}`);
         }
         
-        if (!indicatorInstance) {
-          throw new Error('指标实例为空');
+        if (!matchedIndicator.id) {
+          throw new Error('指标没有ID字段');
         }
         
-        // ✅ 成功：缓存并返回
-        cachedIndicatorInstance = indicatorInstance;
-        indicatorCacheTime = now;
-        console.log(`[INFO] ✅ 指标实例已缓存（有效期: ${INDICATOR_CACHE_TTL / 1000 / 60}分钟）`);
+        // ✅ 成功：缓存metadata对象（永久）
+        cachedIndicatorMetadata = matchedIndicator;
+        console.log(`[INFO] ✅ 指标metadata已缓存: ${matchedIndicator.name} (ID: ${matchedIndicator.id})`);
         
-        return indicatorInstance;
+        return cachedIndicatorMetadata;
         
       } catch (error) {
         lastError = error;
-        console.error(`[ERROR] 指标加载失败（第${attempt}/${maxRetries}次）: ${error.message}`);
+        console.error(`[ERROR] 指标metadata查询失败（第${attempt}/${maxRetries}次）: ${error.message}`);
         
         if (attempt < maxRetries) {
           // 指数退避重试
@@ -458,26 +449,17 @@ async function getCachedIndicatorInstance() {
       }
     }
     
-    // 🔥 所有重试都失败：返回旧缓存（如果存在）或null
-    console.error(`[ERROR] ❌ 指标加载失败，已重试${maxRetries}次`);
-    
-    if (cachedIndicatorInstance) {
-      console.warn('[WARN] ⚠️ 使用过期缓存（避免服务中断）');
-      indicatorCacheTime = now; // 延长过期缓存的有效期
-      return cachedIndicatorInstance;
-    }
-    
-    // 返回null会导致请求失败，但不会缓存失败结果
-    throw new Error(`无法加载指标: ${lastError?.message || '未知错误'}`);
+    // 所有重试都失败
+    throw new Error(`无法获取指标metadata: ${lastError?.message || '未知错误'}`);
     
   })();
   
   try {
-    const result = await indicatorRefreshPromise;
+    const result = await indicatorMetadataRefreshPromise;
     return result;
   } finally {
-    // 清除刷新Promise，允许下次刷新
-    indicatorRefreshPromise = null;
+    // 清除查询Promise，允许下次查询
+    indicatorMetadataRefreshPromise = null;
   }
 }
 
@@ -485,10 +467,9 @@ async function getCachedIndicatorInstance() {
  * 手动使缓存失效（当检测到TradingView错误时调用）
  */
 function invalidateIndicatorCache() {
-  console.warn('[WARN] 🗑️ 指标缓存已失效（检测到TradingView错误）');
-  cachedIndicatorInstance = null;
-  indicatorCacheTime = null;
-  indicatorRefreshPromise = null;
+  console.warn('[WARN] 🗑️ 指标metadata缓存已失效（检测到TradingView错误）');
+  cachedIndicatorMetadata = null;
+  indicatorMetadataRefreshPromise = null;
 }
 
 /**
