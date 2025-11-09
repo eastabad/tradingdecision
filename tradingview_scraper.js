@@ -192,6 +192,10 @@ async function scrapeData() {
           // 存储已加载的指标 Study 对象
           const loadedStudies = [];
           
+          // 🔒 数据收集状态追踪
+          let dataCollected = false;
+          let updateCount = 0;
+          
           // 遍历过滤后的私有指标（添加超时保护）
           for (const indicMeta of filteredList) {
             try {
@@ -220,6 +224,26 @@ async function scrapeData() {
                 console.error(`[INFO] 指标 "${indicMeta.name}" 已就绪`);
               });
               
+              // 🔒 智能等待：监听study更新，检测数据是否已收集
+              study.onUpdate(() => {
+                updateCount++;
+                console.error(`[DEBUG] study.onUpdate() 触发 (第${updateCount}次)`);
+                
+                if (study.periods && study.periods.length > 0) {
+                  const latestPeriod = study.periods[0];
+                  if (latestPeriod) {
+                    const plotKeys = Object.keys(latestPeriod).filter(key => 
+                      key !== 'time' && key !== '$time' && !key.endsWith('_colorer')
+                    );
+                    
+                    if (plotKeys.length > 0) {
+                      dataCollected = true;
+                      console.error(`[INFO] ✅ 检测到数据已收集: ${plotKeys.length} 个指标`);
+                    }
+                  }
+                }
+              });
+              
             } catch (err) {
               console.error(`[WARN] 无法加载指标 ${indicMeta.name}: ${err.message}`);
             }
@@ -227,6 +251,7 @@ async function scrapeData() {
           
           // 保存 loadedStudies 到外层作用域，等待数据收集后使用
           collectedData.loadedStudies = loadedStudies;
+          collectedData.dataCollected = dataCollected;
         }
       } catch (err) {
         console.error(`[WARN] 获取私有指标失败: ${err.message}`);
@@ -236,10 +261,34 @@ async function scrapeData() {
       console.error(`[INFO] 未提供 chartId，将仅收集 OHLCV 数据`);
     }
 
-    // 等待指定时间收集数据
-    console.error(`[INFO] 收集数据中，等待 ${config.duration} 秒...`);
+    // 🔄 智能等待：检查数据是否已收集，避免傻等
+    console.error(`[INFO] 收集数据中，最长等待 ${config.duration} 秒（数据收集完成后会提前结束）...`);
     
-    await new Promise(resolve => setTimeout(resolve, config.duration * 1000));
+    const startTime = Date.now();
+    const checkInterval = 500; // 每500ms检查一次
+    let dataCollected = collectedData.dataCollected || false;
+    
+    await new Promise(resolve => {
+      const intervalId = setInterval(() => {
+        const elapsed = (Date.now() - startTime) / 1000;
+        
+        // 检查数据是否已收集
+        if (collectedData.dataCollected) {
+          dataCollected = true;
+          console.error(`[INFO] ✅ 数据已收集，提前结束等待（用时${elapsed.toFixed(2)}秒）`);
+          clearInterval(intervalId);
+          resolve();
+          return;
+        }
+        
+        // 检查是否超时
+        if (elapsed >= config.duration) {
+          console.error(`[WARN] ⚠️ 等待${config.duration}秒后未收集到数据`);
+          clearInterval(intervalId);
+          resolve();
+        }
+      }, checkInterval);
+    });
 
     // 等待完成后，读取所有指标的最新值
     if (collectedData.loadedStudies && collectedData.loadedStudies.length > 0) {
