@@ -1,0 +1,54 @@
+INFO:signal_processor:📊 从股票池查询到 QCOM 的交易所: NASDAQ
+INFO:main:📊 使用symbol: NASDAQ:QCOM
+INFO:timeframe_mapper:时间框架映射: 15 → 60
+INFO:main:🚀 开始并发采集两个时间框架数据
+INFO:main:📊 当前级别: 15 分钟 | HTF: 60 分钟
+INFO:main:⏱️ 预计耗时: 20-25秒（并发模式）
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+INFO:signal_processor:🔄 [线程安全] 选择URL [4]: https://www.tradingview.com/chart/DyooFBfn/... (使用次数: 3)
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:QCOM 15
+INFO:signal_processor:🔄 第1次尝试（共3次）
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+INFO:signal_processor:🔄 [线程安全] 选择URL [0]: https://www.tradingview.com/chart/mkVUNRgW/... (使用次数: 4)
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:QCOM 60
+INFO:signal_processor:🔄 第1次尝试（共3次）
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+ERROR:signal_processor:❌ 微服务HTTP错误: 500
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+INFO:signal_processor:⏱️ 等待 0.8 秒后重试...
+ERROR:signal_processor:❌ 微服务HTTP错误: 500
+INFO:signal_processor:⏱️ 等待 1.2 秒后重试...
+INFO:signal_processor:🔄 第2次尝试（共3次）
+INFO:signal_processor:🔄 第2次尝试（共3次）
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+ERROR:signal_processor:❌ 微服务HTTP错误: 500
+INFO:signal_processor:⏱️ 等待 1.6 秒后重试...
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+ERROR:signal_processor:❌ 微服务HTTP错误: 500
+INFO:signal_processor:⏱️ 等待 1.8 秒后重试...
+INFO:signal_processor:🔄 第3次尝试（共3次）
+INFO:signal_processor:🔄 第3次尝试（共3次）
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+ERROR:signal_processor:❌ 微服务HTTP错误: 500
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+INFO:signal_processor:🔄 时间框架标准化: 15 → 15
+INFO:signal_processor:🚀 开始实时采集 NASDAQ:QCOM 的 15 分钟数据...
+INFO:signal_processor:🔄 [线程安全] 选择URL [1]: https://www.tradingview.com/chart/TGjcIVxo/... (使用次数: 4)
+INFO:signal_processor:📌 使用全局URL池: Chart ID = TGjcIVxo
+INFO:signal_processor:💻 执行命令: node tradingview_scraper.js ... NASDAQ:QCOM 15 TGjcIVxo 20 @TDindicator_ABAD
+INFO:signal_processor:⏱️ 超时设置: 90秒
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 500 Internal Server Error"
+ERROR:signal_processor:❌ 微服务HTTP错误: 500
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+INFO:signal_processor:🔄 时间框架标准化: 60 → 60
+INFO:signal_processor:🚀 开始实时采集 NASDAQ:QCOM 的 60 分钟数据...
+INFO:signal_processor:🔄 [线程安全] 选择URL [2]: https://www.tradingview.com/chart/Joo0biWO/... (使用次数: 4)
+INFO:signal_processor:📌 使用全局URL池: Chart ID = Joo0biWO
+INFO:signal_processor:💻 执行命令: node tradingview_scraper.js ... NASDAQ:QCOM 60 Joo0biWO 20 @TDindicator_ABAD
+INFO:signal_processor:⏱️ 超时设置: 90秒

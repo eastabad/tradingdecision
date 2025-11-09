@@ -537,12 +537,27 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
 
     // 🔒 关键修复：在setMarket()之前设置onSymbolLoaded()监听器
     //    - 必须在触发事件前设置监听器，否则可能错过事件
-    //    - 使用Promise确保事件驱动，不依赖硬编码延迟
+    //    - 添加超时fallback：如果5秒内未触发，使用固定延迟（防止永久挂起）
+    let symbolLoadedResolved = false;
     const symbolLoadedPromise = new Promise((resolveSymbol) => {
       chart.onSymbolLoaded(() => {
-        console.log(`[INFO] 市场 "${chart.infos.description}" 加载成功`);
-        resolveSymbol();  // ✅ 符号加载完成，WebSocket订阅已建立
+        if (!symbolLoadedResolved) {
+          symbolLoadedResolved = true;
+          console.log(`[INFO] 市场 "${chart.infos.description}" 加载成功`);
+          resolveSymbol();  // ✅ 符号加载完成，WebSocket订阅已建立
+        }
       });
+      
+      // 🔒 Fallback: 如果5秒内onSymbolLoaded未触发，使用固定延迟
+      //    - 并发情况下onSymbolLoaded可能不可靠
+      //    - 固定延迟确保不会永久挂起
+      setTimeout(() => {
+        if (!symbolLoadedResolved) {
+          symbolLoadedResolved = true;
+          console.warn(`[WARN] ⚠️ onSymbolLoaded未在5秒内触发，使用fallback延迟`);
+          resolveSymbol();  // Fallback: 使用延迟代替事件
+        }
+      }, 5000);
     });
 
     // 设置市场和时间框架（触发onSymbolLoaded事件）
