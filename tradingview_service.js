@@ -535,19 +535,24 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
       reject(new Error(collectedData.error));
     });
 
-    // 设置市场和时间框架
+    // 🔒 关键修复：在setMarket()之前设置onSymbolLoaded()监听器
+    //    - 必须在触发事件前设置监听器，否则可能错过事件
+    //    - 使用Promise确保事件驱动，不依赖硬编码延迟
+    const symbolLoadedPromise = new Promise((resolveSymbol) => {
+      chart.onSymbolLoaded(() => {
+        console.log(`[INFO] 市场 "${chart.infos.description}" 加载成功`);
+        resolveSymbol();  // ✅ 符号加载完成，WebSocket订阅已建立
+      });
+    });
+
+    // 设置市场和时间框架（触发onSymbolLoaded事件）
     chart.setMarket(symbol, {
       timeframe: timeframe,
       range: 2,
       session: "extended",
     });
 
-    // 监听符号加载完成
-    chart.onSymbolLoaded(() => {
-      console.log(`[INFO] 市场 "${chart.infos.description}" 加载成功`);
-    });
-
-    // 🔥 加载私有指标（使用缓存，避免重复查询410个指标）
+    // 🔥 等待符号加载后，再加载私有指标并创建Study
     (async () => {
       try {
         // 🔥 使用缓存获取指标实例
@@ -564,7 +569,12 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
           return;
         }
         
-        // 创建Study对象
+        // ✅ 等待符号加载完成（WebSocket订阅已建立）
+        console.log(`[INFO] 等待符号加载完成...`);
+        await symbolLoadedPromise;
+        console.log(`[INFO] ✅ 符号已加载，开始创建Study`);
+        
+        // 创建Study对象（此时WebSocket订阅已就绪）
         const study = new chart.Study(indicatorInstance);
 
         // 🔒 数据收集状态追踪
@@ -577,7 +587,8 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
 
         study.onUpdate(() => {
           updateCount++;
-          console.log(`[DEBUG] study.onUpdate() 触发 (第${updateCount}次)`);
+          const elapsed = ((Date.now() - stats.lastRequestTime) / 1000).toFixed(2);
+          console.log(`[DEBUG] study.onUpdate() 触发 (第${updateCount}次, ${elapsed}秒后)`);
           
           if (!study.periods || study.periods.length === 0) {
             console.log(`[WARN] study.periods 为空或长度为0`);
