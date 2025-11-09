@@ -181,7 +181,17 @@ async function initializeTradingViewClient(isReconnect = false) {
     // 监听客户端错误和断开事件
     if (tvClient && tvClient.onError) {
       tvClient.onError((error) => {
-        console.error('[ERROR] ❌ TradingView客户端错误:', error);
+        // 🔍 详细错误日志
+        console.error('[ERROR] ❌ TradingView客户端错误（详细）:');
+        console.error('[ERROR] 错误类型:', typeof error);
+        console.error('[ERROR] 错误内容:', error);
+        console.error('[ERROR] 错误字符串:', String(error));
+        if (error && typeof error === 'object') {
+          console.error('[ERROR] 错误键值:', Object.keys(error));
+          console.error('[ERROR] 错误JSON:', JSON.stringify(error, null, 2));
+        }
+        console.error('[ERROR] 错误堆栈:', error?.stack || 'No stack trace');
+        
         handleClientDisconnect();
       });
     }
@@ -313,11 +323,13 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
   const cleanup = () => {
     try {
       if (chart && chart.delete) {
+        console.log('[DEBUG] 准备清理Chart session...');
         chart.delete();
         console.log('[INFO] Chart session已清理');
       }
     } catch (err) {
       console.warn('[WARN] Chart cleanup失败:', err);
+      console.warn('[WARN] Cleanup错误详情:', err.message, err.stack);
     }
   };
 
