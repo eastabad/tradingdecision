@@ -367,7 +367,7 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
     try {
       if (chart && chart.delete) {
         chart.delete();
-        console.log(`[INFO] 🗑️ Chart实例已删除（退订服务器订阅）`);
+        console.log(`[INFO] 🗑️ Chart实例已删除`);
       }
     } catch (deleteErr) {
       // delete() 可能触发 unknown_session_id 确认包，已在全局 onError 中过滤
@@ -375,7 +375,7 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
     }
     
     stats.activeCharts = Math.max(0, stats.activeCharts - 1);
-    console.log(`[INFO] ✅ Chart清理完成（活跃Charts: ${stats.activeCharts}）`);
+    console.log(`[INFO] ✅ Chart采集完成（活跃Charts: ${stats.activeCharts}）`);
   };
 
   return new Promise((resolve, reject) => {
