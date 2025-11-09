@@ -1,0 +1,153 @@
+2025-11-09 16:07:33.71
+28f1fb7a
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 16:07:33.71
+28f1fb7a
+User
+INFO: 35.191.123.233:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 16:07:39.07
+28f1fb7a
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 16:07:39.08
+28f1fb7a
+User
+INFO: 35.191.123.232:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 16:07:44.09
+28f1fb7a
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 16:07:44.09
+28f1fb7a
+User
+INFO: 35.191.123.232:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 16:07:48.79
+28f1fb7a
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-09 16:07:48.79
+28f1fb7a
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-09 16:07:48.79
+28f1fb7a
+User
+[WARN] study.periods长度: 0
+2025-11-09 16:07:48.79
+28f1fb7a
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-09 16:07:48.79
+28f1fb7a
+User
+[INFO] ✅ Chart采集完成（活跃Charts: 0）
+2025-11-09 16:07:48.79
+28f1fb7a
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-09 16:07:48.79
+28f1fb7a
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-09 16:07:48.79
+28f1fb7a
+User
+INFO:signal_processor:⏱️ 等待 0.9 秒后重试...
+2025-11-09 16:07:49.06
+28f1fb7a
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 16:07:49.06
+28f1fb7a
+User
+INFO: 35.191.123.233:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 16:07:49.69
+28f1fb7a
+User
+INFO:signal_processor:🔄 第2次尝试（共3次）
+2025-11-09 16:07:49.72
+28f1fb7a
+User
+[REQUEST] 📊 采集请求: NASDAQ:COIN 15分钟
+2025-11-09 16:07:49.83
+28f1fb7a
+User
+[INFO] 市场 "Coinbase Global, Inc." 加载成功
+2025-11-09 16:07:49.95
+28f1fb7a
+User
+[INFO] 发现 410 个私有指标
+2025-11-09 16:07:49.95
+28f1fb7a
+User
+[INFO] 正在加载指标: @TDindicator ABAD
+2025-11-09 16:07:50.41
+28f1fb7a
+User
+The maximum number of studies per chart has been reached for current subscription sfo-charts-free-4-tvbs-hdbxp-3@sfo-charts-free-4-tvbs-hdbxp-3
+2025-11-09 16:07:54.06
+28f1fb7a
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 16:07:54.07
+28f1fb7a
+User
+INFO: 35.191.123.232:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 16:07:59.05
+28f1fb7a
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 16:07:59.05
+28f1fb7a
+User
+INFO: 35.191.123.234:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 16:08:05.37
+28f1fb7a
+User
+INFO: 35.191.123.232:0 - "GET /webhook-logs HTTP/1.1" 200 OK
+2025-11-09 16:08:05.38
+28f1fb7a
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-09 16:08:05.38
+28f1fb7a
+User
+INFO: 35.191.123.233:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 16:08:05.73
+28f1fb7a
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+
+2025-11-09 16:08:05.73
+28f1fb7a
+User
+INFO: 35.191.123.234:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-09 16:08:10.23
+28f1fb7a
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-09 16:08:10.23
+28f1fb7a
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-09 16:08:10.23
+28f1fb7a
+User
+[WARN] study.periods长度: 0
+2025-11-09 16:08:10.23
+28f1fb7a
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-09 16:08:10.23
+28f1fb7a
+User
+[INFO] ✅ Chart采集完成（活跃Charts: 0）
+2025-11-09 16:08:10.24
+28f1fb7a
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-09 16:08:10.24
+28f1fb7a
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）

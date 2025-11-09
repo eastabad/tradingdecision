@@ -24,6 +24,7 @@ let tvClient = null;
 let clientInitialized = false;
 let initializationError = null;
 
+
 // Session重连状态
 let isReconnecting = false;
 let reconnectAttempts = 0;
@@ -350,19 +351,6 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
   };
 
   // 🔥 关键修复：不删除Chart，避免tvClient进入异常状态
-  // 
-  // 问题模式：
-  // - 第1次请求：成功 → chart.delete() → ✅
-  // - 第2次请求：创建新Chart → onUpdate()从未触发 → ❌
-  // 
-  // 根本原因：chart.delete()可能导致TradingView客户端状态异常
-  // 解决方案：让TradingView服务器自动清理session（~30秒后）
-  // 
-  // 📊 资源管理说明：
-  // - Chart对象释放：JavaScript GC自动回收（离开作用域后）
-  // - Session清理：TradingView服务器约30秒后自动过期
-  // - 内存泄漏风险：低（临时session积累有限）
-  // - 监控指标：stats.activeCharts 追踪当前活跃Chart数量
   // 🔒 确保cleanup只执行一次（防止重复调用）
   let cleanupCalled = false;
   const cleanup = () => {
