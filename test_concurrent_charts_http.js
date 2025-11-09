@@ -1,6 +1,5 @@
 /**
- * 并发HTTP请求测试脚本
- * 验证微服务的多路复用能力
+ * 并发HTTP请求测试脚本 - 不使用chartId
  */
 
 const http = require('http');
@@ -15,7 +14,8 @@ const CONFIG = {
 function sendRequest(symbol, id) {
   return new Promise(resolve => {
     const start = Date.now();
-    const data = JSON.stringify({ symbol, timeframe: 15, chartId: 'H9T0AnUL', duration: 15 });
+    // 移除chartId - 让代码自动加载私有指标
+    const data = JSON.stringify({ symbol, timeframe: 15, duration: 20 });
     
     const req = http.request({
       hostname: CONFIG.host,
@@ -31,6 +31,9 @@ function sendRequest(symbol, id) {
         const duration = Date.now() - start;
         const success = res.statusCode === 200;
         console.log(`[${id}] ${success ? '✅' : '❌'} ${symbol} (${duration}ms)`);
+        if (!success) {
+          console.log(`[${id}] Response: ${body.substring(0, 200)}`);
+        }
         resolve({ id, symbol, success, duration });
       });
     });
@@ -46,7 +49,7 @@ function sendRequest(symbol, id) {
 }
 
 async function run() {
-  console.log('🧪 并发测试开始...\n');
+  console.log('🧪 并发测试开始（无chartId）...\n');
   
   const results = await Promise.all(
     CONFIG.symbols.slice(0, CONFIG.concurrent).map((s, i) => sendRequest(s, i + 1))
