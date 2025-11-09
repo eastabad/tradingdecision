@@ -180,17 +180,25 @@ async function initializeTradingViewClient(isReconnect = false) {
     
     // 监听客户端错误和断开事件
     if (tvClient && tvClient.onError) {
-      tvClient.onError((error) => {
-        // 🔍 详细错误日志
+      tvClient.onError((...args) => {
+        // 🔍 详细错误日志（捕获所有参数）
         console.error('[ERROR] ❌ TradingView客户端错误（详细）:');
-        console.error('[ERROR] 错误类型:', typeof error);
-        console.error('[ERROR] 错误内容:', error);
-        console.error('[ERROR] 错误字符串:', String(error));
-        if (error && typeof error === 'object') {
-          console.error('[ERROR] 错误键值:', Object.keys(error));
-          console.error('[ERROR] 错误JSON:', JSON.stringify(error, null, 2));
+        console.error('[ERROR] 参数数量:', args.length);
+        
+        args.forEach((arg, index) => {
+          console.error(`[ERROR] 参数[${index}] 类型:`, typeof arg);
+          console.error(`[ERROR] 参数[${index}] 内容:`, arg);
+          
+          if (arg && typeof arg === 'object') {
+            console.error(`[ERROR] 参数[${index}] 键值:`, Object.keys(arg));
+            console.error(`[ERROR] 参数[${index}] JSON:`, JSON.stringify(arg, null, 2));
+          }
+        });
+        
+        // 特别关注packet.p（第二个参数）
+        if (args.length > 1) {
+          console.error('[ERROR] 🔑 关键信息 packet.p:', args[1]);
         }
-        console.error('[ERROR] 错误堆栈:', error?.stack || 'No stack trace');
         
         handleClientDisconnect();
       });
