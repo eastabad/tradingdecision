@@ -1,0 +1,133 @@
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 获取到102根K线，使用最近2根
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [DEBUG] 最近2根K线:
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [0] vol_stop=244.84, prev_monthly=190, TSI=2.37, time=2025-11-08T00:00:00.000Z
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [1] vol_stop=245.05, prev_monthly=190, TSI=0.40, time=2025-11-07T23:00:00.000Z
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 使用最新K线 (索引0)
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 指标 "@TDindicator ABAD": 41 个plot线, 时间=2025-11-08T00:00:00.000Z
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 数据收集完成
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] - OHLCV: 0 条K线
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] - 指标: 1 个
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:✅ 实时采集成功: 41 个指标
+2025-11-09 07:25:07.21
+9d7f8e99
+User
+INFO:signal_processor:📊 指标列表: ['UpperBand', 'LowerBand', 'UpperBand2', 'LowerBand2', 'volatilitytrend', 'volatility_stop', 'TSI', 'TSIMA', 'TSIHA', 'TSIMASTATUS']...
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:⏱️ 采集耗时: 20.72秒
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 配置: {
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] "symbol": "NASDAQ:MU",
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] "timeframe": "15",
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] "chartId": "mkVUNRgW",
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] "duration": 20,
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] "indicatorFilter": "@TDindicator ABAD"
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] }
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] TradingView 客户端已创建
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 设置市场: NASDAQ:MU, 时间框架: 15, Session: extended (包含盘前盘后), 仅获取2根K线
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [DEBUG] 找到 2 个包含 'volatility' 的指标:
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] 1. name="Multi-Asset Kumo Volatility and Trend Index with ADX", id="USER;c6df88b50ecd49d284ce66b02d844681"
+2025-11-09 07:25:07.88
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] 2. name="Volatility Stop", id="USER;a5c634bfb96e40368ec30700faafad05"
+2025-11-09 07:25:07.89
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 正在加载指标: @TDindicator ABAD
+2025-11-09 07:25:07.89
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 收集数据中，等待 20 秒...
+2025-11-09 07:25:07.89
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 市场 "Micron Technology, Inc." 加载成功
+2025-11-09 07:25:07.89
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [DEBUG] 图表数据已更新: 2 个周期, 最新时间=2025-11-08T00:30:00.000Z
+2025-11-09 07:25:07.89
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [DEBUG] 图表数据已更新: 2 个周期, 最新时间=2025-11-08T00:30:00.000Z
+2025-11-09 07:25:07.89
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [INFO] 正在读取所有指标的最新值...
+
+2025-11-09 07:25:07.89
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [DEBUG] period 所有键 (48个): ["$time","UpperBand","UpperBand_colorer","LowerBand","LowerBand_colorer","UpperBand2","UpperBand2_colorer","LowerBand2","LowerBand2_colorer","volatilitytrend","volatility_stop","fill_0_colorer","fill_1_colorer","TSI","TSIMA","TSIHA","TSIMASTATUS","RSIHA","RSI","CenterTrend_State","Momentum_State","Wavematrixtrend","referencePrice","TrendTracersignal","TrendTracerHTF","Daily_POC","Previous_Daily_POC","Weekly_POC","Previous_Weekly_POC","Monthly_POC","Previous_Monthly_POC","POCtrend","maDir_ShortTerm","MAlongtermtrend","HTFMAtrend","Heikinashi_State","hull55","HULL20","hull20status","hull55status","Final_maintrendScore","Final_HTFScore","Final_WAVEScore","finaltotalScore","Supply_Top","Supply_Bottom","Demand_Top","Demand_Bottom"]
+2025-11-09 07:25:07.89
+9d7f8e99
+User
+INFO:signal_processor:[Node.js] [1] vol_stop=227.27, prev_monthly=190, TSI=31.56, time=2025-11-08T00:30:00.000Z
+2025-11-09 07:25:10.47
+9d7f8e99
+User
+INFO:signal_processor:📋 找到 13 条short规则

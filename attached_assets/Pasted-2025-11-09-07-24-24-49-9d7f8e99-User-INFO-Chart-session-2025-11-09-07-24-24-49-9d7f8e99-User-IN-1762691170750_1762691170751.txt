@@ -1,0 +1,144 @@
+2025-11-09 07:24:24.49
+9d7f8e99
+User
+[INFO] Chart session已清理
+2025-11-09 07:24:24.49
+9d7f8e99
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-09 07:24:24.49
+9d7f8e99
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-09 07:24:24.49
+9d7f8e99
+User
+INFO:signal_processor:⏱️ 等待 1.5 秒后重试...
+2025-11-09 07:24:26.04
+9d7f8e99
+User
+INFO:signal_processor:🔄 第3次尝试（共3次）
+2025-11-09 07:24:26.07
+9d7f8e99
+User
+[REQUEST] 📊 采集请求: NASDAQ:MU 60分钟
+2025-11-09 07:24:26.25
+9d7f8e99
+User
+[INFO] 发现 410 个私有指标
+2025-11-09 07:24:26.25
+9d7f8e99
+User
+[INFO] 正在加载指标: @TDindicator ABAD
+2025-11-09 07:24:26.96
+9d7f8e99
+User
+INFO:signal_processor:🔄 第3次尝试（共3次）
+2025-11-09 07:24:26.98
+9d7f8e99
+User
+[REQUEST] 📊 采集请求: NASDAQ:MU 15分钟
+2025-11-09 07:24:27.05
+9d7f8e99
+User
+[INFO] 发现 410 个私有指标
+2025-11-09 07:24:27.05
+9d7f8e99
+User
+[INFO] 正在加载指标: @TDindicator ABAD
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+[WARN] study.periods长度: 0
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+[INFO] Chart session已清理
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+INFO:signal_processor:🔄 时间框架标准化: 60 → 60
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+INFO:signal_processor:🚀 开始实时采集 NASDAQ:MU 的 60 分钟数据...
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [4]: https://www.tradingview.com/chart/DyooFBfn/... (使用次数: 5)
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+INFO:signal_processor:📌 使用全局URL池: Chart ID = DyooFBfn
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+INFO:signal_processor:💻 执行命令: node tradingview_scraper.js ... NASDAQ:MU 60 DyooFBfn 20 @TDindicator_ABAD
+2025-11-09 07:24:46.45
+9d7f8e99
+User
+INFO:signal_processor:⏱️ 超时设置: 90秒
+2025-11-09 07:24:47.16
+9d7f8e99
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-09 07:24:47.16
+9d7f8e99
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-09 07:24:47.16
+9d7f8e99
+User
+[WARN] study.periods长度: 0
+2025-11-09 07:24:47.16
+9d7f8e99
+User
+[INFO] Chart session已清理
+2025-11-09 07:24:47.17
+9d7f8e99
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-09 07:24:47.17
+9d7f8e99
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-09 07:24:47.17
+9d7f8e99
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+2025-11-09 07:24:47.17
+9d7f8e99
+User
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
