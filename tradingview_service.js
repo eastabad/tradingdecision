@@ -328,8 +328,20 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
       reject(new Error(`采集超时（${duration + 10}秒）`));
     }, (duration + 10) * 1000);
 
+    // 🔒 关键修复：监控tvClient状态变化
+    const clientStateCheckInterval = setInterval(() => {
+      if (!clientInitialized || isReconnecting) {
+        console.error('[ERROR] ⚠️ 检测到tvClient断开，立即终止Chart采集');
+        clearInterval(clientStateCheckInterval);
+        clearTimeout(timeout);
+        cleanup();
+        reject(new Error('TradingView client disconnected during data collection'));
+      }
+    }, 500);  // 每500ms检查一次
+
     // 错误处理
     chart.onError((...err) => {
+      clearInterval(clientStateCheckInterval);
       clearTimeout(timeout);
       cleanup();
       console.error('[ERROR] Chart error:', ...err);
@@ -439,9 +451,21 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
 
           // 🔄 智能等待：检查数据是否已收集
           const checkInterval = setInterval(() => {
+            // 🔒 检查tvClient状态
+            if (!clientInitialized || isReconnecting) {
+              console.error('[ERROR] ⚠️ 检测到tvClient断开，立即终止等待');
+              clearInterval(checkInterval);
+              clearInterval(clientStateCheckInterval);
+              clearTimeout(timeout);
+              cleanup();
+              reject(new Error('TradingView client disconnected during data collection'));
+              return;
+            }
+
             if (dataCollected) {
               console.log(`[INFO] 数据已收集，提前结束等待`);
               clearInterval(checkInterval);
+              clearInterval(clientStateCheckInterval);
               clearTimeout(timeout);
               cleanup();
               resolve(collectedData);
@@ -451,6 +475,7 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
           // 等待数据收集（最长等待时间）
           setTimeout(() => {
             clearInterval(checkInterval);
+            clearInterval(clientStateCheckInterval);
             clearTimeout(timeout);
             
             if (dataCollected) {
@@ -459,6 +484,7 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
               console.warn(`[WARN] ⚠️ 等待${duration}秒后未收集到数据！`);
               console.warn(`[WARN] onUpdate()触发次数: ${updateCount}`);
               console.warn(`[WARN] study.periods长度: ${study.periods ? study.periods.length : 'undefined'}`);
+              console.warn(`[WARN] tvClient状态: initialized=${clientInitialized}, reconnecting=${isReconnecting}`);
             }
             
             cleanup();
