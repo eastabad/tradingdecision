@@ -184,6 +184,13 @@ async function initializeTradingViewClient(isReconnect = false) {
     // 监听客户端错误和断开事件
     if (tvClient && tvClient.onError) {
       tvClient.onError((...args) => {
+        // 🔒 过滤预期的 chart delete 确认包（避免误报）
+        const errorStr = JSON.stringify(args);
+        if (errorStr.includes('unknown_session_id') && errorStr.includes('chart_delete_session')) {
+          console.log('[INFO] ✅ Chart delete确认包（正常，忽略）');
+          return;
+        }
+        
         // 🔍 详细错误日志（捕获所有参数）
         console.error('[ERROR] ❌ TradingView客户端错误（详细）:');
         console.error('[ERROR] 参数数量:', args.length);
@@ -350,16 +357,24 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
     error: null,
   };
 
-  // 🔥 关键修复：不删除Chart，避免tvClient进入异常状态
   // 🔒 确保cleanup只执行一次（防止重复调用）
   let cleanupCalled = false;
   const cleanup = () => {
     if (cleanupCalled) return;
     cleanupCalled = true;
     
-    // ❌ 不再手动删除Chart（避免客户端状态异常）
-    // ✅ TradingView服务器会自动清理未使用的session
-    stats.activeCharts = Math.max(0, stats.activeCharts - 1);  // 防止负数
+    // ✅ 删除Chart实例（释放服务器资源，避免cs_ID累积）
+    try {
+      if (chart && chart.delete) {
+        chart.delete();
+        console.log(`[INFO] 🗑️ Chart实例已删除`);
+      }
+    } catch (deleteErr) {
+      // delete() 可能触发 unknown_session_id 确认包，已在全局 onError 中过滤
+      console.log(`[INFO] Chart delete触发预期响应: ${deleteErr.message}`);
+    }
+    
+    stats.activeCharts = Math.max(0, stats.activeCharts - 1);
     console.log(`[INFO] ✅ Chart采集完成（活跃Charts: ${stats.activeCharts}）`);
   };
 
@@ -403,12 +418,11 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
       console.log(`[INFO] 市场 "${chart.infos.description}" 加载成功`);
     });
 
-    // 如果提供了chartId，加载私有指标
-    if (chartId) {
-      (async () => {
-        try {
-          const sessionId = process.env.TRADINGVIEW_SESSION_ID;
-          const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
+    // 加载私有指标（不依赖chartId）
+    (async () => {
+      try {
+        const sessionId = process.env.TRADINGVIEW_SESSION_ID;
+        const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
 
           if (!indicatorsList || indicatorsList.length === 0) {
             console.warn('[WARN] 未找到私有指标');
@@ -535,18 +549,11 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
 
         } catch (error) {
           clearTimeout(timeout);
+          clearInterval(clientStateCheckInterval);
           cleanup();
           reject(error);
         }
       })();
-    } else {
-      // 无chartId，简单返回
-      setTimeout(() => {
-        clearTimeout(timeout);
-        cleanup();
-        resolve(collectedData);
-      }, duration * 1000);
-    }
   });
 }
 
