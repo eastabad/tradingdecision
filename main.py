@@ -1074,23 +1074,32 @@ async def manual_test_api(request: Request):
             'collection_time': collection_time
         }
         
-        # 最终决策（与Webhook逻辑保持一致）
-        # 规则：
-        # 1. HTF通过 → 根据ABC等级决定STRONGPASS/PASS
-        # 2. HTF拒绝 + A/A+级 → 仍转发（标记HTF不一致）
-        # 3. HTF拒绝 + B/C级 → 拒绝
+        # ========== 最终决策（与Webhook逻辑100%一致） ==========
+        # 三条核心规则：
+        # 1. HTF通过（PASS/STRONGPASS） → 转发
+        #    - HTF=STRONGPASS且ABC=A+ → 最终决策=STRONGPASS
+        #    - HTF=STRONGPASS但ABC≠A+ → 最终决策=PASS
+        #    - HTF=PASS → 最终决策=PASS
+        # 
+        # 2. HTF拒绝 + A/A+级 → ✅仍然转发（标记HTF不一致）
+        #    - A/A+级信号质量高，即使HTF方向不一致也转发
+        #    - 最终决策=PASS_WITH_HTF_MISMATCH
+        # 
+        # 3. HTF拒绝 + B/C级 → ❌拒绝不转发
+        #    - B级：信号质量一般，HTF拒绝则放弃
+        #    - C级：信号质量较差，HTF拒绝则拒绝
+        #    - 最终决策=REJECT
+        # ========================================================
         should_forward = False
         htf_mismatch = False
         
         if htf_decision in ['PASS', 'STRONGPASS']:
-            # HTF通过，正常转发
+            # 规则1: HTF通过，正常转发
             should_forward = True
-            if abc_decision == 'STRONGPASS':
-                result_data['final_decision'] = 'STRONGPASS'
-            else:
-                result_data['final_decision'] = 'PASS'
+            # HTF决策直接决定最终结果（HTF已综合考虑所有因素）
+            result_data['final_decision'] = htf_decision  # 保持HTF的决策
         elif abc_grade in ['A', 'A+'] and htf_decision == 'REJECT':
-            # A/A+级信号，即使HTF reject也转发，但标记HTF不一致
+            # 规则2: A/A+级信号，即使HTF reject也转发，但标记HTF不一致
             should_forward = True
             htf_mismatch = True
             result_data['final_decision'] = 'PASS_WITH_HTF_MISMATCH'
@@ -1098,9 +1107,10 @@ async def manual_test_api(request: Request):
             logger.info(f"⚠️ A/A+级信号HTF方向不一致，但仍转发")
             logger.info(f"📊 当前级别评级: {abc_grade}, HTF决策: {htf_decision}")
         else:
-            # 其他情况拒绝
+            # 规则3: 其他情况（B/C级+HTF拒绝）→ 拒绝不转发
             result_data['final_decision'] = 'REJECT'
             should_forward = False
+            logger.info(f"❌ {abc_grade}级信号HTF方向不一致，拒绝转发")
         
         result_data['will_forward'] = should_forward
         

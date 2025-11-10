@@ -682,7 +682,7 @@ function displaySingleTimeframeResult(data) {
                 <div class="result-item">
                     <div class="result-label">HTF结论:</div>
                     <div class="result-value">
-                        <span class="decision-badge ${data.htf_filter.decision === 'REJECT' ? 'decision-reject' : 'decision-pass'}">
+                        <span class="decision-badge ${data.htf_filter.decision === 'REJECT' ? 'decision-reject' : (data.htf_filter.decision === 'STRONGPASS' ? 'decision-strongpass' : 'decision-pass')}">
                             ${data.htf_filter.decision}
                         </span>
                     </div>
@@ -691,6 +691,20 @@ function displaySingleTimeframeResult(data) {
                     <div class="result-label">原因:</div>
                     <div class="result-value">${data.htf_filter.reason || '-'}</div>
                 </div>
+                ${data.htf_filter.decision === 'STRONGPASS' ? `
+                <div style="background: #d1ecf1; border-left: 4px solid #0c5460; padding: 10px; margin-top: 10px;">
+                    <strong>💎 STRONGPASS通过条件:</strong><br>
+                    匹配数据库中标记为<code>pass_level='strong_pass'</code>的HTF验证规则<br>
+                    <small>表示HTF方向验证不仅通过，且满足强力通过的高标准条件</small>
+                </div>
+                ` : ''}
+                ${data.htf_filter.decision === 'PASS' ? `
+                <div style="background: #d4edda; border-left: 4px solid #155724; padding: 10px; margin-top: 10px;">
+                    <strong>✅ PASS通过条件:</strong><br>
+                    匹配数据库中标记为<code>pass_level='pass'</code>的HTF验证规则<br>
+                    <small>表示HTF方向验证通过标准条件</small>
+                </div>
+                ` : ''}
             </div>
         `;
     }
