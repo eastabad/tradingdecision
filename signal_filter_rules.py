@@ -108,8 +108,8 @@ def get_all_filter_rules(active_only: bool = False) -> List[Dict]:
     
     try:
         query = """
-            SELECT id, rule_name, description, conditions, is_active,
-                   created_at, updated_at, direction, pass_level
+            SELECT id, name, description, conditions, is_active,
+                   created_at, updated_at, direction, result
             FROM filter_rules
         """
         
@@ -131,7 +131,7 @@ def get_all_filter_rules(active_only: bool = False) -> List[Dict]:
                 'created_at': row[5],
                 'updated_at': row[6],
                 'direction': row[7] if len(row) > 7 else 'long',
-                'pass_level': row[8] if len(row) > 8 else 'pass'
+                'pass_level': row[8] if len(row) > 8 else 'pass'  # result列映射为pass_level
             })
         
         return rules
