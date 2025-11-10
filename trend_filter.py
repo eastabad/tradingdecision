@@ -150,7 +150,7 @@ class TrendFilter:
         
         # 从数据库获取对应方向的激活规则
         try:
-            all_rules = filter_rules.get_all_filter_rules(active_only=True)
+            all_rules = signal_filter_rules.get_all_filter_rules(active_only=True)
             direction_rules = [r for r in all_rules if r.get('direction', 'long') == direction_mapping]
             
             if not direction_rules:
@@ -166,7 +166,7 @@ class TrendFilter:
                 pass_level = rule.get('pass_level', 'pass')
                 
                 # 检查规则的所有条件（AND逻辑）
-                if filter_rules.check_rule_conditions(conditions, indicator_data):
+                if signal_filter_rules.check_rule_conditions(conditions, indicator_data):
                     # 规则匹配！根据pass_level返回决策
                     decision = FilterDecision.STRONG_PASS if pass_level == 'strong_pass' else FilterDecision.PASS
                     reason = f"匹配规则「{rule_name}」(级别:{pass_level}, {len(conditions)}个条件)"
