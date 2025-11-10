@@ -47,7 +47,9 @@ const stats = {
   lastError: null,
   reconnectCount: 0,
   activeCharts: 0,  // 🔒 追踪活跃Chart数量（session监控）
-  maxConcurrentCharts: 0  // 🔒 历史最大并发Chart数
+  maxConcurrentCharts: 0,  // 🔒 历史最大并发Chart数
+  studiesCreated: 0,  // 🔒 累计创建的Study数量
+  studiesDeleted: 0   // 🔒 累计删除的Study数量
 };
 
 // 🔒 请求队列：已弃用（保留代码用于回退）
@@ -505,13 +507,27 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
     error: null,
   };
 
+  // 🔒 Study实例引用（必须在cleanup中显式删除）
+  let studyInstance = null;
+
   // 🔒 确保cleanup只执行一次（防止重复调用）
   let cleanupCalled = false;
   const cleanup = () => {
     if (cleanupCalled) return;
     cleanupCalled = true;
     
-    // ✅ 删除Chart实例（释放服务器资源，避免cs_ID累积）
+    // ✅ 关键修复：先删除Study实例（避免"maximum studies per chart"错误）
+    try {
+      if (studyInstance && studyInstance.remove) {
+        studyInstance.remove();
+        stats.studiesDeleted++;
+        console.log(`[INFO] 🗑️ Study实例已删除 (总删除: ${stats.studiesDeleted})`);
+      }
+    } catch (studyErr) {
+      console.log(`[WARN] Study remove警告: ${studyErr.message}`);
+    }
+    
+    // ✅ 然后删除Chart实例（释放服务器资源，避免cs_ID累积）
     try {
       if (chart && chart.delete) {
         chart.delete();
@@ -613,6 +629,11 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
         
         // 创建Study对象（此时WebSocket订阅已就绪）
         const study = new chart.Study(indicatorInstance);
+        stats.studiesCreated++;
+        console.log(`[INFO] ✅ Study实例已创建 (总创建: ${stats.studiesCreated}, 活跃: ${stats.studiesCreated - stats.studiesDeleted})`);
+        
+        // ✅ 保存Study实例引用（用于cleanup删除）
+        studyInstance = study;
 
         // 🔒 数据收集状态追踪
         let dataCollected = false;
@@ -822,7 +843,10 @@ app.get('/health', (req, res) => {
       lastRequestTime: stats.lastRequestTime,
       lastError: stats.lastError,
       activeCharts: stats.activeCharts,  // 🔒 当前活跃Chart数量（session监控）
-      maxConcurrentCharts: stats.maxConcurrentCharts  // 🔒 历史最大并发Chart数
+      maxConcurrentCharts: stats.maxConcurrentCharts,  // 🔒 历史最大并发Chart数
+      studiesCreated: stats.studiesCreated,  // 🔒 累计创建的Study数量
+      studiesDeleted: stats.studiesDeleted,  // 🔒 累计删除的Study数量
+      activeStudies: stats.studiesCreated - stats.studiesDeleted  // 🔒 当前活跃Study数量
     },
     timestamp: new Date().toISOString()
   });
