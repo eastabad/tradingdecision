@@ -1095,19 +1095,22 @@ async def manual_test_api(request: Request):
         should_forward = False
         htf_mismatch = False
         
-        if htf_decision in ['PASS', 'STRONGPASS']:
+        # 标准化HTF决策为大写（支持大小写不敏感比较）
+        htf_decision_upper = htf_decision.upper() if htf_decision else 'REJECT'
+        
+        if htf_decision_upper in ['PASS', 'STRONGPASS']:
             # 规则1: HTF通过，正常转发
             should_forward = True
             # HTF决策直接决定最终结果（HTF已综合考虑所有因素）
-            result_data['final_decision'] = htf_decision  # 保持HTF的决策
-        elif abc_grade in ['A', 'A+'] and htf_decision == 'REJECT':
+            result_data['final_decision'] = htf_decision_upper
+        elif abc_grade in ['A', 'A+'] and htf_decision_upper == 'REJECT':
             # 规则2: A/A+级信号，即使HTF reject也转发，但标记HTF不一致
             should_forward = True
             htf_mismatch = True
             result_data['final_decision'] = 'PASS_WITH_HTF_MISMATCH'
             result_data['htf_filter']['htf_mismatch'] = True
             logger.info(f"⚠️ A/A+级信号HTF方向不一致，但仍转发")
-            logger.info(f"📊 当前级别评级: {abc_grade}, HTF决策: {htf_decision}")
+            logger.info(f"📊 当前级别评级: {abc_grade}, HTF决策: {htf_decision_upper}")
         else:
             # 规则3: 其他情况（B/C级+HTF拒绝）→ 拒绝不转发
             result_data['final_decision'] = 'REJECT'
