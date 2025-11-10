@@ -61,12 +61,6 @@
                 </select>
             </div>
 
-            <div class="form-group">
-                <label for="indicatorFilter">🎯 指标过滤</label>
-                <input type="text" id="indicatorFilter" name="indicatorFilter" value="@TDindicator ABAD" placeholder="@TDindicator ABAD">
-                <small>默认：<strong>@TDindicator ABAD</strong>（推荐保持默认）</small>
-            </div>
-
             <div class="form-actions">
                 <button type="button" onclick="runManualTest()" class="btn btn-primary" id="testBtn">
                     🚀 开始测试
@@ -435,6 +429,18 @@
 </style>
 
 <script>
+// 文字替换：将TSI相关术语替换为WAVE
+function sanitizeLabel(text) {
+    if (!text) return text;
+    return text
+        .replace(/TSIHA/g, 'WAVEHA')
+        .replace(/TSIMASTATUS/g, 'WAVEMASTATUS')
+        .replace(/TSI阈值/g, 'WAVE阈值')
+        .replace(/TSI=/g, 'WAVE=')
+        .replace(/TSI\s*</g, 'WAVE <')
+        .replace(/TSI\s*>/g, 'WAVE >');
+}
+
 // 切换测试模式
 function toggleTestMode() {
     const mode = document.querySelector('input[name="testMode"]:checked').value;
@@ -454,8 +460,10 @@ async function runManualTest() {
     const ticker = document.getElementById('ticker').value.trim();
     const action = document.getElementById('action').value;
     const referencePrice = parseFloat(document.getElementById('referencePrice').value);
-    const indicatorFilter = document.getElementById('indicatorFilter').value.trim();
     const mode = document.querySelector('input[name="testMode"]:checked').value;
+    
+    // 指标过滤器固定为 @TDindicator ABAD
+    const indicatorFilter = "@TDindicator ABAD";
     
     if (!ticker || !referencePrice) {
         alert('请填写所有必填字段');
@@ -600,7 +608,7 @@ function displaySingleTimeframeResult(data) {
                 </div>
                 <div class="result-item">
                     <div class="result-label">原因:</div>
-                    <div class="result-value">${data.abc_rating.reason || '-'}</div>
+                    <div class="result-value">${sanitizeLabel(data.abc_rating.reason) || '-'}</div>
                 </div>
             </div>
         `;
@@ -768,7 +776,7 @@ function displayMultiTimeframeResults(data) {
                         <div style="margin-bottom: 15px;">
                             <h5>⭐ ABC评级</h5>
                             <p><strong>评级:</strong> <span class="rating-${tf.abc_rating.grade}">${tf.abc_rating.grade}</span></p>
-                            <p><strong>原因:</strong> ${tf.abc_rating.reason}</p>
+                            <p><strong>原因:</strong> ${sanitizeLabel(tf.abc_rating.reason)}</p>
                         </div>
                     `;
                 }
