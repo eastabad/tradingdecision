@@ -24,12 +24,18 @@ from psycopg2.extras import Json, RealDictCursor
 
 from signal_processor import SignalProcessor
 from signal_pre_filter import pre_filter_signal, PreFilterDecision
+from apscheduler.schedulers.asyncio import AsyncIOScheduler
+from apscheduler.triggers.cron import CronTrigger
 
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+# 创建异步调度器（用于定时任务）
+scheduler = AsyncIOScheduler(timezone='America/New_York')
+logger.info("✅ APScheduler initialized with timezone: America/New_York")
 
 app = FastAPI(title="Webhook Signal Filter", version="1.0.0")
 
@@ -48,6 +54,39 @@ WEBHOOK_SECRET = os.getenv('WEBHOOK_SECRET', 'your-secret-key')
 MAX_CONCURRENT_WORKERS = int(os.getenv('MAX_CONCURRENT_WORKERS', '3'))
 signal_queue = asyncio.Queue(maxsize=100)  # 最多缓存100个待处理信号
 logger.info(f"✅ 异步队列初始化: 最大worker数 = {MAX_CONCURRENT_WORKERS}, 队列容量 = 100")
+
+
+# ========== Screener定时任务 ==========
+async def scheduled_screener_job():
+    """
+    定时运行Screener数据收集任务
+    在纽约时间 9:00 和 13:00 自动运行
+    """
+    try:
+        logger.info("=" * 70)
+        logger.info("⏰ Scheduled Screener Job Started")
+        logger.info("=" * 70)
+        
+        # 动态导入避免启动时依赖
+        from screener_batch_runner import ScreenerBatchRunner
+        
+        # 运行所有启用的screeners
+        runner = ScreenerBatchRunner(config_path='screener_config.json')
+        results = await runner.run_all_enabled(send_discord=True)
+        
+        # 统计结果
+        successful = sum(1 for r in results if r['success'])
+        failed = len(results) - successful
+        
+        logger.info("=" * 70)
+        logger.info(f"✅ Scheduled Screener Job Completed")
+        logger.info(f"   Total: {len(results)} screeners")
+        logger.info(f"   ✅ Successful: {successful}")
+        logger.info(f"   ❌ Failed: {failed}")
+        logger.info("=" * 70)
+        
+    except Exception as e:
+        logger.error(f"❌ Scheduled screener job failed: {e}", exc_info=True)
 
 
 def get_db_connection():
@@ -1252,6 +1291,42 @@ async def startup_event():
     # 启动预热任务
     logger.info("🔥 启动智能预热任务（交易时段13分钟/次，非交易时段60分钟/次）")
     asyncio.create_task(warmup_data_collection())
+    
+    # 配置Screener定时任务
+    logger.info("⏰ 配置Screener定时任务...")
+    
+    # 在纽约时间 9:00 运行
+    scheduler.add_job(
+        scheduled_screener_job,
+        trigger=CronTrigger(hour=9, minute=0, timezone='America/New_York'),
+        id='screener_morning',
+        name='Screener Morning Scan (9:00 AM NY)',
+        replace_existing=True
+    )
+    logger.info("   ✅ 已配置: 每天 9:00 AM (纽约时间)")
+    
+    # 在纽约时间 13:00 运行
+    scheduler.add_job(
+        scheduled_screener_job,
+        trigger=CronTrigger(hour=13, minute=0, timezone='America/New_York'),
+        id='screener_afternoon',
+        name='Screener Afternoon Scan (1:00 PM NY)',
+        replace_existing=True
+    )
+    logger.info("   ✅ 已配置: 每天 1:00 PM (纽约时间)")
+    
+    # 启动调度器
+    scheduler.start()
+    logger.info("✅ APScheduler已启动，定时任务已激活")
+    logger.info("=" * 80)
+
+
+@app.on_event("shutdown")
+async def shutdown_event():
+    """应用关闭时执行"""
+    logger.info("🛑 Shutting down Screener scheduler...")
+    scheduler.shutdown(wait=False)
+    logger.info("✅ Scheduler stopped")
 
 
 if __name__ == "__main__":
