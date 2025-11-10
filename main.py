@@ -1047,6 +1047,7 @@ async def manual_test_api(request: Request):
         # 提取结果
         htf_decision = htf_result['decision']
         htf_reason = htf_result['reason']
+        htf_matched_rule = htf_result.get('matched_rule')  # 匹配的规则名称
         
         # 简单的HTF方向判断逻辑
         htf_direction = 'unknown'
@@ -1067,6 +1068,7 @@ async def manual_test_api(request: Request):
         result_data['htf_filter'] = {
             'decision': htf_decision,
             'reason': htf_reason,
+            'matched_rule': htf_matched_rule,  # 匹配的规则名称
             'htf_timeframe': higher_timeframe,
             'htf_direction': htf_analysis.get('htf_direction', 'unknown'),
             'signal_direction': action,
@@ -1303,6 +1305,7 @@ async def multi_timeframe_test_api(request: Request):
                     result['htf_filter'] = {
                         'decision': htf_result['decision'],
                         'reason': htf_result['reason'],
+                        'matched_rule': htf_result.get('matched_rule'),  # 匹配的规则名称
                         'htf_timeframe_name': f"{htf_tf}分钟" if htf_tf != 'D' else '日线'
                     }
                     

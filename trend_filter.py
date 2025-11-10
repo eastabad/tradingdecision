@@ -39,7 +39,7 @@ class TrendFilter:
     
     def __init__(self):
         """初始化过滤器"""
-        pass
+        self._last_matched_rule = None  # 存储最后匹配的规则名称
     
     def analyze_higher_timeframe(self, indicator_data: Dict) -> Dict:
         """
@@ -171,14 +171,18 @@ class TrendFilter:
                     decision = FilterDecision.STRONG_PASS if pass_level == 'strong_pass' else FilterDecision.PASS
                     reason = f"匹配规则「{rule_name}」(级别:{pass_level}, {len(conditions)}个条件)"
                     logger.info(f"✅ {reason}")
+                    # 存储匹配的规则名称到实例变量
+                    self._last_matched_rule = rule_name
                     return decision, reason
             
             # 没有任何规则匹配
+            self._last_matched_rule = None
             return FilterDecision.REJECT, f"未匹配任何 {direction_mapping} 规则 (共{len(direction_rules)}个规则)"
             
         except Exception as e:
             logger.error(f"❌ 规则匹配失败: {e}")
             # 发生错误时，回退到旧逻辑
+            self._last_matched_rule = None
             return self._fallback_decision(signal_direction, htf_analysis, min_confidence)
     
     def _get_direction_mapping(self, signal_direction: str) -> Optional[str]:
@@ -273,9 +277,13 @@ def filter_signal(signal_direction: str, indicator_data: Dict) -> Dict:
     # 做出决策（传递indicator_data用于规则匹配）
     decision, reason = filter.make_decision(signal_direction, analysis, indicator_data)
     
+    # 获取最后匹配的规则名称（从实例变量）
+    matched_rule = getattr(filter, '_last_matched_rule', None)
+    
     return {
         'decision': decision.value,
         'reason': reason,
+        'matched_rule': matched_rule,  # 匹配的规则名称
         'analysis': analysis,
         'timestamp': None  # 调用者需要填充时间戳
     }

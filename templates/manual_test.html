@@ -687,6 +687,14 @@ function displaySingleTimeframeResult(data) {
                         </span>
                     </div>
                 </div>
+                ${data.htf_filter.matched_rule ? `
+                <div class="result-item">
+                    <div class="result-label">匹配规则:</div>
+                    <div class="result-value">
+                        <strong style="color: #0056b3;">📋 ${data.htf_filter.matched_rule}</strong>
+                    </div>
+                </div>
+                ` : ''}
                 <div class="result-item">
                     <div class="result-label">原因:</div>
                     <div class="result-value">${data.htf_filter.reason || '-'}</div>
@@ -865,6 +873,7 @@ function displayMultiTimeframeResults(data) {
                         <div>
                             <h5>🔍 HTF验证</h5>
                             <p><strong>决策:</strong> ${tf.htf_filter.decision}</p>
+                            ${tf.htf_filter.matched_rule ? `<p><strong>匹配规则:</strong> <span style="color: #0056b3;">📋 ${tf.htf_filter.matched_rule}</span></p>` : ''}
                             <p><strong>原因:</strong> ${tf.htf_filter.reason}</p>
                         </div>
                     `;
