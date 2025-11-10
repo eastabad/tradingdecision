@@ -1,0 +1,169 @@
+2025-11-10 01:17:09.63
+d9b9bc8a
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-10 01:17:09.72
+d9b9bc8a
+User
+[REQUEST] 📊 采集请求: NASDAQ:AAPL 15分钟
+2025-11-10 01:17:09.72
+d9b9bc8a
+User
+[INFO] 🚀 为当前Chart创建独立的indicator instance
+2025-11-10 01:17:09.72
+d9b9bc8a
+User
+[INFO] 使用指标: @TDindicator ABAD
+2025-11-10 01:17:09.82
+d9b9bc8a
+User
+[INFO] 市场 "Apple Inc." 加载成功
+2025-11-10 01:17:11.01
+d9b9bc8a
+User
+[INFO] ✅ 独立indicator instance创建成功
+2025-11-10 01:17:11.01
+d9b9bc8a
+User
+[INFO] 等待符号加载完成...
+2025-11-10 01:17:11.01
+d9b9bc8a
+User
+[INFO] ✅ 符号已加载，开始创建Study
+2025-11-10 01:17:12.00
+d9b9bc8a
+User
+[DEBUG] study.onUpdate() 触发 (第1次, 2.29秒后)
+2025-11-10 01:17:12.00
+d9b9bc8a
+User
+[INFO] ✅ 采集成功: 41 个指标
+2025-11-10 01:17:12.00
+d9b9bc8a
+User
+[INFO] 指标 "@TDindicator ABAD" 已就绪
+2025-11-10 01:17:12.02
+d9b9bc8a
+User
+[INFO] 数据已收集，提前结束等待
+2025-11-10 01:17:12.02
+d9b9bc8a
+User
+[INFO] 🗑️ Chart实例已删除
+2025-11-10 01:17:12.02
+d9b9bc8a
+User
+[INFO] ✅ Chart采集完成（活跃Charts: 0）
+2025-11-10 01:17:12.03
+d9b9bc8a
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-10 01:17:12.03
+d9b9bc8a
+User
+INFO:signal_processor:✅ 微服务采集成功: 41 个指标
+2025-11-10 01:17:12.03
+d9b9bc8a
+User
+INFO:signal_processor:📊 关键指标: TSI=-0.82, Wavematrixtrend=-2
+2025-11-10 01:17:12.03
+d9b9bc8a
+User
+INFO:signal_processor:✅ 微服务采集成功，返回数据
+2025-11-10 01:17:12.03
+d9b9bc8a
+User
+INFO:main:✅ [预热] 预热成功，采集到 41 个指标
+2025-11-10 01:17:31.02
+d9b9bc8a
+User
+[INFO] 数据收集完成（用时20秒）
+2025-11-10 02:17:12.04
+d9b9bc8a
+User
+INFO:main:🔥 [预热] 非交易时段，下次预热间隔: 60分钟
+2025-11-10 02:17:12.04
+d9b9bc8a
+User
+INFO:main:🔥 [预热] 开始预热采集 (AAPL 15分钟) - 纽约时间 2025-11-10 02:17:12 EST
+2025-11-10 02:17:12.04
+d9b9bc8a
+User
+INFO:signal_processor:✅ 信号处理器初始化（使用全局URL池单例）
+2025-11-10 02:17:12.04
+d9b9bc8a
+User
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+2025-11-10 02:17:12.04
+d9b9bc8a
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [1]: https://www.tradingview.com/chart/TGjcIVxo/... (使用次数: 26)
+2025-11-10 02:17:12.04
+d9b9bc8a
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:AAPL 15
+2025-11-10 02:17:12.04
+d9b9bc8a
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-10 02:17:12.13
+d9b9bc8a
+User
+[REQUEST] 📊 采集请求: NASDAQ:AAPL 15分钟
+2025-11-10 02:17:12.13
+d9b9bc8a
+User
+[INFO] 🚀 为当前Chart创建独立的indicator instance
+2025-11-10 02:17:12.13
+d9b9bc8a
+User
+[INFO] 使用指标: @TDindicator ABAD
+2025-11-10 02:17:12.23
+d9b9bc8a
+User
+[INFO] 市场 "Apple Inc." 加载成功
+2025-11-10 02:17:13.93
+d9b9bc8a
+User
+[INFO] 等待符号加载完成...
+2025-11-10 02:17:13.93
+d9b9bc8a
+User
+[INFO] ✅ 符号已加载，开始创建Study
+2025-11-10 02:17:14.07
+d9b9bc8a
+User
+The maximum number of studies per chart has been reached for current subscription dal-charts-free-3-tvbs-hj3yv-2@dal-charts-free-3-tvbs-hj3yv-2
+2025-11-10 02:17:33.93
+d9b9bc8a
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+
+2025-11-10 02:17:33.93
+d9b9bc8a
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-10 02:17:33.93
+d9b9bc8a
+User
+[WARN] study.periods长度: 0
+2025-11-10 02:17:33.93
+d9b9bc8a
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-10 02:17:33.94
+d9b9bc8a
+User
+[INFO] 🗑️ Chart实例已删除
+2025-11-10 02:17:33.94
+d9b9bc8a
+User
+[INFO] ✅ Chart采集完成（活跃Charts: 0）
+2025-11-10 02:17:33.94
+d9b9bc8a
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-10 02:17:33.94
+d9b9bc8a
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
