@@ -508,11 +508,7 @@ def send_screener_notification(webhook_url, image_path, top10_symbols, total_sto
         
         description_parts.extend([
             '⚠️ **免责声明**',
-            '本列表为SP500&NQ100中初选，自行通过TDbot指标确认趋势，寻找最佳入场点，切勿依据此列表盲目入场。\n',
-            '💡 **使用指南**',
-            '使用TD AIassistant的chart-request功能查看各种级别的趋势和OB&mongeyflow状态。\n',
-            '📝 **命令格式示例**',
-            '`CT NVDA,1h;OB NVDA,15m`'
+            '本列表为SP500&NQ100中初选，\n自行通过TDbot指标确认趋势，\n寻找最佳入场点，切勿依据此列表盲目入场。\n'
         ])
         
         # 创建embed（不包含thumbnail，去掉右上角头像）
