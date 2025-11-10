@@ -454,8 +454,8 @@ async function runManualTest() {
     const ticker = document.getElementById('ticker').value.trim();
     const action = document.getElementById('action').value;
     const referencePrice = parseFloat(document.getElementById('referencePrice').value);
-    const timeframe = document.getElementById('timeframe').value;
     const indicatorFilter = document.getElementById('indicatorFilter').value.trim();
+    const mode = document.querySelector('input[name="testMode"]:checked').value;
     
     if (!ticker || !referencePrice) {
         alert('请填写所有必填字段');
@@ -468,33 +468,44 @@ async function runManualTest() {
     testBtn.disabled = true;
     testBtn.textContent = '⏳ 测试中...';
     
+    const isMultiMode = mode === 'multi';
+    
     resultContainer.innerHTML = `
         <div class="loading-spinner">
             <div class="spinner"></div>
             <p>正在模拟信号处理流程...</p>
-            <small style="color: #666;">这可能需要20-40秒</small>
+            <small style="color: #666;">${isMultiMode ? '多级别分析需要25-35秒' : '单级别分析需要20-25秒'}</small>
         </div>
     `;
     
     try {
-        const response = await fetch('/api/manual-test', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                ticker,
-                action,
-                reference_price: referencePrice,
-                timeframe,
-                indicator_filter: indicatorFilter
-            })
-        });
+        let response, payload;
+        
+        if (isMultiMode) {
+            payload = { ticker, action, reference_price: referencePrice, indicator_filter: indicatorFilter };
+            response = await fetch('/api/multi-timeframe-test', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        } else {
+            const timeframe = document.getElementById('timeframe').value;
+            payload = { ticker, action, reference_price: referencePrice, timeframe, indicator_filter: indicatorFilter };
+            response = await fetch('/api/manual-test', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        }
         
         const result = await response.json();
         
         if (result.success) {
-            displayResults(result.data);
+            if (isMultiMode) {
+                displayMultiTimeframeResults(result.data);
+            } else {
+                displaySingleTimeframeResult(result.data);
+            }
         } else {
             resultContainer.innerHTML = `
                 <div class="error-message">
@@ -516,7 +527,7 @@ async function runManualTest() {
     }
 }
 
-function displayResults(data) {
+function displaySingleTimeframeResult(data) {
     const container = document.getElementById('resultContainer');
     
     let html = '';
@@ -660,6 +671,145 @@ function displayResults(data) {
     `;
     
     container.innerHTML = html;
+}
+
+function displayMultiTimeframeResults(data) {
+    const container = document.getElementById('resultContainer');
+    
+    let html = '';
+    
+    html += `
+        <div class="info-box">
+            <strong>📊 多级别综合分析:</strong> ${data.symbol} | 
+            <strong>方向:</strong> ${data.action.toUpperCase()} | 
+            <strong>价格:</strong> $${data.reference_price}
+        </div>
+    `;
+    
+    if (data.summary) {
+        html += `
+            <div class="result-section">
+                <h4>📈 汇总统计</h4>
+                <div class="rating-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="rating-item">
+                        <div class="rating-letter" style="color: #28a745;">${data.summary.strongpass_count || 0}</div>
+                        <div>强力通过</div>
+                    </div>
+                    <div class="rating-item">
+                        <div class="rating-letter" style="color: #ffc107;">${data.summary.pass_count || 0}</div>
+                        <div>通过</div>
+                    </div>
+                    <div class="rating-item">
+                        <div class="rating-letter" style="color: #dc3545;">${data.summary.reject_count || 0}</div>
+                        <div>拒绝</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    html += `
+        <div class="result-section">
+            <h4>📊 各级别汇总表格</h4>
+            <table class="multi-summary-table">
+                <thead>
+                    <tr>
+                        <th>级别</th>
+                        <th>ABC评级</th>
+                        <th>HTF决策</th>
+                        <th>最终结论</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+    
+    if (data.timeframe_results) {
+        data.timeframe_results.forEach((tf, idx) => {
+            const decisionClass = tf.final_decision === 'STRONGPASS' ? 'decision-strongpass' :
+                                 tf.final_decision === 'PASS' ? 'decision-pass' : 'decision-reject';
+            const abcGrade = tf.abc_rating ? tf.abc_rating.grade : 'ERROR';
+            const htfDecision = tf.htf_filter ? tf.htf_filter.decision : 'N/A';
+            
+            html += `
+                <tr onclick="toggleAccordion(${idx})">
+                    <td><strong>${tf.timeframe_name}</strong></td>
+                    <td><span class="rating-${abcGrade}">${abcGrade}</span></td>
+                    <td>${htfDecision}</td>
+                    <td><span class="decision-badge ${decisionClass}">${tf.final_decision}</span></td>
+                </tr>
+            `;
+        });
+    }
+    
+    html += `
+                </tbody>
+            </table>
+        </div>
+    `;
+    
+    html += `<div style="margin-top: 20px;"><h4>📋 详细信息（点击查看）</h4>`;
+    
+    if (data.timeframe_results) {
+        data.timeframe_results.forEach((tf, idx) => {
+            html += `
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(${idx})">
+                        <span><strong>${tf.timeframe_name}</strong> - ${tf.final_decision}</span>
+                        <span id="accordion-icon-${idx}">▼</span>
+                    </div>
+                    <div class="accordion-content" id="accordion-${idx}">
+            `;
+            
+            if (tf.error) {
+                html += `<div class="error-message">${tf.error}</div>`;
+            } else {
+                if (tf.abc_rating) {
+                    html += `
+                        <div style="margin-bottom: 15px;">
+                            <h5>⭐ ABC评级</h5>
+                            <p><strong>评级:</strong> <span class="rating-${tf.abc_rating.grade}">${tf.abc_rating.grade}</span></p>
+                            <p><strong>原因:</strong> ${tf.abc_rating.reason}</p>
+                        </div>
+                    `;
+                }
+                
+                if (tf.htf_filter && tf.timeframe_name !== '日线') {
+                    html += `
+                        <div>
+                            <h5>🔍 HTF验证</h5>
+                            <p><strong>决策:</strong> ${tf.htf_filter.decision}</p>
+                            <p><strong>原因:</strong> ${tf.htf_filter.reason}</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            html += `
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    html += `</div>`;
+    
+    container.innerHTML = html;
+}
+
+function toggleAccordion(index) {
+    const content = document.getElementById(`accordion-${index}`);
+    const icon = document.getElementById(`accordion-icon-${index}`);
+    const header = content.previousElementSibling;
+    
+    if (content.classList.contains('show')) {
+        content.classList.remove('show');
+        icon.textContent = '▼';
+        header.classList.remove('active');
+    } else {
+        content.classList.add('show');
+        icon.textContent = '▲';
+        header.classList.add('active');
+    }
 }
 
 function clearManualResults() {
