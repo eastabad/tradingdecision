@@ -12,6 +12,7 @@ from datetime import datetime
 import os
 from screener_scraper import ScreenerScraper
 from screener_manager import ScreenerManager
+from discord_screener_notifier import send_screener_notification
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -198,10 +199,18 @@ class ScreenerBatchRunner:
             # 如果启用Discord通知且有图片，发送通知
             if send_discord and result['success'] and result.get('image_path'):
                 try:
-                    # TODO: 实现Discord通知功能
-                    # 可以使用discord_screener_notifier.py中的函数
-                    logger.info(f"📤 Discord notification ready for '{result['name']}' (image: {result['image_path']})")
-                    logger.info(f"   Top 10: {result['top10']}")
+                    webhook_url = os.getenv('DISCORD_WEBHOOK_URL')
+                    if webhook_url:
+                        send_screener_notification(
+                            webhook_url=webhook_url,
+                            image_path=result['image_path'],
+                            top10_symbols=result['top10'],
+                            total_stocks=result['stocks_count'],
+                            source=result['source']
+                        )
+                        logger.info(f"📤 Discord notification sent for '{result['name']}'")
+                    else:
+                        logger.warning("⚠️ DISCORD_WEBHOOK_URL not configured, skipping notification")
                 except Exception as e:
                     logger.error(f"Failed to send Discord notification: {e}")
         
@@ -247,9 +256,18 @@ class ScreenerBatchRunner:
         # 发送Discord通知
         if send_discord and result['success'] and result.get('image_path'):
             try:
-                # TODO: 实现Discord通知功能
-                logger.info(f"📤 Discord notification ready (image: {result['image_path']})")
-                logger.info(f"   Top 10: {result['top10']}")
+                webhook_url = os.getenv('DISCORD_WEBHOOK_URL')
+                if webhook_url:
+                    send_screener_notification(
+                        webhook_url=webhook_url,
+                        image_path=result['image_path'],
+                        top10_symbols=result['top10'],
+                        total_stocks=result['stocks_count'],
+                        source=result['source']
+                    )
+                    logger.info(f"📤 Discord notification sent")
+                else:
+                    logger.warning("⚠️ DISCORD_WEBHOOK_URL not configured, skipping notification")
             except Exception as e:
                 logger.error(f"Failed to send Discord notification: {e}")
         

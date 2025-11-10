@@ -2,7 +2,7 @@
   "screeners": [
     {
       "name": "main_long",
-      "url": "https://www.tradingview.com/screener/",
+      "url": "https://www.tradingview.com/screener/4smfwlNI/",
       "source": "main",
       "direction": "long",
       "enabled": true,
@@ -10,10 +10,10 @@
     },
     {
       "name": "short_stocks",
-      "url": "https://www.tradingview.com/screener/",
+      "url": "https://www.tradingview.com/screener/PZpOMeUm/",
       "source": "short",
       "direction": "short",
-      "enabled": false,
+      "enabled": true,
       "description": "做空筛选器（需配置不同的screener URL）"
     },
     {
