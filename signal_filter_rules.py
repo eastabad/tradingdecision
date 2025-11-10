@@ -267,7 +267,8 @@ def evaluate_condition(condition: Dict, indicator_data: Dict) -> bool:
     """
     field = condition.get('field')
     operator = condition.get('operator')
-    threshold_str = condition.get('value', '').strip()
+    value = condition.get('value', '')
+    threshold_str = str(value).strip() if value is not None else ''
     
     if not field or not operator or not threshold_str:
         return False
