@@ -196,23 +196,36 @@ class ScreenerBatchRunner:
             result = await self.run_single_screener(screener_config)
             results.append(result)
             
-            # 如果启用Discord通知且有图片，发送通知
+            # 如果启用Discord通知且有图片，发送到两个专用频道
             if send_discord and result['success'] and result.get('image_path'):
-                try:
-                    webhook_url = os.getenv('DISCORD_WEBHOOK_URL')
-                    if webhook_url:
-                        send_screener_notification(
-                            webhook_url=webhook_url,
-                            image_path=result['image_path'],
-                            top10_symbols=result['top10'],
-                            total_stocks=result['stocks_count'],
-                            source=result['source']
-                        )
-                        logger.info(f"📤 Discord notification sent for '{result['name']}'")
-                    else:
-                        logger.warning("⚠️ DISCORD_WEBHOOK_URL not configured, skipping notification")
-                except Exception as e:
-                    logger.error(f"Failed to send Discord notification: {e}")
+                webhooks = [
+                    ('DISCORD_SCREENER_LONG_WEBHOOK', 'Screener频道1'),
+                    ('DISCORD_SCREENER_SHORT_WEBHOOK', 'Screener频道2')
+                ]
+                
+                sent_count = 0
+                for webhook_key, channel_name in webhooks:
+                    try:
+                        webhook_url = os.getenv(webhook_key)
+                        if webhook_url:
+                            send_screener_notification(
+                                webhook_url=webhook_url,
+                                image_path=result['image_path'],
+                                top10_symbols=result['top10'],
+                                total_stocks=result['stocks_count'],
+                                source=result['source']
+                            )
+                            sent_count += 1
+                            logger.info(f"📤 Sent to {channel_name} for '{result['name']}'")
+                        else:
+                            logger.warning(f"⚠️ {webhook_key} not configured")
+                    except Exception as e:
+                        logger.error(f"Failed to send to {channel_name}: {e}")
+                
+                if sent_count > 0:
+                    logger.info(f"✅ Discord notifications sent to {sent_count}/2 channels")
+                else:
+                    logger.warning("⚠️ No screener webhooks configured")
         
         # 总结
         elapsed = (datetime.now() - start_time).total_seconds()
@@ -253,23 +266,36 @@ class ScreenerBatchRunner:
         
         result = await self.run_single_screener(screener_config)
         
-        # 发送Discord通知
+        # 发送Discord通知到两个专用频道
         if send_discord and result['success'] and result.get('image_path'):
-            try:
-                webhook_url = os.getenv('DISCORD_WEBHOOK_URL')
-                if webhook_url:
-                    send_screener_notification(
-                        webhook_url=webhook_url,
-                        image_path=result['image_path'],
-                        top10_symbols=result['top10'],
-                        total_stocks=result['stocks_count'],
-                        source=result['source']
-                    )
-                    logger.info(f"📤 Discord notification sent")
-                else:
-                    logger.warning("⚠️ DISCORD_WEBHOOK_URL not configured, skipping notification")
-            except Exception as e:
-                logger.error(f"Failed to send Discord notification: {e}")
+            webhooks = [
+                ('DISCORD_SCREENER_LONG_WEBHOOK', 'Screener频道1'),
+                ('DISCORD_SCREENER_SHORT_WEBHOOK', 'Screener频道2')
+            ]
+            
+            sent_count = 0
+            for webhook_key, channel_name in webhooks:
+                try:
+                    webhook_url = os.getenv(webhook_key)
+                    if webhook_url:
+                        send_screener_notification(
+                            webhook_url=webhook_url,
+                            image_path=result['image_path'],
+                            top10_symbols=result['top10'],
+                            total_stocks=result['stocks_count'],
+                            source=result['source']
+                        )
+                        sent_count += 1
+                        logger.info(f"📤 Sent to {channel_name}")
+                    else:
+                        logger.warning(f"⚠️ {webhook_key} not configured")
+                except Exception as e:
+                    logger.error(f"Failed to send to {channel_name}: {e}")
+            
+            if sent_count > 0:
+                logger.info(f"✅ Discord notifications sent to {sent_count}/2 channels")
+            else:
+                logger.warning("⚠️ No screener webhooks configured")
         
         return result
 
