@@ -12,6 +12,22 @@
     <div class="test-panel left-panel">
         <h3>📝 信号参数</h3>
         <form id="manualTestForm" onsubmit="return false;">
+            <!-- 模式选择 -->
+            <div class="form-group">
+                <label>🎛️ 分析模式</label>
+                <div class="mode-selector">
+                    <label class="radio-option">
+                        <input type="radio" name="testMode" value="single" checked onchange="toggleTestMode()">
+                        <span>单级别分析</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="testMode" value="multi" onchange="toggleTestMode()">
+                        <span>多级别综合分析</span>
+                    </label>
+                </div>
+                <small id="modeHelp">测试单个时间框架的信号质量</small>
+            </div>
+
             <div class="form-group">
                 <label for="ticker">📈 股票代码</label>
                 <input type="text" id="ticker" name="ticker" placeholder="例如: AAPL, UNH, TSLA" required>
@@ -32,9 +48,10 @@
                 <small>当前交易价格，用于计算涨跌幅</small>
             </div>
 
-            <div class="form-group">
+            <!-- 单级别模式的时间框架选择 -->
+            <div class="form-group" id="timeframeGroup">
                 <label for="timeframe">⏰ 时间框架</label>
-                <select id="timeframe" name="timeframe" required>
+                <select id="timeframe" name="timeframe">
                     <option value="1">1 分钟</option>
                     <option value="5">5 分钟</option>
                     <option value="15" selected>15 分钟</option>
@@ -289,6 +306,119 @@
 .rating-B { color: #ffc107; }
 .rating-C { color: #dc3545; }
 
+/* 模式选择器样式 */
+.mode-selector {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.radio-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.radio-option:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+.radio-option input[type="radio"] {
+    width: auto;
+    margin: 0;
+}
+
+.radio-option input[type="radio"]:checked + span {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.radio-option input[type="radio"]:checked {
+    accent-color: #667eea;
+}
+
+.radio-option:has(input:checked) {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+/* 多级别结果表格 */
+.multi-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.multi-summary-table th,
+.multi-summary-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.multi-summary-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+}
+
+.multi-summary-table tr:hover {
+    background: #f8f9ff;
+}
+
+.multi-summary-table tr:last-child td {
+    border-bottom: none;
+}
+
+.accordion-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    padding: 15px;
+    background: #f8f9fa;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.accordion-header:hover {
+    background: #e9ecef;
+}
+
+.accordion-header.active {
+    background: #667eea;
+    color: white;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.accordion-content.show {
+    max-height: 1000px;
+    padding: 15px;
+}
+
 @media (max-width: 1024px) {
     .manual-test-container {
         grid-template-columns: 1fr;
@@ -297,10 +427,29 @@
     .left-panel {
         position: static;
     }
+    
+    .mode-selector {
+        flex-direction: column;
+    }
 }
 </style>
 
 <script>
+// 切换测试模式
+function toggleTestMode() {
+    const mode = document.querySelector('input[name="testMode"]:checked').value;
+    const timeframeGroup = document.getElementById('timeframeGroup');
+    const modeHelp = document.getElementById('modeHelp');
+    
+    if (mode === 'multi') {
+        timeframeGroup.style.display = 'none';
+        modeHelp.textContent = '一次性测试5个级别（5min, 15min, 1h, 4h, D），综合评估信号质量';
+    } else {
+        timeframeGroup.style.display = 'block';
+        modeHelp.textContent = '测试单个时间框架的信号质量';
+    }
+}
+
 async function runManualTest() {
     const ticker = document.getElementById('ticker').value.trim();
     const action = document.getElementById('action').value;
