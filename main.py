@@ -1102,6 +1102,251 @@ async def manual_test_api(request: Request):
         })
 
 
+@app.post("/api/multi-timeframe-test")
+async def multi_timeframe_test_api(request: Request):
+    """
+    多级别综合分析API
+    一次性采集5个时间框架(5min,15min,1h,4h,D)的数据
+    每个级别进行ABC自我评级
+    除日线外，其余4个级别进行HTF验证
+    """
+    import time
+    
+    try:
+        payload = await request.json()
+        ticker = payload.get('ticker', '').strip().upper()
+        action = payload.get('action', 'long').lower()
+        reference_price = payload.get('reference_price', 0)
+        
+        if not ticker or not reference_price:
+            return JSONResponse({
+                "success": False,
+                "error": "股票代码和参考价格不能为空"
+            })
+        
+        logger.info("=" * 80)
+        logger.info(f"🎯 多级别分析: {ticker} {action} @ ${reference_price}")
+        logger.info("=" * 80)
+        
+        # 定义5个时间框架及其HTF对应关系
+        timeframes = [
+            {'current': '5', 'htf': '15', 'name': '5分钟'},
+            {'current': '15', 'htf': '60', 'name': '15分钟'},
+            {'current': '60', 'htf': '240', 'name': '1小时'},
+            {'current': '240', 'htf': 'D', 'name': '4小时'},
+            {'current': 'D', 'htf': None, 'name': '日线'}
+        ]
+        
+        processor = SignalProcessor()
+        
+        # 获取完整symbol
+        pool_exchange = processor._get_exchange_from_pool(ticker)
+        if ':' in ticker:
+            full_symbol = ticker
+        elif pool_exchange:
+            full_symbol = f"{pool_exchange}:{ticker}"
+        else:
+            full_symbol = f"NASDAQ:{ticker}"
+        
+        logger.info(f"📊 使用symbol: {full_symbol}")
+        
+        # 步骤1：并发采集所有需要的时间框架数据
+        logger.info("=" * 80)
+        logger.info("🚀 步骤1/3: 并发采集5个级别 + 4个HTF数据（共9个时间框架）")
+        logger.info("=" * 80)
+        
+        collection_start = time.time()
+        
+        # 创建所有采集任务
+        tasks = []
+        task_mapping = {}  # 用于映射任务到时间框架
+        
+        for tf_config in timeframes:
+            current_tf = tf_config['current']
+            htf_tf = tf_config['htf']
+            
+            # 当前级别数据
+            task = asyncio.create_task(
+                processor._collect_htf_data(full_symbol, current_tf),
+                name=f"current_{current_tf}"
+            )
+            tasks.append(task)
+            task_mapping[len(tasks) - 1] = ('current', current_tf)
+            
+            # HTF数据（除了日线）
+            if htf_tf:
+                task = asyncio.create_task(
+                    processor._collect_htf_data(full_symbol, htf_tf),
+                    name=f"htf_{htf_tf}"
+                )
+                tasks.append(task)
+                task_mapping[len(tasks) - 1] = ('htf', htf_tf)
+        
+        logger.info(f"📊 启动 {len(tasks)} 个并发采集任务...")
+        logger.info("⏱️ 预计耗时: 20-25秒（并发模式）")
+        
+        # 等待所有任务完成
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+        
+        collection_time = round(time.time() - collection_start, 2)
+        logger.info(f"✅ 数据采集完成，耗时: {collection_time}秒")
+        
+        # 整理采集结果
+        data_cache = {}
+        for idx, result in enumerate(results):
+            data_type, tf = task_mapping[idx]
+            key = f"{data_type}_{tf}"
+            
+            if isinstance(result, Exception):
+                logger.error(f"❌ {key} 采集失败: {result}")
+                data_cache[key] = None
+            else:
+                data_cache[key] = result
+                indicator_count = len(result) if result else 0
+                logger.info(f"   ✅ {key}: {indicator_count}个指标")
+        
+        # 步骤2：对每个级别进行ABC评分和HTF验证
+        logger.info("=" * 80)
+        logger.info("⭐ 步骤2/3: 各级别ABC评分 + HTF验证")
+        logger.info("=" * 80)
+        
+        analysis_results = []
+        intelligent_filter = processor.intelligent_filter
+        
+        for tf_config in timeframes:
+            current_tf = tf_config['current']
+            htf_tf = tf_config['htf']
+            tf_name = tf_config['name']
+            
+            logger.info(f"\n📊 分析 {tf_name} 级别...")
+            
+            result = {
+                'timeframe': current_tf,
+                'timeframe_name': tf_name,
+                'htf_timeframe': htf_tf,
+                'abc_rating': None,
+                'htf_filter': None,
+                'final_decision': 'ERROR',
+                'error': None
+            }
+            
+            # 获取当前级别数据
+            current_data = data_cache.get(f"current_{current_tf}")
+            
+            if not current_data:
+                result['error'] = f"{tf_name}数据采集失败"
+                result['final_decision'] = 'ERROR'
+                analysis_results.append(result)
+                logger.error(f"   ❌ {result['error']}")
+                continue
+            
+            # ABC评分
+            is_passed, abc_grade, abc_reason = intelligent_filter.filter_signal(
+                direction=action,
+                indicator_data=current_data,
+                reference_price=reference_price
+            )
+            
+            result['abc_rating'] = {
+                'grade': abc_grade,
+                'reason': abc_reason,
+                'indicator_count': len(current_data)
+            }
+            
+            logger.info(f"   ⭐ ABC评级: {abc_grade}")
+            
+            # HTF验证（除了日线）
+            if htf_tf:
+                htf_data = data_cache.get(f"htf_{htf_tf}")
+                
+                if not htf_data:
+                    result['htf_filter'] = {
+                        'decision': 'ERROR',
+                        'reason': f'HTF({htf_tf})数据采集失败'
+                    }
+                    result['final_decision'] = 'REJECT'
+                    logger.error(f"   ❌ HTF数据采集失败")
+                else:
+                    # 使用trend_filter进行HTF验证
+                    from trend_filter import filter_signal as evaluate_htf
+                    htf_result = evaluate_htf(action, htf_data)
+                    
+                    result['htf_filter'] = {
+                        'decision': htf_result['decision'],
+                        'reason': htf_result['reason'],
+                        'htf_timeframe_name': f"{htf_tf}分钟" if htf_tf != 'D' else '日线'
+                    }
+                    
+                    logger.info(f"   🔍 HTF验证: {htf_result['decision']}")
+                    
+                    # 最终决策
+                    if htf_result['decision'] == 'REJECT':
+                        result['final_decision'] = 'REJECT'
+                    elif abc_grade in ['A+', 'A']:
+                        result['final_decision'] = 'STRONGPASS'
+                    else:
+                        result['final_decision'] = 'PASS'
+            else:
+                # 日线没有HTF验证
+                result['htf_filter'] = {
+                    'decision': 'N/A',
+                    'reason': '日线级别无需HTF验证'
+                }
+                
+                if abc_grade in ['A+', 'A']:
+                    result['final_decision'] = 'STRONGPASS'
+                elif abc_grade == 'B':
+                    result['final_decision'] = 'PASS'
+                else:
+                    result['final_decision'] = 'REJECT'
+            
+            analysis_results.append(result)
+            logger.info(f"   ✅ 最终决策: {result['final_decision']}")
+        
+        # 步骤3：汇总统计
+        logger.info("=" * 80)
+        logger.info("📊 步骤3/3: 结果汇总")
+        logger.info("=" * 80)
+        
+        total_time = round(time.time() - collection_start, 2)
+        
+        summary = {
+            'total_timeframes': 5,
+            'strongpass_count': sum(1 for r in analysis_results if r['final_decision'] == 'STRONGPASS'),
+            'pass_count': sum(1 for r in analysis_results if r['final_decision'] == 'PASS'),
+            'reject_count': sum(1 for r in analysis_results if r['final_decision'] == 'REJECT'),
+            'error_count': sum(1 for r in analysis_results if r['final_decision'] == 'ERROR')
+        }
+        
+        logger.info(f"✅ 强力通过: {summary['strongpass_count']}/{summary['total_timeframes']}")
+        logger.info(f"✅ 通过: {summary['pass_count']}/{summary['total_timeframes']}")
+        logger.info(f"❌ 拒绝: {summary['reject_count']}/{summary['total_timeframes']}")
+        logger.info(f"⚠️ 错误: {summary['error_count']}/{summary['total_timeframes']}")
+        logger.info(f"⏱️ 总耗时: {total_time}秒")
+        logger.info("=" * 80)
+        
+        return JSONResponse({
+            "success": True,
+            "data": {
+                'symbol': full_symbol,
+                'ticker': ticker,
+                'action': action,
+                'reference_price': reference_price,
+                'collection_time': collection_time,
+                'total_time': total_time,
+                'summary': summary,
+                'timeframe_results': analysis_results
+            }
+        })
+        
+    except Exception as e:
+        logger.error(f"❌ 多级别测试失败: {e}", exc_info=True)
+        return JSONResponse({
+            "success": False,
+            "error": f"测试失败: {str(e)}"
+        })
+
+
 @app.get("/admin/sync-stock-pool")
 async def sync_stock_pool_admin():
     """
