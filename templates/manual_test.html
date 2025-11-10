@@ -438,7 +438,8 @@ function sanitizeLabel(text) {
         .replace(/TSI阈值/g, 'WAVE阈值')
         .replace(/TSI=/g, 'WAVE=')
         .replace(/TSI\s*</g, 'WAVE <')
-        .replace(/TSI\s*>/g, 'WAVE >');
+        .replace(/TSI\s*>/g, 'WAVE >')
+        .replace(/TSI/g, 'WAVE');  // 通用替换：所有剩余的TSI
 }
 
 // 切换测试模式
