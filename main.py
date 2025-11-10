@@ -1074,16 +1074,35 @@ async def manual_test_api(request: Request):
             'collection_time': collection_time
         }
         
-        # 最终决策
-        if htf_decision == 'REJECT':
-            result_data['final_decision'] = 'REJECT'
-            result_data['will_forward'] = False
-        elif abc_decision == 'STRONGPASS':
-            result_data['final_decision'] = 'STRONGPASS'
-            result_data['will_forward'] = True
+        # 最终决策（与Webhook逻辑保持一致）
+        # 规则：
+        # 1. HTF通过 → 根据ABC等级决定STRONGPASS/PASS
+        # 2. HTF拒绝 + A/A+级 → 仍转发（标记HTF不一致）
+        # 3. HTF拒绝 + B/C级 → 拒绝
+        should_forward = False
+        htf_mismatch = False
+        
+        if htf_decision in ['PASS', 'STRONGPASS']:
+            # HTF通过，正常转发
+            should_forward = True
+            if abc_decision == 'STRONGPASS':
+                result_data['final_decision'] = 'STRONGPASS'
+            else:
+                result_data['final_decision'] = 'PASS'
+        elif abc_grade in ['A', 'A+'] and htf_decision == 'REJECT':
+            # A/A+级信号，即使HTF reject也转发，但标记HTF不一致
+            should_forward = True
+            htf_mismatch = True
+            result_data['final_decision'] = 'PASS_WITH_HTF_MISMATCH'
+            result_data['htf_filter']['htf_mismatch'] = True
+            logger.info(f"⚠️ A/A+级信号HTF方向不一致，但仍转发")
+            logger.info(f"📊 当前级别评级: {abc_grade}, HTF决策: {htf_decision}")
         else:
-            result_data['final_decision'] = 'PASS'
-            result_data['will_forward'] = True
+            # 其他情况拒绝
+            result_data['final_decision'] = 'REJECT'
+            should_forward = False
+        
+        result_data['will_forward'] = should_forward
         
         result_data['total_time'] = round(time.time() - start_time, 2)
         
@@ -1310,10 +1329,11 @@ async def multi_timeframe_test_api(request: Request):
         
         total_time = round(time.time() - collection_start, 2)
         
+        # 统计各类决策（PASS_WITH_HTF_MISMATCH算作pass_count）
         summary = {
             'total_timeframes': 5,
             'strongpass_count': sum(1 for r in analysis_results if r['final_decision'] == 'STRONGPASS'),
-            'pass_count': sum(1 for r in analysis_results if r['final_decision'] == 'PASS'),
+            'pass_count': sum(1 for r in analysis_results if r['final_decision'] in ['PASS', 'PASS_WITH_HTF_MISMATCH']),
             'reject_count': sum(1 for r in analysis_results if r['final_decision'] == 'REJECT'),
             'error_count': sum(1 for r in analysis_results if r['final_decision'] == 'ERROR')
         }

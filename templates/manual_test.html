@@ -696,17 +696,30 @@ function displaySingleTimeframeResult(data) {
     }
     
     // 最终决策
+    const isPass = data.final_decision === 'PASS' || data.final_decision === 'STRONGPASS' || data.final_decision === 'PASS_WITH_HTF_MISMATCH';
+    const htfMismatch = data.final_decision === 'PASS_WITH_HTF_MISMATCH';
+    
     html += `
-        <div class="result-section" style="background: ${data.final_decision === 'PASS' || data.final_decision === 'STRONGPASS' ? '#d4edda' : '#f8d7da'};">
+        <div class="result-section" style="background: ${isPass ? '#d4edda' : '#f8d7da'};">
             <h4>🎯 最终决策</h4>
             <div class="result-item">
                 <div class="result-label">决策:</div>
                 <div class="result-value">
                     <span class="decision-badge decision-${data.final_decision === 'REJECT' ? 'reject' : data.final_decision === 'STRONGPASS' ? 'strongpass' : 'pass'}">
-                        ${data.final_decision}
+                        ${htfMismatch ? 'PASS (⚠️ HTF不一致)' : data.final_decision}
                     </span>
                 </div>
             </div>
+            ${htfMismatch ? `
+            <div class="result-item" style="background: #fff3cd; padding: 10px; margin: 10px 0; border-radius: 4px;">
+                <div style="color: #856404;">
+                    ⚠️ <strong>HTF方向验证失败，但因为是A/A+级高质量信号，仍然转发</strong><br>
+                    <small style="margin-top: 5px; display: block;">
+                    规则: A/A+级信号即使HTF方向不一致也会转发到目标API
+                    </small>
+                </div>
+            </div>
+            ` : ''}
             <div class="result-item">
                 <div class="result-label">是否转发:</div>
                 <div class="result-value">${data.will_forward ? '✅ 是' : '❌ 否'}</div>
@@ -773,17 +786,25 @@ function displayMultiTimeframeResults(data) {
     
     if (data.timeframe_results) {
         data.timeframe_results.forEach((tf, idx) => {
+            // 正确处理PASS_WITH_HTF_MISMATCH状态
+            const isForwarded = tf.final_decision === 'STRONGPASS' || 
+                               tf.final_decision === 'PASS' || 
+                               tf.final_decision === 'PASS_WITH_HTF_MISMATCH';
             const decisionClass = tf.final_decision === 'STRONGPASS' ? 'decision-strongpass' :
-                                 tf.final_decision === 'PASS' ? 'decision-pass' : 'decision-reject';
+                                 isForwarded ? 'decision-pass' : 'decision-reject';
             const abcGrade = tf.abc_rating ? tf.abc_rating.grade : 'ERROR';
             const htfDecision = tf.htf_filter ? tf.htf_filter.decision : 'N/A';
+            const htfMismatch = tf.final_decision === 'PASS_WITH_HTF_MISMATCH';
+            
+            // 显示决策时标记HTF不一致
+            const finalDecisionDisplay = htfMismatch ? 'PASS (⚠️ HTF不一致)' : tf.final_decision;
             
             html += `
                 <tr onclick="toggleAccordion(${idx})">
                     <td><strong>${tf.timeframe_name}</strong></td>
                     <td><span class="rating-${abcGrade}">${abcGrade}</span></td>
-                    <td>${htfDecision}</td>
-                    <td><span class="decision-badge ${decisionClass}">${tf.final_decision}</span></td>
+                    <td>${htfDecision}${htfMismatch ? ' <span style="color:#856404;">⚠️</span>' : ''}</td>
+                    <td><span class="decision-badge ${decisionClass}">${finalDecisionDisplay}</span></td>
                 </tr>
             `;
         });
@@ -799,10 +820,14 @@ function displayMultiTimeframeResults(data) {
     
     if (data.timeframe_results) {
         data.timeframe_results.forEach((tf, idx) => {
+            // 重新检查HTF不一致状态（每个级别独立）
+            const tfHtfMismatch = tf.final_decision === 'PASS_WITH_HTF_MISMATCH';
+            const accordionDecisionDisplay = tfHtfMismatch ? 'PASS (⚠️ HTF不一致)' : tf.final_decision;
+            
             html += `
                 <div class="accordion-item">
                     <div class="accordion-header" onclick="toggleAccordion(${idx})">
-                        <span><strong>${tf.timeframe_name}</strong> - ${tf.final_decision}</span>
+                        <span><strong>${tf.timeframe_name}</strong> - ${accordionDecisionDisplay}</span>
                         <span id="accordion-icon-${idx}">▼</span>
                     </div>
                     <div class="accordion-content" id="accordion-${idx}">
