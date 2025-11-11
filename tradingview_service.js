@@ -507,11 +507,12 @@ class CleanupConfirmationManager {
     
     console.log('[CONFIRM_MGR] 📡 初始化cleanup确认管理器（串行模式）');
     
-    // 注册全局消息监听器
+    // 注册全局消息监听器（监听删除确认包）
     tvClient.onData((packet) => {
-      if (packet.type === 'study_delete_session') {
+      // 确认包格式: { m: 'study_deleted', p: [chartId, studyId, ...] }
+      if (packet.m === 'study_deleted') {
         this.#handleStudyConfirmation();
-      } else if (packet.type === 'chart_delete_session') {
+      } else if (packet.m === 'chart_deleted') {
         this.#handleChartConfirmation();
       }
     });
