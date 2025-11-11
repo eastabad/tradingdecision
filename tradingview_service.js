@@ -475,6 +475,158 @@ function invalidateIndicatorCache() {
 }
 
 /**
+ * 🚀 v1.3.3 Confirmation Manager（混合cleanup机制 - Architect设计）
+ * 
+ * 混合cleanup策略：
+ * - 监听 TradingView 删除确认包（study_delete_session, chart_delete_session）
+ * - 保留 1200ms fallback timeout（Architect建议）
+ * - Per-session tracking 避免并发干扰
+ * 
+ * 优势：
+ * - 更快：收到确认后立即继续（不盲等1.8s）
+ * - 更可靠：基于实际确认而非时间估算
+ * - 确定性：fallback确保Promise总会resolve
+ */
+class CleanupConfirmationManager {
+  // Map<chartSessionId, {studyConfirmed, chartConfirmed, resolve, timeout, startTime}>
+  #pendingSessions = new Map();
+  
+  #isInitialized = false;
+  
+  /**
+   * 初始化管理器（只调用一次，注册全局onData监听器）
+   */
+  init(tvClient) {
+    if (this.#isInitialized) return;
+    this.#isInitialized = true;
+    
+    console.log('[CONFIRM_MGR] 📡 初始化cleanup确认管理器');
+    
+    // 注册全局消息监听器
+    tvClient.onData((packet) => {
+      // 只处理删除确认包
+      if (packet.type === 'study_delete_session' || packet.type === 'chart_delete_session') {
+        this.#handleConfirmation(packet);
+      }
+    });
+  }
+  
+  /**
+   * 处理删除确认包
+   */
+  #handleConfirmation(packet) {
+    const chartSessionId = packet.data[0]; // 第一个参数是 chart session ID
+    
+    const pending = this.#pendingSessions.get(chartSessionId);
+    if (!pending) {
+      // 不是我们正在等待的session，忽略
+      return;
+    }
+    
+    if (packet.type === 'study_delete_session') {
+      pending.studyConfirmed = true;
+      const elapsed = ((Date.now() - pending.startTime) / 1000).toFixed(2);
+      console.log(`[CONFIRM_MGR] ✅ Study删除确认包收到 (session: ${chartSessionId}, ${elapsed}s)`);
+    } else if (packet.type === 'chart_delete_session') {
+      pending.chartConfirmed = true;
+      const elapsed = ((Date.now() - pending.startTime) / 1000).toFixed(2);
+      console.log(`[CONFIRM_MGR] ✅ Chart删除确认包收到 (session: ${chartSessionId}, ${elapsed}s)`);
+    }
+    
+    // 检查是否两个都确认了
+    if (pending.studyConfirmed && pending.chartConfirmed) {
+      this.#completeCleanup(chartSessionId, 'confirmations_received');
+    }
+  }
+  
+  /**
+   * 完成cleanup（确认收到或超时）
+   */
+  #completeCleanup(chartSessionId, reason) {
+    const pending = this.#pendingSessions.get(chartSessionId);
+    if (!pending || pending.completed) return;
+    
+    pending.completed = true;
+    clearTimeout(pending.timeout);
+    
+    const elapsed = ((Date.now() - pending.startTime) / 1000).toFixed(2);
+    
+    if (reason === 'confirmations_received') {
+      console.log(`[CONFIRM_MGR] ✅ 删除完全确认 (session: ${chartSessionId}, 耗时: ${elapsed}s)`);
+    } else if (reason === 'timeout') {
+      console.warn(`[CONFIRM_MGR] ⏱️ 确认超时，使用fallback (session: ${chartSessionId}, ${elapsed}s)`);
+      console.warn(`[CONFIRM_MGR]    Study确认: ${pending.studyConfirmed}, Chart确认: ${pending.chartConfirmed}`);
+    }
+    
+    // 清理并resolve
+    this.#pendingSessions.delete(chartSessionId);
+    pending.resolve();
+  }
+  
+  /**
+   * 等待cleanup完成（确认包到达 或 fallback timeout）
+   * 
+   * @param {string} chartSessionId - Chart session ID
+   * @param {object} studyInstance - Study实例（用于删除）
+   * @param {object} chart - Chart实例（用于删除）
+   * @param {number} fallbackTimeout - Fallback超时时间（ms），默认1200ms
+   * @returns {Promise<void>}
+   */
+  async waitForCleanup(chartSessionId, studyInstance, chart, fallbackTimeout = 1200) {
+    return new Promise((resolve) => {
+      // 记录pending session
+      const pending = {
+        studyConfirmed: !studyInstance,  // 如果没有study，标记为已确认
+        chartConfirmed: false,
+        resolve,
+        timeout: null,
+        startTime: Date.now(),
+        completed: false
+      };
+      
+      this.#pendingSessions.set(chartSessionId, pending);
+      
+      // 设置fallback timeout
+      pending.timeout = setTimeout(() => {
+        this.#completeCleanup(chartSessionId, 'timeout');
+      }, fallbackTimeout);
+      
+      // 发送删除命令
+      console.log(`[CONFIRM_MGR] 🗑️ 发送删除命令 (session: ${chartSessionId})`);
+      
+      try {
+        if (studyInstance && studyInstance.remove) {
+          studyInstance.remove();
+          stats.studiesDeleted++;
+          console.log(`[CONFIRM_MGR]    Study删除命令已发送 (总删除: ${stats.studiesDeleted})`);
+        }
+      } catch (err) {
+        console.warn(`[CONFIRM_MGR] ⚠️ Study删除警告: ${err.message}`);
+        pending.studyConfirmed = true; // 失败时标记为确认（避免永久等待）
+      }
+      
+      try {
+        if (chart && chart.delete) {
+          chart.delete();
+          console.log(`[CONFIRM_MGR]    Chart删除命令已发送`);
+        }
+      } catch (err) {
+        console.warn(`[CONFIRM_MGR] ⚠️ Chart删除警告: ${err.message}`);
+        pending.chartConfirmed = true; // 失败时标记为确认（避免永久等待）
+      }
+      
+      // 如果study已经标记为confirmed（例如没有study或删除失败），检查是否可以立即完成
+      if (pending.studyConfirmed && pending.chartConfirmed) {
+        this.#completeCleanup(chartSessionId, 'confirmations_received');
+      }
+    });
+  }
+}
+
+// 全局单例
+const cleanupConfirmationManager = new CleanupConfirmationManager();
+
+/**
  * 🚀 v1.3.2 全局Promise链（完整串行化 - Architect修正版）
  * 
  * Pre-launch throttle机制（Architect要求）：
