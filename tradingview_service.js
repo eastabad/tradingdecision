@@ -475,6 +475,16 @@ function invalidateIndicatorCache() {
 }
 
 /**
+ * 🚀 v1.3.2 全局Promise链（完整串行化 - Architect修正版）
+ * 
+ * Pre-launch throttle机制（Architect要求）：
+ * - 将整个scrape lifecycle（包括cleanup）包装到Promise链
+ * - 确保下一个请求在前一个完全结束（包括cleanup）后才开始
+ * - 防止并发请求在cleanup期间创建新chart
+ */
+let lastOperationPromise = Promise.resolve();
+
+/**
  * 采集TradingView数据（核心逻辑）
  */
 async function scrapeData(symbol, timeframe, chartId, duration = 15) {
@@ -486,6 +496,32 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
   if (!clientInitialized || !tvClient) {
     throw new Error('TradingView client not initialized');
   }
+
+  // 🚀 Plan B完整实现：包装整个scrape lifecycle到Promise链
+  // 关键：lastOperationPromise在整个操作（包括cleanup）完成后才resolve
+  return new Promise((outerResolve, outerReject) => {
+    lastOperationPromise = lastOperationPromise
+      .finally(async () => {
+        console.log('[THROTTLE] ✅ 获得执行权限，开始500ms预检延迟');
+        await new Promise(resolve => setTimeout(resolve, 500));
+        console.log('[THROTTLE] ✅ 预检延迟完成，开始创建Chart');
+        
+        // 执行完整的scrape操作
+        try {
+          const result = await runScrapeOperation(symbol, timeframe, chartId, duration);
+          outerResolve(result);
+        } catch (error) {
+          outerReject(error);
+        }
+      });
+  });
+}
+
+/**
+ * 🔒 执行单次scrape操作（完整lifecycle）
+ * 这个函数包含chart创建、数据采集、cleanup的完整流程
+ */
+async function runScrapeOperation(symbol, timeframe, chartId, duration) {
 
   // 创建新的图表会话（复用已登录的client）
   const chart = new tvClient.Session.Chart();
@@ -514,81 +550,85 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
   let cleanupCalled = false;
   
   /**
-   * 🚀 v1.3.0 Plan A: 串行化清理 + 延迟 + 强制reset
+   * 🚀 v1.3.2 Plan B完整: 1.8s cleanup延迟（服务器端确认等待）
    * 
-   * 关键发现（via Architect）：
-   * - study.remove()和chart.delete()是同步void函数，不返回Promise
-   * - 它们只是将JSON-RPC消息推送到WebSocket
-   * - TradingView服务器通过packet确认删除（study_delete_session）
+   * 关键发现（via Architect + 外部专家审查）：
+   * - chart.delete() 存在且发送正确的 chart_delete_session 包 ✅
+   * - 问题：服务器端删除需要 1-1.5 秒，750ms 太短 ❌
+   * - race condition：新 chart 在旧 chart 未删除时创建，导致 study 累积
    * 
-   * Plan A修复策略：
-   * 1. 同步调用remove()/delete()
-   * 2. 添加750ms延迟让服务器处理删除
-   * 3. 串行化cleanup执行（通过cleanupCalled互斥）
-   * 4. 在/scrape端点中，activeStudies>20时强制reset
+   * Plan B完整策略（Architect要求）：
+   * 1. 增加cleanup延迟到 1800ms（覆盖服务器最长处理时间）
+   * 2. cleanup() 返回 Promise（在1.8s后resolve）
+   * 3. scrapeData用Promise链串行化整个lifecycle（包括cleanup）
+   * 4. 保留 activeStudies>20 强制reset 兜底
    */
   const cleanup = () => {
-    if (cleanupCalled) return;
+    if (cleanupCalled) return Promise.resolve();
     cleanupCalled = true;
     
     const cleanupStartTime = Date.now();
     
-    // ✅ 步骤1：同步删除Study实例（发送WebSocket命令）
-    try {
-      if (studyInstance && studyInstance.remove) {
-        console.log('[CLEANUP] 🗑️ 删除Study实例（发送命令到TradingView）...');
-        studyInstance.remove();  // 同步void函数
-        stats.studiesDeleted++;
-        console.log(`[CLEANUP] ✅ Study删除命令已发送 (总删除: ${stats.studiesDeleted})`);
+    // 🚀 创建cleanup Promise（不再更新全局引用，由Promise链管理）
+    return new Promise((resolve) => {
+      // ✅ 步骤1：同步删除Study实例（发送WebSocket命令）
+      try {
+        if (studyInstance && studyInstance.remove) {
+          console.log('[CLEANUP] 🗑️ 删除Study实例（发送命令到TradingView）...');
+          studyInstance.remove();  // 同步void函数
+          stats.studiesDeleted++;
+          console.log(`[CLEANUP] ✅ Study删除命令已发送 (总删除: ${stats.studiesDeleted})`);
+        }
+      } catch (studyErr) {
+        console.log(`[CLEANUP] ⚠️ Study删除警告: ${studyErr.message}`);
       }
-    } catch (studyErr) {
-      console.log(`[CLEANUP] ⚠️ Study删除警告: ${studyErr.message}`);
-    }
-    
-    // ✅ 步骤2：同步删除Chart实例（发送WebSocket命令）
-    try {
-      if (chart && chart.delete) {
-        console.log('[CLEANUP] 🗑️ 删除Chart实例（发送命令到TradingView）...');
-        chart.delete();  // 同步void函数
-        console.log(`[CLEANUP] ✅ Chart删除命令已发送`);
+      
+      // ✅ 步骤2：同步删除Chart实例（发送WebSocket命令）
+      try {
+        if (chart && chart.delete) {
+          console.log('[CLEANUP] 🗑️ 删除Chart实例（发送命令到TradingView）...');
+          chart.delete();  // 同步void函数
+          console.log(`[CLEANUP] ✅ Chart删除命令已发送`);
+        }
+      } catch (deleteErr) {
+        // delete() 可能触发 unknown_session_id 确认包，已在全局 onError 中过滤
+        console.log(`[CLEANUP] ℹ️ Chart delete触发预期响应: ${deleteErr.message}`);
       }
-    } catch (deleteErr) {
-      // delete() 可能触发 unknown_session_id 确认包，已在全局 onError 中过滤
-      console.log(`[CLEANUP] ℹ️ Chart delete触发预期响应: ${deleteErr.message}`);
-    }
-    
-    // ✅ 步骤3：添加延迟，让TradingView服务器处理删除
-    // 关键：给服务器750ms时间处理WebSocket删除命令
-    setTimeout(() => {
-      stats.activeCharts = Math.max(0, stats.activeCharts - 1);
-      const elapsed = Date.now() - cleanupStartTime;
-      console.log(`[CLEANUP] ✅ 清理完成（活跃Charts: ${stats.activeCharts}, 耗时: ${elapsed}ms）`);
-    }, 750);  // 750ms延迟
+      
+      // ✅ 步骤3：等待 1800ms 让TradingView服务器完全处理删除
+      // 关键：服务器端删除需要 1-1.5 秒，1800ms 提供充足余量
+      setTimeout(() => {
+        stats.activeCharts = Math.max(0, stats.activeCharts - 1);
+        const elapsed = Date.now() - cleanupStartTime;
+        console.log(`[CLEANUP] ✅ 清理完成（活跃Charts: ${stats.activeCharts}, 耗时: ${elapsed}ms）`);
+        resolve();  // Promise resolve，结束整个scrape lifecycle
+      }, 1800);  // 1800ms延迟（Plan B）
+    });
   };
 
-  return new Promise((resolve, reject) => {
+  return new Promise(async (resolve, reject) => {
     // 设置超时保护
-    const timeout = setTimeout(() => {
-      cleanup();
+    const timeout = setTimeout(async () => {
+      await cleanup();  // 等待cleanup完成
       reject(new Error(`采集超时（${duration + 10}秒）`));
     }, (duration + 10) * 1000);
 
     // 🔒 关键修复：监控tvClient状态变化
-    const clientStateCheckInterval = setInterval(() => {
+    const clientStateCheckInterval = setInterval(async () => {
       if (!clientInitialized || isReconnecting) {
         console.error('[ERROR] ⚠️ 检测到tvClient断开，立即终止Chart采集');
         clearInterval(clientStateCheckInterval);
         clearTimeout(timeout);
-        cleanup();
+        await cleanup();  // 等待cleanup完成
         reject(new Error('TradingView client disconnected during data collection'));
       }
     }, 500);  // 每500ms检查一次
 
     // 错误处理
-    chart.onError((...err) => {
+    chart.onError(async (...err) => {
       clearInterval(clientStateCheckInterval);
       clearTimeout(timeout);
-      cleanup();
+      await cleanup();  // 等待cleanup完成
       console.error('[ERROR] Chart error:', ...err);
       collectedData.error = err.join(' ');
       reject(new Error(collectedData.error));
@@ -610,12 +650,12 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
       // 🔒 Fallback: 如果5秒内onSymbolLoaded未触发，视为失败
       //    - 并发情况下onSymbolLoaded延迟/失败说明TradingView拒绝订阅
       //    - 必须abort防止在未初始化Chart上创建Study
-      setTimeout(() => {
+      setTimeout(async () => {
         if (!symbolLoadedResolved) {
           symbolLoadedResolved = true;
           clearInterval(clientStateCheckInterval);
           clearTimeout(timeout);
-          cleanup();
+          await cleanup();  // 等待cleanup完成
           console.error(`[ERROR] ⚠️ onSymbolLoaded未在5秒内触发，Chart初始化失败`);
           reject(new Error('Symbol load timeout: chart.setMarket() handshake failed'));
         }
@@ -637,10 +677,10 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
         
         if (!indicatorInstance) {
           console.warn('[WARN] 无法获取指标实例');
-          setTimeout(() => {
+          setTimeout(async () => {
             clearTimeout(timeout);
             clearInterval(clientStateCheckInterval);
-            cleanup();
+            await cleanup();  // 等待cleanup完成
             resolve(collectedData);
           }, duration * 1000);
           return;
@@ -708,14 +748,14 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
         });
 
           // 🔄 智能等待：检查数据是否已收集
-          const checkInterval = setInterval(() => {
+          const checkInterval = setInterval(async () => {
             // 🔒 检查tvClient状态
             if (!clientInitialized || isReconnecting) {
               console.error('[ERROR] ⚠️ 检测到tvClient断开，立即终止等待');
               clearInterval(checkInterval);
               clearInterval(clientStateCheckInterval);
               clearTimeout(timeout);
-              cleanup();
+              await cleanup();  // 等待cleanup完成
               reject(new Error('TradingView client disconnected during data collection'));
               return;
             }
@@ -725,13 +765,13 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
               clearInterval(checkInterval);
               clearInterval(clientStateCheckInterval);
               clearTimeout(timeout);
-              cleanup();
+              await cleanup();  // 等待cleanup完成
               resolve(collectedData);
             }
           }, 1000);  // 每秒检查一次
 
           // 等待数据收集（最长等待时间）
-          setTimeout(() => {
+          setTimeout(async () => {
             clearInterval(checkInterval);
             clearInterval(clientStateCheckInterval);
             clearTimeout(timeout);
@@ -745,14 +785,14 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
               console.warn(`[WARN] tvClient状态: initialized=${clientInitialized}, reconnecting=${isReconnecting}`);
             }
             
-            cleanup();
+            await cleanup();  // 等待cleanup完成
             resolve(collectedData);
           }, duration * 1000);
 
         } catch (error) {
           clearTimeout(timeout);
           clearInterval(clientStateCheckInterval);
-          cleanup();
+          await cleanup();  // 等待cleanup完成
           reject(error);
         }
       })();
@@ -1262,7 +1302,7 @@ app.get('/diagnose', async (req, res) => {
 app.get('/', (req, res) => {
   res.json({
     service: 'TradingView数据采集微服务',
-    version: '1.3.0',
+    version: '1.3.2',
     status: clientInitialized ? 'running' : 'initializing',
     endpoints: {
       scrape: 'POST /scrape - 采集指标数据',
@@ -1272,8 +1312,8 @@ app.get('/', (req, res) => {
     },
     features: [
       '零冷启动（session复用）',
-      '并发采集（最多5个Chart）',
-      'Plan A防护（750ms cleanup延迟 + 阈值20自动reset）',
+      '串行采集（pre-launch throttle防止race condition）',
+      'Plan B完整（1.8s cleanup + 500ms throttle + Promise同步）',
       '自动重连（session断线恢复）',
       'maximum studies错误自动重置',
       'Session诊断（快速检测认证问题）'
