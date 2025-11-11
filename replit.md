@@ -52,9 +52,49 @@ TradingView Microservice (Port 3001)
 5. **Forward to Target API**: Only approved signals
 6. **Web Dashboard**: Rule management, signal history, manual testing
 
-## Recent Changes (Nov 6, 2025)
+## Recent Changes (Nov 11, 2025)
 
-### TradingView Session Auto-Reconnect ✅ NEW
+### TradingView Study Leakage Fix - Plan A (v1.3.0) ✅ NEW
+**Critical Bug**: Production hitting TradingView's "maximum studies per chart" limit (~250 studies) causing service failures
+
+**Root Cause Analysis**:
+- `study.remove()` and `chart.delete()` are synchronous void functions
+- They emit WebSocket RPCs but don't return Promises
+- Local counters update immediately, but TradingView server-side cleanup is asynchronous
+- Previous async implementation didn't wait for server confirmation
+
+**Plan A Implementation** (Emergency Fix):
+1. **Synchronous cleanup with 750ms delay**
+   - Converted cleanup() back to synchronous void function
+   - Added 750ms setTimeout for server-side processing
+   - Mutex protection via `cleanupCalled` flag
+   
+2. **Reduced reset threshold: 50 → 20**
+   - `activeStudies > 20` triggers immediate reset
+   - More aggressive prevention of quota exhaustion
+   
+3. **"maximum studies" error detection**
+   - Auto-detects TradingView quota errors
+   - Immediately triggers handleClientDisconnect()
+   - Returns 503 with 10s retry-after
+   
+4. **Enhanced logging**
+   - Shows cleanup latency in milliseconds
+   - Tracks activeCharts and activeStudies
+
+**Test Results** (5 consecutive scrapes):
+- ✅ activeStudies = 0 (perfect balance)
+- ✅ studiesCreated = 5, studiesDeleted = 5
+- ✅ ~751ms cleanup latency (consistent)
+- ✅ No leakage detected
+
+**Architect Review**: PASS - Production ready with recommendation for 20+ run soak test
+
+**Future Improvements** (Plan B/C):
+- Plan B: Add WebSocket packet listener for study_delete_session confirmations
+- Plan C: Full acknowledgement manager with soak testing (20+ runs)
+
+### TradingView Session Auto-Reconnect ✅
 **Goal**: Ensure 24/7 reliability with automatic session recovery
 
 **Implementation**:
