@@ -908,16 +908,324 @@ app.get('/health', (req, res) => {
 });
 
 /**
+ * GET /diagnose - Session诊断工具
+ * 
+ * 检测：
+ * 1. Session是否有效
+ * 2. 私有指标访问权限
+ * 3. Chart/Study创建能力
+ */
+app.get('/diagnose', async (req, res) => {
+  console.log('[DIAGNOSE] 🔍 开始Session诊断...');
+  
+  const diagnosticResult = {
+    timestamp: new Date().toISOString(),
+    tests: [],
+    summary: {
+      passed: 0,
+      failed: 0,
+      warnings: 0
+    },
+    recommendation: ''
+  };
+  
+  // 测试1：检查环境变量
+  const test1 = {
+    name: 'Environment Variables',
+    status: 'unknown',
+    details: {}
+  };
+  
+  const sessionId = process.env.TRADINGVIEW_SESSION_ID;
+  const signature = process.env.TRADINGVIEW_SESSIONID_SIGN;
+  
+  if (!sessionId) {
+    test1.status = 'failed';
+    test1.details.error = 'TRADINGVIEW_SESSION_ID not configured';
+    diagnosticResult.summary.failed++;
+  } else {
+    test1.status = 'passed';
+    test1.details.sessionIdLength = sessionId.length;
+    test1.details.hasSignature = !!signature;
+    diagnosticResult.summary.passed++;
+  }
+  
+  diagnosticResult.tests.push(test1);
+  
+  // 测试2：检查TradingView Client状态
+  const test2 = {
+    name: 'TradingView Client Initialization',
+    status: 'unknown',
+    details: {}
+  };
+  
+  if (!clientInitialized) {
+    test2.status = 'failed';
+    test2.details.error = 'Client not initialized';
+    test2.details.initializationError = initializationError;
+    diagnosticResult.summary.failed++;
+  } else if (!tvClient) {
+    test2.status = 'failed';
+    test2.details.error = 'Client object is null';
+    diagnosticResult.summary.failed++;
+  } else {
+    test2.status = 'passed';
+    test2.details.reconnecting = isReconnecting;
+    test2.details.totalReconnects = stats.reconnectCount;
+    diagnosticResult.summary.passed++;
+  }
+  
+  diagnosticResult.tests.push(test2);
+  
+  // 测试3：检查私有指标访问权限
+  const test3 = {
+    name: 'Private Indicator Access',
+    status: 'unknown',
+    details: {}
+  };
+  
+  if (clientInitialized && sessionId) {
+    try {
+      console.log('[DIAGNOSE] 🔍 测试私有指标访问...');
+      const indicatorsList = await TradingView.getPrivateIndicators(sessionId);
+      
+      if (!indicatorsList || indicatorsList.length === 0) {
+        test3.status = 'failed';
+        test3.details.error = 'No private indicators found - Session may be invalid or expired';
+        test3.details.hint = 'Please update TRADINGVIEW_SESSION_ID secret';
+        diagnosticResult.summary.failed++;
+      } else {
+        test3.status = 'passed';
+        test3.details.totalIndicators = indicatorsList.length;
+        
+        // 查找目标指标
+        const targetIndicator = indicatorsList.find(ind => 
+          ind.name && ind.name.includes(INDICATOR_NAME)
+        );
+        
+        if (targetIndicator) {
+          test3.details.targetIndicatorFound = true;
+          test3.details.indicatorName = targetIndicator.name;
+          test3.details.indicatorId = targetIndicator.id;
+          diagnosticResult.summary.passed++;
+        } else {
+          test3.status = 'warning';
+          test3.details.targetIndicatorFound = false;
+          test3.details.error = `Target indicator "${INDICATOR_NAME}" not found in your account`;
+          test3.details.hint = 'Check if you have access to this private indicator';
+          diagnosticResult.summary.warnings++;
+        }
+      }
+    } catch (error) {
+      test3.status = 'failed';
+      test3.details.error = error.message;
+      test3.details.hint = 'Session is likely expired or invalid';
+      diagnosticResult.summary.failed++;
+    }
+  } else {
+    test3.status = 'skipped';
+    test3.details.reason = 'Client not initialized or session ID missing';
+  }
+  
+  diagnosticResult.tests.push(test3);
+  
+  // 测试4：检查Study泄漏
+  const test4 = {
+    name: 'Study Leak Detection',
+    status: 'unknown',
+    details: {}
+  };
+  
+  const activeStudies = stats.studiesCreated - stats.studiesDeleted;
+  test4.details.activeStudies = activeStudies;
+  test4.details.studiesCreated = stats.studiesCreated;
+  test4.details.studiesDeleted = stats.studiesDeleted;
+  
+  if (activeStudies === 0) {
+    test4.status = 'passed';
+    test4.details.message = 'No study leaks detected';
+    diagnosticResult.summary.passed++;
+  } else if (activeStudies <= 10) {
+    test4.status = 'warning';
+    test4.details.message = `${activeStudies} active studies detected (acceptable)`;
+    diagnosticResult.summary.warnings++;
+  } else {
+    test4.status = 'failed';
+    test4.details.error = `${activeStudies} active studies - Severe leak!`;
+    test4.details.hint = 'Call POST /reset to clean up';
+    diagnosticResult.summary.failed++;
+  }
+  
+  diagnosticResult.tests.push(test4);
+  
+  // 测试5：实际采集测试（最关键）
+  const test5 = {
+    name: 'Live Chart/Study Data Flow',
+    status: 'unknown',
+    details: {},
+    timings: {}
+  };
+  
+  if (clientInitialized && tvClient && test3.status === 'passed') {
+    try {
+      console.log('[DIAGNOSE] 🔍 执行实际采集测试（NASDAQ:AAPL 15分钟）...');
+      
+      const testStartTime = Date.now();
+      let symbolLoadedTime = null;
+      let onReadyTime = null;
+      let onUpdateTime = null;
+      let onUpdateCount = 0;
+      let websocketErrors = [];
+      
+      // 临时监听websocket错误
+      const errorHandler = (...args) => {
+        const errorStr = JSON.stringify(args);
+        if (!errorStr.includes('chart_delete_session')) {
+          websocketErrors.push({
+            timestamp: new Date().toISOString(),
+            args: args
+          });
+        }
+      };
+      
+      if (tvClient && tvClient.onError) {
+        tvClient.onError(errorHandler);
+      }
+      
+      // 创建Chart（使用正确的API）
+      const testChart = new tvClient.Session.Chart();
+      test5.details.chartCreated = true;
+      
+      // 设置Symbol和Timeframe
+      testChart.setMarket('NASDAQ:AAPL', { timeframe: '15' });
+      
+      // 等待Symbol加载
+      await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => {
+          reject(new Error('Symbol加载超时（5秒）'));
+        }, 5000);
+        
+        testChart.onSymbolLoaded(() => {
+          symbolLoadedTime = Date.now() - testStartTime;
+          clearTimeout(timeout);
+          resolve();
+        });
+      });
+      
+      test5.timings.symbolLoaded = `${symbolLoadedTime}ms`;
+      test5.details.symbolLoaded = true;
+      
+      // 获取指标metadata
+      const indicatorMetadata = await getCachedIndicatorMetadata();
+      const indicator = await indicatorMetadata.get(testChart);
+      
+      test5.details.indicatorCreated = true;
+      
+      // 创建Study（使用正确的API）
+      const testStudy = new testChart.Study(indicator);
+      
+      test5.details.studyCreated = true;
+      stats.studiesCreated++; // 临时增加计数
+      
+      // 等待数据流（最关键）
+      const dataReceived = await new Promise((resolve) => {
+        const dataTimeout = setTimeout(() => {
+          resolve(false); // 10秒后超时
+        }, 10000);
+        
+        testStudy.onReady(() => {
+          onReadyTime = Date.now() - testStartTime;
+          console.log(`[DIAGNOSE] ✅ Study.onReady() 触发 (${onReadyTime}ms)`);
+        });
+        
+        testStudy.onUpdate(() => {
+          onUpdateCount++;
+          if (onUpdateCount === 1) {
+            onUpdateTime = Date.now() - testStartTime;
+          }
+          
+          if (testStudy.periods && testStudy.periods.length > 0) {
+            clearTimeout(dataTimeout);
+            resolve(true);
+          }
+        });
+      });
+      
+      test5.timings.onReady = onReadyTime ? `${onReadyTime}ms` : 'NOT TRIGGERED';
+      test5.timings.firstOnUpdate = onUpdateTime ? `${onUpdateTime}ms` : 'NOT TRIGGERED';
+      test5.details.onUpdateCount = onUpdateCount;
+      test5.details.periodsLength = testStudy.periods ? testStudy.periods.length : 0;
+      test5.details.websocketErrors = websocketErrors;
+      
+      // 清理
+      try {
+        testStudy.remove();
+        stats.studiesDeleted++;
+        testChart.delete();
+      } catch (e) {
+        console.warn('[DIAGNOSE] 清理失败:', e.message);
+      }
+      
+      // 判断结果
+      if (dataReceived && onUpdateCount > 0) {
+        test5.status = 'passed';
+        test5.details.message = 'Study successfully received data!';
+        diagnosticResult.summary.passed++;
+      } else if (onUpdateCount === 0) {
+        test5.status = 'failed';
+        test5.details.error = 'onUpdate() NEVER TRIGGERED - Session is likely EXPIRED or IP blocked';
+        test5.details.hint = 'Update TRADINGVIEW_SESSION_ID and TRADINGVIEW_SESSIONID_SIGN secrets';
+        diagnosticResult.summary.failed++;
+      } else {
+        test5.status = 'warning';
+        test5.details.error = `onUpdate triggered ${onUpdateCount} times but no valid data`;
+        diagnosticResult.summary.warnings++;
+      }
+      
+    } catch (error) {
+      test5.status = 'failed';
+      test5.details.error = error.message;
+      test5.details.stack = error.stack;
+      diagnosticResult.summary.failed++;
+    }
+  } else {
+    test5.status = 'skipped';
+    test5.details.reason = 'Prerequisites not met (client not initialized or private indicator failed)';
+  }
+  
+  diagnosticResult.tests.push(test5);
+  
+  // 生成建议
+  if (diagnosticResult.summary.failed === 0 && diagnosticResult.summary.warnings === 0) {
+    diagnosticResult.recommendation = '✅ All tests passed! Your TradingView session is healthy and data flow works.';
+  } else if (test5.status === 'failed' && test5.details.error && test5.details.error.includes('NEVER TRIGGERED')) {
+    diagnosticResult.recommendation = '🚨 CRITICAL: onUpdate() never triggered - Session cookies are EXPIRED or INVALID. Update TRADINGVIEW_SESSION_ID and TRADINGVIEW_SESSIONID_SIGN secrets immediately, then restart the service.';
+  } else if (test3.status === 'failed') {
+    diagnosticResult.recommendation = '🚨 Session is INVALID or EXPIRED. Please update TRADINGVIEW_SESSION_ID, TRADINGVIEW_SESSIONID_SIGN secrets and restart the service.';
+  } else if (test4.status === 'failed') {
+    diagnosticResult.recommendation = '⚠️ Study leak detected. Call POST /reset to clean up resources.';
+  } else {
+    diagnosticResult.recommendation = '⚠️ Some issues detected. Check test details above.';
+  }
+  
+  console.log('[DIAGNOSE] ✅ 诊断完成');
+  console.log(`[DIAGNOSE] 结果: ${diagnosticResult.summary.passed} passed, ${diagnosticResult.summary.failed} failed, ${diagnosticResult.summary.warnings} warnings`);
+  
+  res.json(diagnosticResult);
+});
+
+/**
  * GET / - 服务信息
  */
 app.get('/', (req, res) => {
   res.json({
     service: 'TradingView数据采集微服务',
-    version: '1.1.0',
+    version: '1.2.0',
     status: clientInitialized ? 'running' : 'initializing',
     endpoints: {
       scrape: 'POST /scrape - 采集指标数据',
       health: 'GET /health - 健康检查（含泄漏检测）',
+      diagnose: 'GET /diagnose - Session诊断工具（检测认证和权限问题）',
       reset: 'POST /reset - 强制重置连接（清理所有残留资源）'
     },
     features: [
@@ -925,7 +1233,8 @@ app.get('/', (req, res) => {
       '并发采集（最多5个Chart）',
       '自动清理（Study泄漏检测）',
       '自动重连（session断线恢复）',
-      '自动重置（activeStudies>50时自动清理）'
+      '自动重置（activeStudies>50时自动清理）',
+      'Session诊断（快速检测认证问题）'
     ]
   });
 });

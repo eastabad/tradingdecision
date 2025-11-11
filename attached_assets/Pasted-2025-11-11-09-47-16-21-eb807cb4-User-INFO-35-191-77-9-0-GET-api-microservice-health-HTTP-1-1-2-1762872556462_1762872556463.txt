@@ -1,0 +1,184 @@
+2025-11-11 09:47:16.21
+eb807cb4
+User
+INFO: 35.191.77.9:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-11 09:47:20.64
+eb807cb4
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-11 09:47:20.64
+eb807cb4
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-11 09:47:20.64
+eb807cb4
+User
+[WARN] study.periods长度: 0
+2025-11-11 09:47:20.64
+eb807cb4
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-11 09:47:20.64
+eb807cb4
+User
+[INFO] 🗑️ Study实例已删除 (总删除: 70)
+2025-11-11 09:47:20.64
+eb807cb4
+User
+[INFO] 🗑️ Chart实例已删除
+2025-11-11 09:47:20.64
+eb807cb4
+User
+[INFO] ✅ Chart采集完成（活跃Charts: 2）
+2025-11-11 09:47:20.64
+eb807cb4
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-11 09:47:20.64
+eb807cb4
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-11 09:47:20.64
+eb807cb4
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+2025-11-11 09:47:20.64
+eb807cb4
+User
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+2025-11-11 09:47:20.64
+eb807cb4
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+2025-11-11 09:47:20.64
+eb807cb4
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+2025-11-11 09:47:20.64
+eb807cb4
+User
+INFO:signal_processor:🔄 时间框架标准化: 60 → 60
+2025-11-11 09:47:20.64
+eb807cb4
+User
+INFO:signal_processor:🚀 开始实时采集 NASDAQ:MU 的 60 分钟数据...
+2025-11-11 09:47:20.64
+eb807cb4
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [2]: https://www.tradingview.com/chart/Joo0biWO/... (使用次数: 10)
+2025-11-11 09:47:20.64
+eb807cb4
+User
+INFO:signal_processor:📌 使用全局URL池: Chart ID = Joo0biWO
+2025-11-11 09:47:20.64
+eb807cb4
+User
+INFO:signal_processor:💻 执行命令: node tradingview_scraper.js ... NASDAQ:MU 60 Joo0biWO 20 @TDindicator_ABAD
+2025-11-11 09:47:20.64
+eb807cb4
+User
+INFO:signal_processor:⏱️ 超时设置: 90秒
+2025-11-11 09:47:21.03
+eb807cb4
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-11 09:47:21.03
+eb807cb4
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-11 09:47:21.03
+eb807cb4
+User
+[INFO] 🗑️ Study实例已删除 (总删除: 71)
+2025-11-11 09:47:21.03
+eb807cb4
+User
+[WARN] study.periods长度: 0
+2025-11-11 09:47:21.03
+eb807cb4
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-11 09:47:21.04
+eb807cb4
+User
+[INFO] 🗑️ Chart实例已删除
+2025-11-11 09:47:21.04
+eb807cb4
+User
+[INFO] ✅ Chart采集完成（活跃Charts: 1）
+2025-11-11 09:47:21.05
+eb807cb4
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-11 09:47:21.06
+eb807cb4
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-11 09:47:21.06
+eb807cb4
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+
+2025-11-11 09:47:21.06
+eb807cb4
+User
+WARNING:signal_processor:⚠️ 微服务采集失败，降级到Subprocess模式
+2025-11-11 09:47:21.06
+eb807cb4
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（fallback）
+2025-11-11 09:47:21.06
+eb807cb4
+User
+INFO:signal_processor:🔧 使用Subprocess模式采集数据（传统方式）
+2025-11-11 09:47:21.06
+eb807cb4
+User
+INFO:signal_processor:🔄 时间框架标准化: 60 → 60
+2025-11-11 09:47:21.06
+eb807cb4
+User
+INFO:signal_processor:🚀 开始实时采集 NYSE:UNH 的 60 分钟数据...
+2025-11-11 09:47:21.06
+eb807cb4
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [3]: https://www.tradingview.com/chart/VpDgMxod/... (使用次数: 10)
+2025-11-11 09:47:21.07
+eb807cb4
+User
+INFO:signal_processor:📌 使用全局URL池: Chart ID = VpDgMxod
+2025-11-11 09:47:21.07
+eb807cb4
+User
+INFO:signal_processor:💻 执行命令: node tradingview_scraper.js ... NYSE:UNH 60 VpDgMxod 20 @TDindicator_ABAD
+2025-11-11 09:47:21.07
+eb807cb4
+User
+INFO:signal_processor:⏱️ 超时设置: 90秒
+2025-11-11 09:47:21.24
+eb807cb4
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-11 09:47:21.24
+eb807cb4
+User
+INFO: 35.191.77.12:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-11 09:47:21.67
+eb807cb4
+User
+[INFO] 🗑️ Study实例已删除 (总删除: 72)
+2025-11-11 09:47:21.67
+eb807cb4
+User
+[INFO] 🗑️ Chart实例已删除
+2025-11-11 09:47:21.67
+eb807cb4
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-11 09:47:21.67
+eb807cb4
+User
+ERROR:signal_processor:❌ 微服务采集失败（已重试3次）
+2025-11-11 09:47:21.67
+eb807cb4
+User
