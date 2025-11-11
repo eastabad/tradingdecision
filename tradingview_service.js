@@ -183,8 +183,8 @@ async function initializeTradingViewClient(isReconnect = false) {
     }
 
     const clientConfig = { 
-      token: sessionId,
-      DEBUG: true  // 🔍 启用DEBUG模式，查看所有WebSocket包
+      token: sessionId
+      // DEBUG: true  // 已禁用（排查完成）
     };
     if (signature) {
       clientConfig.signature = signature;

@@ -1570,8 +1570,10 @@ async def startup_event():
     logger.info(f"✅ {MAX_CONCURRENT_WORKERS} 个异步workers已启动")
     
     # 启动预热任务
-    logger.info("🔥 启动智能预热任务（交易时段13分钟/次，非交易时段60分钟/次）")
-    asyncio.create_task(warmup_data_collection())
+    # ⚠️ 已禁用：怀疑定时采集导致Study泄漏
+    # logger.info("🔥 启动智能预热任务（交易时段13分钟/次，非交易时段60分钟/次）")
+    # asyncio.create_task(warmup_data_collection())
+    logger.info("⚠️ AAPL预热任务已禁用（排查Study泄漏）")
     
     # 配置Screener定时任务
     logger.info("⏰ 配置Screener定时任务...")
