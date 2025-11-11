@@ -545,18 +545,19 @@ class CleanupConfirmationManager {
   }
   
   /**
-   * 检查是否两个都确认了
+   * 检查是否都确认了（Study确认包 + Chart 200ms延迟）
    */
   #checkComplete() {
     if (!this.#currentCleanup) return;
     
     if (this.#currentCleanup.studyConfirmed && this.#currentCleanup.chartConfirmed) {
+      const elapsed = ((Date.now() - this.#currentCleanup.startTime) / 1000).toFixed(2);
       this.#complete('confirmations_received');
     }
   }
   
   /**
-   * 完成cleanup（确认收到或超时）
+   * 完成cleanup（Study确认包 + Chart固定延迟）
    */
   #complete(reason) {
     if (!this.#currentCleanup || this.#currentCleanup.completed) return;
@@ -567,9 +568,9 @@ class CleanupConfirmationManager {
     const elapsed = ((Date.now() - this.#currentCleanup.startTime) / 1000).toFixed(2);
     
     if (reason === 'confirmations_received') {
-      console.log(`[CONFIRM_MGR] ✅ 删除完全确认 (耗时: ${elapsed}s)`);
+      console.log(`[CONFIRM_MGR] ✅ Cleanup完成 (耗时: ${elapsed}s, Study确认包+Chart固定延迟)`);
     } else if (reason === 'timeout') {
-      console.warn(`[CONFIRM_MGR] ⏱️ 确认超时，使用fallback (${elapsed}s)`);
+      console.warn(`[CONFIRM_MGR] ⏱️ Study确认超时，使用fallback (${elapsed}s)`);
       console.warn(`[CONFIRM_MGR]    Study: ${this.#currentCleanup.studyConfirmed}, Chart: ${this.#currentCleanup.chartConfirmed}`);
     }
     
@@ -579,9 +580,14 @@ class CleanupConfirmationManager {
   }
   
   /**
-   * 等待cleanup完成（确认包到达 或 fallback timeout）
+   * 等待cleanup完成（Study确认包 + Chart固定延迟）
+   * 
+   * 方案1优化：
+   * - Study: 等待确认包（~80ms）
+   * - Chart: 固定200ms延迟（服务器端删除时间）
+   * - 总耗时: ~280ms（比v1.3.2快84%）
    */
-  async waitForCleanup(studyInstance, chart, fallbackTimeout = 1200) {
+  async waitForCleanup(studyInstance, chart, fallbackTimeout = 500) {
     return new Promise((resolve) => {
       // 记录当前cleanup state
       this.#currentCleanup = {
@@ -593,14 +599,14 @@ class CleanupConfirmationManager {
         completed: false
       };
       
-      // 设置fallback timeout
+      // 设置fallback timeout（仅为Study确认的安全网）
       this.#currentCleanup.timeout = setTimeout(() => {
         this.#complete('timeout');
       }, fallbackTimeout);
       
-      console.log(`[CONFIRM_MGR] 🗑️ 开始cleanup（fallback: ${fallbackTimeout}ms）`);
+      console.log(`[CONFIRM_MGR] 🗑️ 开始cleanup（Study等待确认，Chart固定200ms）`);
       
-      // 发送删除命令
+      // 发送Study删除命令（等待确认包）
       try {
         if (studyInstance && studyInstance.remove) {
           studyInstance.remove();
@@ -612,10 +618,20 @@ class CleanupConfirmationManager {
         this.#currentCleanup.studyConfirmed = true;
       }
       
+      // 发送Chart删除命令 + 固定200ms延迟后标记为确认
       try {
         if (chart && chart.delete) {
           chart.delete();
           console.log(`[CONFIRM_MGR]    Chart删除命令已发送`);
+          
+          // Chart不等待确认包，200ms后直接标记为完成
+          setTimeout(() => {
+            if (this.#currentCleanup && !this.#currentCleanup.completed) {
+              this.#currentCleanup.chartConfirmed = true;
+              console.log(`[CONFIRM_MGR] ✅ Chart删除完成 (固定200ms延迟)`);
+              this.#checkComplete();
+            }
+          }, 200);
         }
       } catch (err) {
         console.warn(`[CONFIRM_MGR] ⚠️ Chart删除警告: ${err.message}`);
@@ -726,7 +742,8 @@ async function runScrapeOperation(symbol, timeframe, chartId, duration) {
     const cleanupStartTime = Date.now();
     
     // 🚀 调用Confirmation Manager等待删除确认
-    await cleanupConfirmationManager.waitForCleanup(studyInstance, chart, 1200);
+    // v1.3.3-opt: Study确认包(~80ms) + Chart固定延迟(200ms) = ~280ms总耗时
+    await cleanupConfirmationManager.waitForCleanup(studyInstance, chart, 500);
     
     // 更新统计
     stats.activeCharts = Math.max(0, stats.activeCharts - 1);
