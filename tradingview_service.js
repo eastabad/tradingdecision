@@ -753,6 +753,18 @@ app.post('/scrape', async (req, res) => {
     }
 
     console.log(`[REQUEST] 📊 采集请求: ${symbol} ${timeframe}分钟`);
+    
+    // 🚨 自动检测Study泄漏，超过阈值时自动重置
+    const activeStudies = stats.studiesCreated - stats.studiesDeleted;
+    if (activeStudies > 50) {
+      console.warn(`[WARN] ⚠️ 检测到Study泄漏 (活跃: ${activeStudies})，自动触发重置...`);
+      await handleClientDisconnect();
+      // 重置统计
+      stats.studiesCreated = 0;
+      stats.studiesDeleted = 0;
+      stats.activeCharts = 0;
+      console.log('[RESET] ✅ 自动重置完成，继续采集');
+    }
 
     // 🚀 直接采集（库支持并发 - 连接多路复用）
     // 每个Chart有独立的cs_ID，Client的onmessage会正确分发数据
@@ -815,6 +827,40 @@ app.post('/scrape', async (req, res) => {
 });
 
 /**
+ * POST /reset - 强制重置TradingView连接（清理所有残留资源）
+ */
+app.post('/reset', async (req, res) => {
+  try {
+    console.log('[RESET] 🔄 收到强制重置请求，清理所有资源...');
+    
+    // 强制重连，清空所有Study和Chart
+    await handleClientDisconnect();
+    
+    res.json({
+      success: true,
+      message: 'TradingView连接已重置，所有残留资源已清理',
+      stats: {
+        studiesCleared: stats.studiesCreated - stats.studiesDeleted,
+        chartsCleared: stats.activeCharts
+      }
+    });
+    
+    // 重置统计计数器
+    stats.studiesCreated = 0;
+    stats.studiesDeleted = 0;
+    stats.activeCharts = 0;
+    
+    console.log('[RESET] ✅ 资源清理完成，统计计数器已重置');
+  } catch (error) {
+    console.error('[RESET] ❌ 重置失败:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+/**
  * GET /health - 健康检查端点
  */
 app.get('/health', (req, res) => {
@@ -822,12 +868,21 @@ app.get('/health', (req, res) => {
   const successRate = stats.totalRequests > 0 
     ? (stats.successfulRequests / stats.totalRequests * 100).toFixed(2)
     : 0;
+  
+  const activeStudies = stats.studiesCreated - stats.studiesDeleted;
+  
+  // 🚨 检测Study泄漏警告
+  let warning = null;
+  if (activeStudies > 10) {
+    warning = `检测到Study泄漏！活跃Study数: ${activeStudies}，建议调用 POST /reset 清理资源`;
+  }
 
   res.json({
     status: clientInitialized ? 'healthy' : (isReconnecting ? 'reconnecting' : 'unhealthy'),
     initialized: clientInitialized,
     initializationError: initializationError,
     uptime: `${uptime}秒`,
+    warning: warning,  // 🚨 泄漏警告
     reconnect: {
       isReconnecting: isReconnecting,
       reconnectAttempts: reconnectAttempts,
@@ -846,7 +901,7 @@ app.get('/health', (req, res) => {
       maxConcurrentCharts: stats.maxConcurrentCharts,  // 🔒 历史最大并发Chart数
       studiesCreated: stats.studiesCreated,  // 🔒 累计创建的Study数量
       studiesDeleted: stats.studiesDeleted,  // 🔒 累计删除的Study数量
-      activeStudies: stats.studiesCreated - stats.studiesDeleted  // 🔒 当前活跃Study数量
+      activeStudies: activeStudies  // 🔒 当前活跃Study数量
     },
     timestamp: new Date().toISOString()
   });
@@ -858,12 +913,20 @@ app.get('/health', (req, res) => {
 app.get('/', (req, res) => {
   res.json({
     service: 'TradingView数据采集微服务',
-    version: '1.0.0',
+    version: '1.1.0',
     status: clientInitialized ? 'running' : 'initializing',
     endpoints: {
-      scrape: 'POST /scrape',
-      health: 'GET /health'
-    }
+      scrape: 'POST /scrape - 采集指标数据',
+      health: 'GET /health - 健康检查（含泄漏检测）',
+      reset: 'POST /reset - 强制重置连接（清理所有残留资源）'
+    },
+    features: [
+      '零冷启动（session复用）',
+      '并发采集（最多5个Chart）',
+      '自动清理（Study泄漏检测）',
+      '自动重连（session断线恢复）',
+      '自动重置（activeStudies>50时自动清理）'
+    ]
   });
 });
 
