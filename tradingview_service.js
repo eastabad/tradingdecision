@@ -512,34 +512,58 @@ async function scrapeData(symbol, timeframe, chartId, duration = 15) {
 
   // 🔒 确保cleanup只执行一次（防止重复调用）
   let cleanupCalled = false;
+  
+  /**
+   * 🚀 v1.3.0 Plan A: 串行化清理 + 延迟 + 强制reset
+   * 
+   * 关键发现（via Architect）：
+   * - study.remove()和chart.delete()是同步void函数，不返回Promise
+   * - 它们只是将JSON-RPC消息推送到WebSocket
+   * - TradingView服务器通过packet确认删除（study_delete_session）
+   * 
+   * Plan A修复策略：
+   * 1. 同步调用remove()/delete()
+   * 2. 添加750ms延迟让服务器处理删除
+   * 3. 串行化cleanup执行（通过cleanupCalled互斥）
+   * 4. 在/scrape端点中，activeStudies>20时强制reset
+   */
   const cleanup = () => {
     if (cleanupCalled) return;
     cleanupCalled = true;
     
-    // ✅ 关键修复：先删除Study实例（避免"maximum studies per chart"错误）
+    const cleanupStartTime = Date.now();
+    
+    // ✅ 步骤1：同步删除Study实例（发送WebSocket命令）
     try {
       if (studyInstance && studyInstance.remove) {
-        studyInstance.remove();
+        console.log('[CLEANUP] 🗑️ 删除Study实例（发送命令到TradingView）...');
+        studyInstance.remove();  // 同步void函数
         stats.studiesDeleted++;
-        console.log(`[INFO] 🗑️ Study实例已删除 (总删除: ${stats.studiesDeleted})`);
+        console.log(`[CLEANUP] ✅ Study删除命令已发送 (总删除: ${stats.studiesDeleted})`);
       }
     } catch (studyErr) {
-      console.log(`[WARN] Study remove警告: ${studyErr.message}`);
+      console.log(`[CLEANUP] ⚠️ Study删除警告: ${studyErr.message}`);
     }
     
-    // ✅ 然后删除Chart实例（释放服务器资源，避免cs_ID累积）
+    // ✅ 步骤2：同步删除Chart实例（发送WebSocket命令）
     try {
       if (chart && chart.delete) {
-        chart.delete();
-        console.log(`[INFO] 🗑️ Chart实例已删除`);
+        console.log('[CLEANUP] 🗑️ 删除Chart实例（发送命令到TradingView）...');
+        chart.delete();  // 同步void函数
+        console.log(`[CLEANUP] ✅ Chart删除命令已发送`);
       }
     } catch (deleteErr) {
       // delete() 可能触发 unknown_session_id 确认包，已在全局 onError 中过滤
-      console.log(`[INFO] Chart delete触发预期响应: ${deleteErr.message}`);
+      console.log(`[CLEANUP] ℹ️ Chart delete触发预期响应: ${deleteErr.message}`);
     }
     
-    stats.activeCharts = Math.max(0, stats.activeCharts - 1);
-    console.log(`[INFO] ✅ Chart采集完成（活跃Charts: ${stats.activeCharts}）`);
+    // ✅ 步骤3：添加延迟，让TradingView服务器处理删除
+    // 关键：给服务器750ms时间处理WebSocket删除命令
+    setTimeout(() => {
+      stats.activeCharts = Math.max(0, stats.activeCharts - 1);
+      const elapsed = Date.now() - cleanupStartTime;
+      console.log(`[CLEANUP] ✅ 清理完成（活跃Charts: ${stats.activeCharts}, 耗时: ${elapsed}ms）`);
+    }, 750);  // 750ms延迟
   };
 
   return new Promise((resolve, reject) => {
@@ -754,10 +778,11 @@ app.post('/scrape', async (req, res) => {
 
     console.log(`[REQUEST] 📊 采集请求: ${symbol} ${timeframe}分钟`);
     
-    // 🚨 自动检测Study泄漏，超过阈值时自动重置
+    // 🚨 Plan A: 降低阈值到20，更早触发reset（原50太晚）
     const activeStudies = stats.studiesCreated - stats.studiesDeleted;
-    if (activeStudies > 50) {
-      console.warn(`[WARN] ⚠️ 检测到Study泄漏 (活跃: ${activeStudies})，自动触发重置...`);
+    if (activeStudies > 20) {
+      console.warn(`[WARN] 🔥 检测到Study泄漏 (活跃: ${activeStudies})，立即触发强制重置...`);
+      console.warn(`[WARN] Plan A防护：阈值从50降至20，防止TradingView限制`);
       await handleClientDisconnect();
       // 重置统计
       stats.studiesCreated = 0;
@@ -798,6 +823,23 @@ app.post('/scrape', async (req, res) => {
     };
 
     console.error('[ERROR] 采集失败:', error);
+    
+    // 🚨 Plan A: 检测"maximum studies"错误，立即触发reset
+    if (error.message && error.message.toLowerCase().includes('maximum number of studies')) {
+      console.error('[ERROR] 🔥 检测到TradingView Study限制错误！');
+      console.error(`[ERROR] 本地计数: 创建=${stats.studiesCreated}, 删除=${stats.studiesDeleted}, 活跃=${stats.studiesCreated - stats.studiesDeleted}`);
+      console.error('[ERROR] 服务器端Study累积过多，立即触发完全重置...');
+      
+      // 不等待，立即触发重连
+      handleClientDisconnect();
+      
+      return res.status(503).json({
+        success: false,
+        error: 'TradingView study limit reached - service resetting',
+        retryAfter: 10, // 建议10秒后重试（给reset时间）
+        details: 'Maximum studies per chart exceeded. System is clearing all resources.'
+      });
+    }
     
     // 🔒 关键修复：重连期间返回503，让客户端知道需要重试
     if (error.message.includes('temporarily unavailable') || error.message.includes('reconnecting')) {
@@ -1220,7 +1262,7 @@ app.get('/diagnose', async (req, res) => {
 app.get('/', (req, res) => {
   res.json({
     service: 'TradingView数据采集微服务',
-    version: '1.2.0',
+    version: '1.3.0',
     status: clientInitialized ? 'running' : 'initializing',
     endpoints: {
       scrape: 'POST /scrape - 采集指标数据',
@@ -1231,9 +1273,9 @@ app.get('/', (req, res) => {
     features: [
       '零冷启动（session复用）',
       '并发采集（最多5个Chart）',
-      '自动清理（Study泄漏检测）',
+      'Plan A防护（750ms cleanup延迟 + 阈值20自动reset）',
       '自动重连（session断线恢复）',
-      '自动重置（activeStudies>50时自动清理）',
+      'maximum studies错误自动重置',
       'Session诊断（快速检测认证问题）'
     ]
   });
