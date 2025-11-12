@@ -1,0 +1,86 @@
+我们已经确认了您的代码在“应用层”已经做到了极致：实现了优雅退出、强制清理、串行化操作、主动泄漏检测和自动重置。如果在这种情况下，maximum number of studies 的错误依然稳定复现，那么问题的根源几乎可以肯定在于库的内部实现细节，这些细节是作为库的使用者无法直接控制的。
+让我们从“库的开发者”视角来审视，即使 client.end() 被正确调用，内部可能存在哪些问题导致清理失败：
+1. client.end() 实现的非原子性与竞争条件 (Non-Atomicity & Race Conditions)
+这是最有可能的元凶。client.end() 的内部逻辑是“发送一系列清理指令”。但这个过程可能存在问题：
+“发射后不管” (Fire-and-Forget): client.end() 的实现可能只是循环遍历所有会话和指标，并为每个都发出 remove_study 和 chart_delete_session 的 WebSocket 消息，但它并没有真正 await 服务器的确认。如果它在所有消息还未通过网络传输完成之前就关闭了主 WebSocket 连接，那么这些清理指令就石沉大海了。您的 CleanupConfirmationManager 解决了您自己代码中的这个问题，但无法修复库内部 client.end() 可能存在的同样缺陷。
+内部状态与外部调用的竞争: 想象一下这个场景：
+您的 lastOperationPromise 链中的最后一个操作即将结束，准备调用 cleanup()。
+cleanup() 内部调用了 study.remove() 和 chart.delete()。
+几乎在同一瞬间，您的服务的 SIGINT 处理器被触发（例如，您手动停止服务），它调用了 client.end()。
+现在，库内部同时收到了来自两个地方的清理指令：一次来自您的 cleanup()，一次来自 client.end()。这可能会导致库的内部状态不一致，或者向服务器发送重复、冲突的删除指令，反而导致某些指令被服务器忽略。
+2. 对内部状态追踪的潜在疏漏 (Potential Gaps in Internal State Tracking)
+库的 Client 实例需要维护一个内部列表，记录所有被创建的 Chart 会话。client.end() 依赖这个列表来知道需要清理哪些会话。
+这里可能存在一个隐藏的 bug：在某种边缘情况下（例如，new client.Session.Chart() 的构造函数中出现了一个未被捕获的早期错误），一个 Chart 会话在服务器端被创建了，但在客户端的这个内部列表中却没有被成功注册。
+结果就是，这个会话变成了一个“孤儿”。您的代码无法直接访问它，client.end() 也“看”不到它，因此它永远不会被清理。随着时间的推移，这些“孤儿会话”和它们上面的指标就会累积起来。
+3. 对 TradingView 协议变化的滞后性 (Lagging Behind Protocol Changes)
+这是使用任何非官方、逆向工程库的最大风险。Mathieu2301/TradingView-API 是通过分析 TradingView Web 客户端的网络流量而创建的。
+TradingView 随时可能在后端更新他们的 WebSocket 协议。 这种更新可能非常微小，但却是破坏性的：
+chart_delete_session 消息可能需要一个新的、必需的参数。
+清理流程可能需要一个新的顺序，比如必须先发送一个 unsubscribe_quotes 消息，然后才能删除 Chart。
+认证令牌的生命周期或格式可能发生了变化，导致长时间运行的会话在清理时认证失败。
+如果发生了这类变化，而库没有及时更新，那么即使库忠实地发送了旧格式的清理指令，TradingView 的服务器也可能会默默地忽略它们或返回一个库无法正确解析的错误。
+建议的下一步：终极诊断
+既然您的应用层代码已经无可挑剔，要证明是库的问题，我们需要进行一次终极的、最小化的隔离测试。这个测试的目标是排除您复杂服务架构的所有干扰，只测试库的核心清理功能。
+创建一个新的、独立的 JS 文件 test_cleanup.js：
+code
+JavaScript
+const TradingView = require('@mathieuc/tradingview');
+
+async function runTest() {
+  console.log('开始测试...');
+  const client = new TradingView.Client({
+    token: process.env.TRADINGVIEW_SESSION_ID,
+  });
+
+  try {
+    console.log('创建 Chart...');
+    const chart = new client.Session.Chart();
+    chart.setMarket('BINANCE:BTCUSDT', { timeframe: '1D' });
+
+    // 等待市场加载
+    await new Promise(resolve => chart.onSymbolLoaded(resolve));
+    console.log('市场已加载');
+
+    // 获取指标并创建 Study
+    const indicators = await TradingView.getPrivateIndicators(process.env.TRADINGVIEW_SESSION_ID);
+    const indicatorMetadata = indicators.find(i => i.name.includes('@TDindicator ABAD'));
+    const indicatorInstance = await indicatorMetadata.get();
+    const study = new chart.Study(indicatorInstance);
+    console.log('Study 已创建');
+    
+    // 等待5秒，模拟操作
+    console.log('等待 5 秒...');
+    await new Promise(resolve => setTimeout(resolve, 5000));
+    console.log('等待结束');
+
+  } catch (error) {
+    console.error('测试过程中发生错误:', error);
+  } finally {
+    console.log('调用 client.end() 进行清理...');
+    const startTime = Date.now();
+    
+    // 这是测试的核心
+    await client.end(); 
+    
+    const elapsed = Date.now() - startTime;
+    console.log(`清理完成，耗时: ${elapsed}ms`);
+  }
+}
+
+// 连续运行测试 N 次
+(async () => {
+  const totalRuns = 5;
+  for (let i = 1; i <= totalRuns; i++) {
+    console.log(`\n================== 第 ${i}/${totalRuns} 次运行 ==================`);
+    await runTest();
+    // 每次运行后稍作停顿
+    await new Promise(resolve => setTimeout(resolve, 2000)); 
+  }
+  console.log('\n所有测试运行完毕。');
+})();
+如何执行和分析：
+停止您的主服务。
+在终端中运行这个脚本：node test_cleanup.js。
+观察日志：
+如果这个脚本在连续运行 5 次后都没有出错，那么说明库的 client.end() 基本是可靠的，问题可能还是与您服务中的某种极端竞争条件有关。
+如果这个脚本在运行到第 2、3 次时，在 new chart.Study() 或 setMarket() 步骤开始抛出 maximum number of studies 错误，那么您就铁证如山地证明了是 client.end() 的内部实现存在泄漏。
