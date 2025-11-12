@@ -1,0 +1,189 @@
+2025-11-12 05:31:24.22
+2e8093ca
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [2]: https://www.tradingview.com/chart/Joo0biWO/... (使用次数: 9)
+2025-11-12 05:31:24.22
+2e8093ca
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:QCOM 60
+2025-11-12 05:31:24.22
+2e8093ca
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-12 05:31:24.23
+2e8093ca
+User
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+2025-11-12 05:31:24.23
+2e8093ca
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [3]: https://www.tradingview.com/chart/VpDgMxod/... (使用次数: 9)
+2025-11-12 05:31:24.23
+2e8093ca
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:QCOM 240
+2025-11-12 05:31:24.23
+2e8093ca
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-12 05:31:24.25
+2e8093ca
+User
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+2025-11-12 05:31:24.25
+2e8093ca
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [4]: https://www.tradingview.com/chart/DyooFBfn/... (使用次数: 9)
+2025-11-12 05:31:24.25
+2e8093ca
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:QCOM 240
+2025-11-12 05:31:24.25
+2e8093ca
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-12 05:31:24.28
+2e8093ca
+User
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+2025-11-12 05:31:24.28
+2e8093ca
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [0]: https://www.tradingview.com/chart/mkVUNRgW/... (使用次数: 10)
+2025-11-12 05:31:24.28
+2e8093ca
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:QCOM D
+2025-11-12 05:31:24.28
+2e8093ca
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-12 05:31:24.29
+2e8093ca
+User
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+2025-11-12 05:31:24.29
+2e8093ca
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [1]: https://www.tradingview.com/chart/TGjcIVxo/... (使用次数: 10)
+2025-11-12 05:31:24.29
+2e8093ca
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:QCOM D
+2025-11-12 05:31:24.29
+2e8093ca
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-12 05:31:25.55
+2e8093ca
+User
+The maximum number of studies per chart has been reached for current subscription wdc-charts-free-3-tvbs-nb2wn-1@wdc-charts-free-3-tvbs-nb2wn-1
+2025-11-12 05:31:45.39
+2e8093ca
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-12 05:31:45.39
+2e8093ca
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-12 05:31:45.39
+2e8093ca
+User
+[WARN] study.periods长度: 0
+2025-11-12 05:31:45.39
+2e8093ca
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-12 05:31:45.60
+2e8093ca
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-12 05:31:45.60
+2e8093ca
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-12 05:31:45.60
+2e8093ca
+User
+INFO:signal_processor:⏱️ 等待 0.9 秒后重试...
+2025-11-12 05:31:46.46
+2e8093ca
+User
+INFO:signal_processor:🔄 第2次尝试（共3次）
+2025-11-12 05:31:46.64
+2e8093ca
+User
+The maximum number of studies per chart has been reached for current subscription wdc-charts-free-3-tvbs-nb2wn-1@wdc-charts-free-3-tvbs-nb2wn-1
+2025-11-12 05:32:06.48
+2e8093ca
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-12 05:32:06.48
+2e8093ca
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-12 05:32:06.48
+2e8093ca
+User
+[WARN] study.periods长度: 0
+2025-11-12 05:32:06.48
+2e8093ca
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-12 05:32:06.68
+2e8093ca
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-12 05:32:06.69
+2e8093ca
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-12 05:32:06.69
+2e8093ca
+User
+INFO:signal_processor:⏱️ 等待 1.1 秒后重试...
+2025-11-12 05:32:07.60
+2e8093ca
+User
+The maximum number of studies per chart has been reached for current subscription wdc-charts-free-3-tvbs-nb2wn-1@wdc-charts-free-3-tvbs-nb2wn-1
+2025-11-12 05:32:07.79
+2e8093ca
+User
+INFO:signal_processor:🔄 第2次尝试（共3次）
+
+2025-11-12 05:32:27.43
+2e8093ca
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-12 05:32:27.43
+2e8093ca
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-12 05:32:27.43
+2e8093ca
+User
+[WARN] study.periods长度: 0
+2025-11-12 05:32:27.43
+2e8093ca
+User
+[WARN] tvClient状态: initialized=true, reconnecting=false
+2025-11-12 05:32:27.64
+2e8093ca
+User
+INFO:httpx:HTTP Request: POST http://localhost:3001/scrape "HTTP/1.1 200 OK"
+2025-11-12 05:32:27.64
+2e8093ca
+User
+WARNING:signal_processor:⚠️ 微服务返回空数据（无有效指标）
+2025-11-12 05:32:27.64
+2e8093ca
+User
+INFO:signal_processor:⏱️ 等待 1.2 秒后重试...
+2025-11-12 05:32:28.53
+2e8093ca
+User
+The maximum number of studies per chart has been reached for current subscription wdc-charts-free-3-tvbs-nb2wn-1@wdc-charts-free-3-tvbs-nb2wn-1
+2025-11-12 05:32:28.81
+2e8093ca
+User
+INFO:signal_processor:🔄 第2次尝试（共3次）
