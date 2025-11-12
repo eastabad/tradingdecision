@@ -10,7 +10,7 @@
  */
 
 const express = require('express');
-const TradingView = require('@mathieuc/tradingview');
+const TradingView = require('@vendored/tradingview');
 const https = require('https');
 
 const app = express();

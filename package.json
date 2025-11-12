@@ -6,9 +6,12 @@
     "start": "node tradingview_scraper.js"
   },
   "dependencies": {
-    "@mathieuc/tradingview": "^3.5.2",
+    "@vendored/tradingview": "file:./vendor/tradingview",
+    "axios": "^1.5.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
-    "puppeteer": "^24.29.1"
+    "jszip": "^3.7.1",
+    "puppeteer": "^24.29.1",
+    "ws": "^7.4.3"
   }
 }
