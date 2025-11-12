@@ -54,7 +54,58 @@ TradingView Microservice (Port 3001)
 
 ## Recent Changes (Nov 12, 2025)
 
-### Subprocess Cleanup Fix - Isolated Chart Creation (v1.3.4) ✅ NEW
+### Dual-Mode Logging System ✅ NEW
+**Goal**: Provide comprehensive logging for both development and production environments
+
+**Problem**: 
+- Replit VM production environment has non-persistent `/tmp/` directory
+- File-based logs lost on VM restart
+- Need unified logging solution across environments
+
+**Implementation**:
+1. **Automatic Environment Detection**
+   - Detects production via `REPL_DEPLOYMENT` env variable
+   - Switches between file-based and memory-based logging
+   
+2. **Development Mode** (Current):
+   - ✅ Logs saved to `/tmp/logs/` files
+   - ✅ Supports multiple log files (FastAPI, TradingView)
+   - ✅ Downloadable log files
+   
+3. **Production Mode** (After deployment):
+   - ✅ In-memory log buffer (1000 recent entries)
+   - ✅ Captures all stdout/stderr logs
+   - ✅ Persistent across requests (within VM lifetime)
+   - ✅ Automatic rotation (FIFO buffer)
+   
+4. **Built-in Log Viewer** (`/logs`):
+   - 📊 Real-time log display with auto-refresh (5s)
+   - 🔍 Filter by level (ERROR/WARNING/INFO/ALL)
+   - 🔎 Keyword search
+   - 📈 Statistics dashboard (total/errors/warnings)
+   - 🎨 VS Code-style dark theme
+   - 📱 Mobile-responsive design
+
+**Access**:
+- Development: `http://localhost:5000/logs`
+- Production: `https://your-app.replit.app/logs`
+
+**Key Files**:
+- `log_collector.py` - Memory log handler for production
+- `templates/logs_viewer.html` - Web-based log viewer
+- `PRODUCTION_LOGS_GUIDE.md` - Complete documentation
+- `LOGS_VIEWER_GUIDE.md` - Usage instructions
+
+**Benefits**:
+- ✅ Unified logging interface across environments
+- ✅ No dependency on Replit Publishing Logs UI
+- ✅ Real-time monitoring with auto-refresh
+- ✅ Production-ready without persistent file system
+- ✅ 1000-entry buffer sufficient for debugging
+
+---
+
+### Subprocess Cleanup Fix - Isolated Chart Creation (v1.3.4) ✅
 **Problem**: Subprocess mode (microservice backup) shared same chart URL pool with microservice, causing:
 - Chart URL pool conflicts (Subprocess leaves Studies → Microservice hits "maximum studies per chart")
 - Study accumulation when processing multiple stocks

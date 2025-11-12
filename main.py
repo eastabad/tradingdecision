@@ -1435,81 +1435,150 @@ async def logs_viewer_page(request: Request):
 
 @app.get("/api/logs/files")
 async def get_log_files():
-    """获取所有日志文件列表"""
+    """
+    获取所有日志文件列表
+    生产环境返回内存日志，开发环境返回文件列表
+    """
     import glob
     
-    log_files = []
-    log_dir = "/tmp/logs/"
+    # 检测是否在生产环境
+    is_production = os.getenv('REPL_DEPLOYMENT', '') != ''
     
-    if os.path.exists(log_dir):
-        for filepath in sorted(glob.glob(f"{log_dir}*.log"), reverse=True):
-            stat = os.stat(filepath)
-            size_kb = stat.st_size / 1024
-            
-            log_files.append({
-                "name": os.path.basename(filepath),
-                "path": filepath,
-                "size": f"{size_kb:.1f} KB",
-                "modified": datetime.fromtimestamp(stat.st_mtime).strftime("%Y-%m-%d %H:%M:%S")
-            })
-    
-    return {"files": log_files}
+    if is_production:
+        # 生产环境：返回内存日志选项
+        from log_collector import get_log_stats
+        stats = get_log_stats()
+        
+        return {
+            "files": [{
+                "name": "生产环境实时日志 (stdout/stderr)",
+                "path": "memory",
+                "size": f"~{stats['total']} 条日志",
+                "modified": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            }],
+            "environment": "production"
+        }
+    else:
+        # 开发环境：返回文件列表
+        log_files = []
+        log_dir = "/tmp/logs/"
+        
+        if os.path.exists(log_dir):
+            for filepath in sorted(glob.glob(f"{log_dir}*.log"), reverse=True):
+                stat = os.stat(filepath)
+                size_kb = stat.st_size / 1024
+                
+                log_files.append({
+                    "name": os.path.basename(filepath),
+                    "path": filepath,
+                    "size": f"{size_kb:.1f} KB",
+                    "modified": datetime.fromtimestamp(stat.st_mtime).strftime("%Y-%m-%d %H:%M:%S")
+                })
+        
+        return {
+            "files": log_files,
+            "environment": "development"
+        }
 
 
 @app.get("/api/logs/content")
 async def get_log_content(
-    file: str,
+    file: str = "",
     level: str = "ALL",
     search: str = "",
     lines: int = 500
 ):
     """
     获取日志文件内容
+    自动检测环境：
+    - 生产环境：从内存缓冲区读取stdout日志
+    - 开发环境：从/tmp/logs/文件读取
     
     参数:
-    - file: 日志文件路径
+    - file: 日志文件路径（开发环境使用）
     - level: 过滤级别 (ALL/ERROR/WARNING/INFO)
     - search: 搜索关键词
     - lines: 返回最后N行
     """
     try:
-        if not os.path.exists(file):
-            return {"logs": [], "stats": {"total": 0, "errors": 0, "warnings": 0, "file_size": "0 KB"}}
+        # 检测是否在生产环境
+        is_production = os.getenv('REPL_DEPLOYMENT', '') != ''
         
-        # 读取文件
-        with open(file, 'r', encoding='utf-8') as f:
-            all_lines = f.readlines()
-        
-        # 获取最后N行
-        recent_lines = all_lines[-lines:] if len(all_lines) > lines else all_lines
-        
-        # 过滤级别
-        if level != "ALL":
-            recent_lines = [line for line in recent_lines if level in line]
-        
-        # 搜索关键词
-        if search:
-            recent_lines = [line for line in recent_lines if search.lower() in line.lower()]
-        
-        # 统计
-        error_count = sum(1 for line in recent_lines if 'ERROR' in line)
-        warning_count = sum(1 for line in recent_lines if 'WARNING' in line)
-        
-        file_size_kb = os.path.getsize(file) / 1024
-        
-        return {
-            "logs": [line.rstrip() for line in recent_lines],
-            "stats": {
-                "total": len(recent_lines),
-                "errors": error_count,
-                "warnings": warning_count,
-                "file_size": f"{file_size_kb:.1f} KB"
+        if is_production:
+            # 生产环境：从内存读取
+            from log_collector import get_logs, get_log_stats
+            
+            logs = get_logs(level=level, search=search, lines=lines)
+            stats = get_log_stats()
+            
+            return {
+                "logs": [log['raw'] for log in logs],
+                "stats": {
+                    "total": stats['total'],
+                    "errors": stats['errors'],
+                    "warnings": stats['warnings'],
+                    "file_size": "N/A (内存)",
+                    "source": "生产环境 (stdout/stderr)"
+                }
             }
-        }
+        else:
+            # 开发环境：从文件读取
+            if not file or not os.path.exists(file):
+                return {
+                    "logs": [],
+                    "stats": {
+                        "total": 0,
+                        "errors": 0,
+                        "warnings": 0,
+                        "file_size": "0 KB",
+                        "source": "开发环境 (文件)"
+                    }
+                }
+            
+            # 读取文件
+            with open(file, 'r', encoding='utf-8') as f:
+                all_lines = f.readlines()
+            
+            # 获取最后N行
+            recent_lines = all_lines[-lines:] if len(all_lines) > lines else all_lines
+            
+            # 过滤级别
+            if level != "ALL":
+                recent_lines = [line for line in recent_lines if level in line]
+            
+            # 搜索关键词
+            if search:
+                recent_lines = [line for line in recent_lines if search.lower() in line.lower()]
+            
+            # 统计
+            error_count = sum(1 for line in recent_lines if 'ERROR' in line)
+            warning_count = sum(1 for line in recent_lines if 'WARNING' in line)
+            
+            file_size_kb = os.path.getsize(file) / 1024
+            
+            return {
+                "logs": [line.rstrip() for line in recent_lines],
+                "stats": {
+                    "total": len(recent_lines),
+                    "errors": error_count,
+                    "warnings": warning_count,
+                    "file_size": f"{file_size_kb:.1f} KB",
+                    "source": "开发环境 (文件)"
+                }
+            }
         
     except Exception as e:
         logger.error(f"读取日志失败: {e}")
-        return {"logs": [], "stats": {"total": 0, "errors": 0, "warnings": 0, "file_size": "0 KB"}}
+        return {
+            "logs": [],
+            "stats": {
+                "total": 0,
+                "errors": 0,
+                "warnings": 0,
+                "file_size": "0 KB",
+                "source": "错误"
+            }
+        }
 
 
 @app.get("/api/logs/download")
