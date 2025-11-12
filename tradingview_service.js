@@ -49,7 +49,11 @@ const stats = {
   activeCharts: 0,  // 🔒 追踪活跃Chart数量（session监控）
   maxConcurrentCharts: 0,  // 🔒 历史最大并发Chart数
   studiesCreated: 0,  // 🔒 累计创建的Study数量
-  studiesDeleted: 0   // 🔒 累计删除的Study数量
+  studiesDeleted: 0,  // 🔒 累计删除的Study数量
+  // 📊 当前Session统计（每次重连后重置）
+  sessionStudiesCreated: 0,
+  sessionStudiesDeleted: 0,
+  sessionStartTime: new Date()
 };
 
 // 🔒 请求队列：已弃用（保留代码用于回退）
@@ -202,6 +206,60 @@ async function initializeTradingViewClient(isReconnect = false) {
           return;
         }
         
+        // 🔥 关键监控：检测"maximum studies"错误并立即重启client
+        // 🔒 Architect建议：使用更精确的匹配条件，避免误报
+        const errorStrLower = errorStr.toLowerCase();
+        const isMaxStudiesError = 
+          errorStrLower.includes('maximum') && 
+          errorStrLower.includes('studies') && 
+          errorStrLower.includes('chart');
+        
+        if (isMaxStudiesError) {
+          // 🔒 Architect建议：检查isReconnecting标志，防止重复告警
+          if (isReconnecting) {
+            console.log('[INFO] ⚠️ 检测到maximum studies错误，但已在重连中，跳过重复处理');
+            return;
+          }
+          
+          console.error('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+          console.error('[CRITICAL] 🚨 检测到Study泄漏错误！');
+          console.error('[CRITICAL] 错误: The maximum number of studies per chart has been reached');
+          console.error('[CRITICAL] 原因: Chart未正确清理，Studies累积超过TradingView限制');
+          console.error('[CRITICAL] 操作: 立即重启TradingView Client以清空所有Studies');
+          console.error('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+          
+          // 🔒 Architect建议：使用Session级别统计，更准确反映当前泄漏情况
+          const sessionLeak = stats.sessionStudiesCreated - stats.sessionStudiesDeleted;
+          const totalLeak = stats.studiesCreated - stats.studiesDeleted;
+          const sessionDuration = ((Date.now() - stats.sessionStartTime.getTime()) / 1000 / 60).toFixed(1);
+          
+          console.error(`[STATS] 当前Session (运行${sessionDuration}分钟):`);
+          console.error(`[STATS]   - 创建: ${stats.sessionStudiesCreated}, 删除: ${stats.sessionStudiesDeleted}, 泄漏: ${sessionLeak}`);
+          console.error(`[STATS] 历史累计:`);
+          console.error(`[STATS]   - 创建: ${stats.studiesCreated}, 删除: ${stats.studiesDeleted}, 泄漏: ${totalLeak}`);
+          console.error(`[STATS] activeCharts=${stats.activeCharts}`);
+          
+          // 发送Discord告警通知（非阻塞）
+          sendDiscordNotification(
+            '🚨 Study泄漏检测 - Client自动重启',
+            `检测到TradingView "maximum studies" 错误\n\n` +
+            `**当前Session (${sessionDuration}分钟)**\n` +
+            `- 创建: ${stats.sessionStudiesCreated} Studies\n` +
+            `- 删除: ${stats.sessionStudiesDeleted} Studies\n` +
+            `- 泄漏: ${sessionLeak} Studies\n\n` +
+            `**历史累计**\n` +
+            `- 总泄漏: ${totalLeak} Studies\n` +
+            `- 活跃Charts: ${stats.activeCharts}\n\n` +
+            `✅ 正在自动重启Client以清空所有Studies`,
+            0xFFA500 // 橙色告警
+          );
+          
+          // 立即触发Client重启（完全清空所有Studies）
+          console.error('[CRITICAL] ⚡ 触发Client重启...');
+          handleClientDisconnect();
+          return;
+        }
+        
         // 🔍 详细错误日志（捕获所有参数）
         console.error('[ERROR] ❌ TradingView客户端错误（详细）:');
         console.error('[ERROR] 参数数量:', args.length);
@@ -245,7 +303,14 @@ async function initializeTradingViewClient(isReconnect = false) {
     if (isReconnect) {
       lastReconnectTime = new Date();
       stats.reconnectCount++;
+      
+      // 🔒 Architect建议：重置Session级别统计
+      stats.sessionStudiesCreated = 0;
+      stats.sessionStudiesDeleted = 0;
+      stats.sessionStartTime = new Date();
+      
       console.log('[INFO] 🔄 TradingView Session重连成功');
+      console.log('[INFO] 📊 Session统计已重置（用于准确追踪泄漏）');
       
       reconnectAttempts = 0;
       isReconnecting = false;
@@ -611,7 +676,8 @@ class CleanupConfirmationManager {
         if (studyInstance && studyInstance.remove) {
           studyInstance.remove();
           stats.studiesDeleted++;
-          console.log(`[CONFIRM_MGR]    Study删除命令已发送 (总删除: ${stats.studiesDeleted})`);
+          stats.sessionStudiesDeleted++;  // 📊 Session统计
+          console.log(`[CONFIRM_MGR]    Study删除命令已发送 (总删除: ${stats.studiesDeleted}, Session: ${stats.sessionStudiesDeleted})`);
         }
       } catch (err) {
         console.warn(`[CONFIRM_MGR] ⚠️ Study删除警告: ${err.message}`);
@@ -839,7 +905,9 @@ async function runScrapeOperation(symbol, timeframe, chartId, duration) {
         // 创建Study对象（此时WebSocket订阅已就绪）
         const study = new chart.Study(indicatorInstance);
         stats.studiesCreated++;
-        console.log(`[INFO] ✅ Study实例已创建 (总创建: ${stats.studiesCreated}, 活跃: ${stats.studiesCreated - stats.studiesDeleted})`);
+        stats.sessionStudiesCreated++;  // 📊 Session统计
+        const sessionLeak = stats.sessionStudiesCreated - stats.sessionStudiesDeleted;
+        console.log(`[INFO] ✅ Study实例已创建 (总创建: ${stats.studiesCreated}, Session泄漏: ${sessionLeak})`);
         
         // ✅ 保存Study实例引用（用于cleanup删除）
         studyInstance = study;
@@ -1353,6 +1421,7 @@ app.get('/diagnose', async (req, res) => {
       
       test5.details.studyCreated = true;
       stats.studiesCreated++; // 临时增加计数
+      stats.sessionStudiesCreated++;  // 📊 Session统计
       
       // 等待数据流（最关键）
       const dataReceived = await new Promise((resolve) => {
@@ -1388,6 +1457,7 @@ app.get('/diagnose', async (req, res) => {
       try {
         testStudy.remove();
         stats.studiesDeleted++;
+        stats.sessionStudiesDeleted++;  // 📊 Session统计
         testChart.delete();
       } catch (e) {
         console.warn('[DIAGNOSE] 清理失败:', e.message);

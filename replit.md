@@ -54,7 +54,52 @@ TradingView Microservice (Port 3001)
 
 ## Recent Changes (Nov 12, 2025)
 
-### Dual-Mode Logging System ✅ NEW
+### Study Leak Auto-Recovery System ✅ NEW
+**Goal**: Automatic detection and recovery from TradingView "maximum studies" errors
+
+**Implementation** (Architect审查通过 ✅):
+1. **Precise Error Detection**
+   - Three-keyword matching: "maximum" + "studies" + "chart"
+   - Prevents false triggers from other "studies" messages
+   - isReconnecting guard prevents duplicate alerts
+   
+2. **Session-Level Statistics**
+   - `sessionStudiesCreated`/`sessionStudiesDeleted` reset on reconnect
+   - Accurate leak tracking (current session vs historical)
+   - Session duration display for leak rate analysis
+   
+3. **Automatic Recovery**
+   - Instant client restart on detection
+   - Discord notification with detailed diagnostics
+   - Non-blocking notification (never delays restart)
+   
+4. **Enhanced Diagnostics**
+   - Current Session stats (running time, create/delete/leak)
+   - Historical cumulative stats
+   - Active charts count
+
+**Architect Improvements**:
+- ✅ More precise detection (added "chart" keyword)
+- ✅ Race condition protection (isReconnecting check)
+- ✅ Accurate statistics (session-level reset)
+- ✅ Better diagnostics (session vs historical split)
+
+**Triple Protection System**:
+```
+Layer 1: CleanupConfirmationManager (750ms delay)
+  ↓ (if failed)
+Layer 2: activeStudies threshold (>20 triggers reset)
+  ↓ (if failed)
+Layer 3: maximum studies error monitor (instant recovery)
+```
+
+**Key Files**:
+- `tradingview_service.js` - Error monitoring & auto-restart
+- `STUDY_LEAK_AUTO_RECOVERY.md` - Complete documentation
+
+---
+
+### Dual-Mode Logging System ✅
 **Goal**: Provide comprehensive logging for both development and production environments
 
 **Problem**: 
