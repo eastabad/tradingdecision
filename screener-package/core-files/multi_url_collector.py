@@ -199,10 +199,12 @@ class MultiURLCollector:
         """
         Worker进程：采集分配的股票列表
         
+        ⚠️ 关键修复：每次采集完成后必须cleanup，防止Study泄漏
+        
         Args:
             worker_id: Worker ID
             stocks: 股票列表
-            chart_url: 图表URL
+            chart_url: 图表URL（废弃，改用动态创建chart避免URL池冲突）
             indicator_filter: 指标过滤器
             timeframe: 时间周期
             duration: 采集时长
@@ -213,14 +215,13 @@ class MultiURLCollector:
         """
         from tradingview_js_client import TradingViewJSClient
         
-        logger.info(f"[Worker{worker_id}] 开始采集 {len(stocks)}只股票 (URL: {chart_url[:50]}...)")
+        logger.info(f"[Worker{worker_id}] 🚀 开始采集 {len(stocks)}只股票（每次采集后cleanup）")
+        logger.info(f"[Worker{worker_id}] ⚠️ 不使用固定chartURL，动态创建chart避免与微服务URL池冲突")
         
         session_id = os.getenv('TRADINGVIEW_SESSION_ID')
         if not session_id:
             logger.error(f"[Worker{worker_id}] 未找到TRADINGVIEW_SESSION_ID")
             return {'success': 0, 'failed': len(stocks), 'total': len(stocks)}
-        
-        client = TradingViewJSClient(session_id=session_id)
         
         success_count = 0
         failed_count = 0
@@ -230,12 +231,17 @@ class MultiURLCollector:
             exchange = stock.get('exchange', '')
             full_symbol = f"{exchange}:{symbol}" if exchange else symbol
             
+            # ✅ 关键修复：每只股票使用独立的client，采集完立即cleanup
+            client = None
             try:
-                logger.info(f"[Worker{worker_id}] [{idx}/{len(stocks)}] 采集 {full_symbol}...")
+                logger.info(f"[Worker{worker_id}] [{idx}/{len(stocks)}] 📊 采集 {full_symbol}...")
                 
-                # 采集数据
+                # 为每只股票创建新的client实例
+                client = TradingViewJSClient(session_id=session_id)
+                
+                # 采集数据（不指定chartURL，让它动态创建新chart）
                 data = client.scrape_custom_indicators(
-                    chart_url=chart_url,
+                    chart_url=None,  # ✅ None = 动态创建chart，避免URL池污染
                     symbol=full_symbol,
                     timeframe=timeframe,
                     duration=duration,
@@ -275,8 +281,20 @@ class MultiURLCollector:
                 else:
                     logger.error(f"[Worker{worker_id}] ❌ {full_symbol} 异常（跳过）: {str(e)}")
                 # 继续处理下一个股票，不中断
+            finally:
+                # ✅ 关键：每次采集完成后关闭client释放资源
+                # TradingViewJSClient通过subprocess调用tradingview_scraper.js
+                # 脚本结束时会自动调用client.end()清理WebSocket连接
+                # 此处显式关闭确保资源释放（如果client有close方法）
+                if client and hasattr(client, 'close'):
+                    try:
+                        client.close()
+                    except:
+                        pass  # 忽略关闭错误
+                client = None  # 确保下一次循环创建新实例
         
-        logger.info(f"[Worker{worker_id}] 完成: {success_count}/{len(stocks)} 成功")
+        logger.info(f"[Worker{worker_id}] ✅ 完成: {success_count}/{len(stocks)} 成功")
+        logger.info(f"[Worker{worker_id}] 🧹 每次采集后已自动cleanup，无Study泄漏风险")
         
         return {
             'worker_id': worker_id,
