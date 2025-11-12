@@ -52,9 +52,48 @@ TradingView Microservice (Port 3001)
 5. **Forward to Target API**: Only approved signals
 6. **Web Dashboard**: Rule management, signal history, manual testing
 
+## Recent Changes (Nov 12, 2025)
+
+### Subprocess Cleanup Fix - Isolated Chart Creation (v1.3.4) ✅ NEW
+**Problem**: Subprocess mode (microservice backup) shared same chart URL pool with microservice, causing:
+- Chart URL pool conflicts (Subprocess leaves Studies → Microservice hits "maximum studies per chart")
+- Study accumulation when processing multiple stocks
+- URL pool contamination between modes
+
+**Solution - Plan A Implementation**:
+1. **Dynamic Chart Creation**: `chart_url=None` forces each scrape to create fresh chart
+   - No shared URL pool between Subprocess and Microservice
+   - Complete isolation prevents cross-mode interference
+   
+2. **Per-Stock Client Isolation**: Each stock gets independent `TradingViewJSClient` instance
+   - Fresh WebSocket connection per symbol
+   - Guaranteed cleanup via subprocess exit
+   
+3. **Automatic Cleanup**: `tradingview_scraper.js` calls `client.end()` on completion
+   - WebSocket closed after each scrape
+   - Zero Study leakage risk
+   
+4. **Finally Block Safety**: Explicit cleanup in exception handling
+   ```python
+   finally:
+       if client and hasattr(client, 'close'):
+           client.close()
+       client = None  # Force new instance next iteration
+   ```
+
+**Architect Review**: ✅ PASS - "Subprocess flow no longer consumes microservice URL pool, eliminating accidental cross-mode interference"
+
+**Benefits**:
+- ✅ **Zero Study leakage** (dynamic chart creation + auto cleanup)
+- ✅ **URL pool isolation** (Subprocess vs Microservice fully separated)
+- ✅ **Reliable fallback** (Subprocess mode safe for production use)
+- ✅ **Resource efficiency** (each subprocess cleans up completely)
+
+---
+
 ## Recent Changes (Nov 11, 2025)
 
-### TradingView Study Leakage Fix - Plan A (v1.3.0) ✅ NEW
+### TradingView Study Leakage Fix - Plan A (v1.3.0) ✅
 **Critical Bug**: Production hitting TradingView's "maximum studies per chart" limit (~250 studies) causing service failures
 
 **Root Cause Analysis**:
