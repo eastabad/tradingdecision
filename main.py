@@ -1184,40 +1184,26 @@ async def multi_timeframe_test_api(request: Request):
         
         logger.info(f"📊 使用symbol: {full_symbol}")
         
-        # 步骤1：并发采集所有需要的时间框架数据
+        # 步骤1：并发采集5个时间框架数据（HTF直接复用）
         logger.info("=" * 80)
-        logger.info("🚀 步骤1/3: 并发采集5个级别 + 4个HTF数据（共9个时间框架）")
+        logger.info("🚀 步骤1/3: 并发采集5个时间框架（HTF数据复用，避免重复采集）")
         logger.info("=" * 80)
         
         collection_start = time.time()
         
-        # 创建所有采集任务
+        # 只采集5个current时间框架（HTF将直接复用）
         tasks = []
-        task_mapping = {}  # 用于映射任务到时间框架
+        timeframe_list = ['5', '15', '60', '240', 'D']
         
-        for tf_config in timeframes:
-            current_tf = tf_config['current']
-            htf_tf = tf_config['htf']
-            
-            # 当前级别数据
+        for tf in timeframe_list:
             task = asyncio.create_task(
-                processor._collect_htf_data(full_symbol, current_tf),
-                name=f"current_{current_tf}"
+                processor._collect_htf_data(full_symbol, tf),
+                name=f"current_{tf}"
             )
             tasks.append(task)
-            task_mapping[len(tasks) - 1] = ('current', current_tf)
-            
-            # HTF数据（除了日线）
-            if htf_tf:
-                task = asyncio.create_task(
-                    processor._collect_htf_data(full_symbol, htf_tf),
-                    name=f"htf_{htf_tf}"
-                )
-                tasks.append(task)
-                task_mapping[len(tasks) - 1] = ('htf', htf_tf)
         
-        logger.info(f"📊 启动 {len(tasks)} 个并发采集任务...")
-        logger.info("⏱️ 预计耗时: 20-25秒（并发模式）")
+        logger.info(f"📊 启动 {len(tasks)} 个并发采集任务（5个时间框架）...")
+        logger.info("⏱️ 预计耗时: 12-15秒（并发模式，无重复采集）")
         
         # 等待所有任务完成
         results = await asyncio.gather(*tasks, return_exceptions=True)
@@ -1225,11 +1211,11 @@ async def multi_timeframe_test_api(request: Request):
         collection_time = round(time.time() - collection_start, 2)
         logger.info(f"✅ 数据采集完成，耗时: {collection_time}秒")
         
-        # 整理采集结果
+        # 整理采集结果到data_cache
         data_cache = {}
         for idx, result in enumerate(results):
-            data_type, tf = task_mapping[idx]
-            key = f"{data_type}_{tf}"
+            tf = timeframe_list[idx]
+            key = f"current_{tf}"
             
             if isinstance(result, Exception):
                 logger.error(f"❌ {key} 采集失败: {result}")
@@ -1238,6 +1224,23 @@ async def multi_timeframe_test_api(request: Request):
                 data_cache[key] = result
                 indicator_count = len(result) if result else 0
                 logger.info(f"   ✅ {key}: {indicator_count}个指标")
+        
+        # HTF数据复用映射（5分钟用15分钟，15分钟用1小时，...）
+        htf_mapping = {
+            '5': '15',    # 5分钟的HTF是15分钟
+            '15': '60',   # 15分钟的HTF是1小时
+            '60': '240',  # 1小时的HTF是4小时
+            '240': 'D',   # 4小时的HTF是日线
+        }
+        
+        # 复用已采集的数据作为HTF数据
+        for current_tf, htf_tf in htf_mapping.items():
+            htf_key = f"htf_{htf_tf}"
+            current_key = f"current_{htf_tf}"
+            
+            if current_key in data_cache:
+                data_cache[htf_key] = data_cache[current_key]
+                logger.info(f"   🔄 HTF复用: {current_tf}分钟的HTF使用{htf_tf}时间框架数据")
         
         # 步骤2：对每个级别进行ABC评分和HTF验证
         logger.info("=" * 80)
