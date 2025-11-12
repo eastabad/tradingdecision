@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统日志监控 - Webhook Signal Filter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+        }
+        
+        .header {
+            background: #2d2d30;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .header h1 {
+            color: #4ec9b0;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #858585;
+            font-size: 14px;
+        }
+        
+        .controls {
+            background: #2d2d30;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .control-group label {
+            color: #9cdcfe;
+            font-size: 14px;
+        }
+        
+        select, input[type="text"] {
+            background: #3c3c3c;
+            color: #d4d4d4;
+            border: 1px solid #555;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #007acc;
+        }
+        
+        button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        
+        button:hover {
+            background: #1177bb;
+        }
+        
+        button.danger {
+            background: #d73a49;
+        }
+        
+        button.danger:hover {
+            background: #cb2431;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: #2d2d30;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4ec9b0;
+        }
+        
+        .stat-card.error {
+            border-left-color: #f48771;
+        }
+        
+        .stat-card.warning {
+            border-left-color: #dcdcaa;
+        }
+        
+        .stat-label {
+            color: #858585;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            color: #4ec9b0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .stat-card.error .stat-value {
+            color: #f48771;
+        }
+        
+        .stat-card.warning .stat-value {
+            color: #dcdcaa;
+        }
+        
+        .log-container {
+            background: #1e1e1e;
+            border: 1px solid #3c3c3c;
+            border-radius: 8px;
+            padding: 15px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .log-line {
+            padding: 6px 10px;
+            margin: 2px 0;
+            border-radius: 3px;
+            font-size: 13px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        
+        .log-line:hover {
+            background: #2d2d30;
+        }
+        
+        .log-line.INFO {
+            border-left: 3px solid #4ec9b0;
+        }
+        
+        .log-line.ERROR {
+            background: #3f1f1f;
+            border-left: 3px solid #f48771;
+            color: #f48771;
+        }
+        
+        .log-line.WARNING {
+            background: #3f3f1f;
+            border-left: 3px solid #dcdcaa;
+            color: #dcdcaa;
+        }
+        
+        .log-line.DEBUG {
+            color: #858585;
+            border-left: 3px solid #555;
+        }
+        
+        .timestamp {
+            color: #608b4e;
+            margin-right: 10px;
+        }
+        
+        .level {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 11px;
+            margin-right: 10px;
+        }
+        
+        .level.INFO {
+            background: #0e639c;
+        }
+        
+        .level.ERROR {
+            background: #d73a49;
+        }
+        
+        .level.WARNING {
+            background: #e2c08d;
+            color: #1e1e1e;
+        }
+        
+        .level.DEBUG {
+            background: #555;
+        }
+        
+        .no-logs {
+            text-align: center;
+            padding: 40px;
+            color: #858585;
+            font-size: 16px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #4ec9b0;
+        }
+        
+        .auto-refresh-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ec9b0;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .footer {
+            margin-top: 20px;
+            padding: 15px;
+            background: #2d2d30;
+            border-radius: 8px;
+            text-align: center;
+            color: #858585;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 系统日志监控</h1>
+        <div class="subtitle">实时查看FastAPI Server和TradingView Service日志</div>
+    </div>
+    
+    <div class="controls">
+        <div class="control-group">
+            <label for="logFile">日志文件:</label>
+            <select id="logFile">
+                <option value="">加载中...</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label for="levelFilter">级别:</label>
+            <select id="levelFilter">
+                <option value="ALL">全部</option>
+                <option value="ERROR">仅错误</option>
+                <option value="WARNING">仅警告</option>
+                <option value="INFO">仅信息</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label for="searchText">搜索:</label>
+            <input type="text" id="searchText" placeholder="输入关键词...">
+        </div>
+        
+        <div class="control-group">
+            <label for="autoRefresh">
+                <input type="checkbox" id="autoRefresh" checked>
+                自动刷新 (5秒)
+                <span id="refreshIndicator" class="auto-refresh-indicator"></span>
+            </label>
+        </div>
+        
+        <button onclick="loadLogs()">🔄 刷新</button>
+        <button onclick="clearDisplay()" class="danger">🗑️ 清空显示</button>
+        <button onclick="downloadLogs()">💾 下载</button>
+    </div>
+    
+    <div class="stats" id="stats" style="display: none;">
+        <div class="stat-card">
+            <div class="stat-label">总日志数</div>
+            <div class="stat-value" id="totalLogs">0</div>
+        </div>
+        <div class="stat-card error">
+            <div class="stat-label">错误</div>
+            <div class="stat-value" id="errorCount">0</div>
+        </div>
+        <div class="stat-card warning">
+            <div class="stat-label">警告</div>
+            <div class="stat-value" id="warningCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">文件大小</div>
+            <div class="stat-value" id="fileSize">0 KB</div>
+        </div>
+    </div>
+    
+    <div class="log-container" id="logContainer">
+        <div class="loading">正在加载日志...</div>
+    </div>
+    
+    <div class="footer">
+        最后更新: <span id="lastUpdate">--</span> | 
+        <a href="/" style="color: #4ec9b0; text-decoration: none;">返回主页</a> |
+        <a href="/api/microservice/health" style="color: #4ec9b0; text-decoration: none;">TradingView服务状态</a>
+    </div>
+
+    <script>
+        let autoRefreshInterval = null;
+        let currentLogs = [];
+        
+        // 页面加载时初始化
+        window.onload = function() {
+            loadLogFileList();
+            setupAutoRefresh();
+        };
+        
+        // 加载日志文件列表
+        async function loadLogFileList() {
+            try {
+                const response = await fetch('/api/logs/files');
+                const data = await response.json();
+                
+                const select = document.getElementById('logFile');
+                select.innerHTML = '';
+                
+                data.files.forEach((file, index) => {
+                    const option = document.createElement('option');
+                    option.value = file.path;
+                    option.textContent = `${file.name} (${file.size})`;
+                    if (index === 0) option.selected = true;
+                    select.appendChild(option);
+                });
+                
+                loadLogs();
+            } catch (error) {
+                console.error('加载文件列表失败:', error);
+            }
+        }
+        
+        // 加载日志内容
+        async function loadLogs() {
+            const logFile = document.getElementById('logFile').value;
+            if (!logFile) return;
+            
+            const levelFilter = document.getElementById('levelFilter').value;
+            const searchText = document.getElementById('searchText').value;
+            
+            try {
+                const params = new URLSearchParams({
+                    file: logFile,
+                    level: levelFilter,
+                    search: searchText,
+                    lines: 500  // 最多显示500行
+                });
+                
+                const response = await fetch(`/api/logs/content?${params}`);
+                const data = await response.json();
+                
+                currentLogs = data.logs;
+                displayLogs(data.logs);
+                updateStats(data.stats);
+                document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('zh-CN');
+            } catch (error) {
+                console.error('加载日志失败:', error);
+                document.getElementById('logContainer').innerHTML = 
+                    '<div class="no-logs">❌ 加载日志失败</div>';
+            }
+        }
+        
+        // 显示日志
+        function displayLogs(logs) {
+            const container = document.getElementById('logContainer');
+            
+            if (logs.length === 0) {
+                container.innerHTML = '<div class="no-logs">📭 暂无日志</div>';
+                return;
+            }
+            
+            container.innerHTML = logs.map(log => {
+                const level = extractLevel(log);
+                return `<div class="log-line ${level}">${escapeHtml(log)}</div>`;
+            }).join('');
+            
+            // 自动滚动到底部
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        // 更新统计
+        function updateStats(stats) {
+            document.getElementById('stats').style.display = 'grid';
+            document.getElementById('totalLogs').textContent = stats.total;
+            document.getElementById('errorCount').textContent = stats.errors;
+            document.getElementById('warningCount').textContent = stats.warnings;
+            document.getElementById('fileSize').textContent = stats.file_size;
+        }
+        
+        // 提取日志级别
+        function extractLevel(logLine) {
+            if (logLine.includes('ERROR')) return 'ERROR';
+            if (logLine.includes('WARNING')) return 'WARNING';
+            if (logLine.includes('DEBUG')) return 'DEBUG';
+            return 'INFO';
+        }
+        
+        // HTML转义
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // 设置自动刷新
+        function setupAutoRefresh() {
+            const checkbox = document.getElementById('autoRefresh');
+            const indicator = document.getElementById('refreshIndicator');
+            
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    autoRefreshInterval = setInterval(loadLogs, 5000);
+                    indicator.style.display = 'inline-block';
+                } else {
+                    clearInterval(autoRefreshInterval);
+                    indicator.style.display = 'none';
+                }
+            });
+            
+            // 默认启动自动刷新
+            if (checkbox.checked) {
+                autoRefreshInterval = setInterval(loadLogs, 5000);
+            }
+        }
+        
+        // 清空显示
+        function clearDisplay() {
+            document.getElementById('logContainer').innerHTML = 
+                '<div class="no-logs">📭 显示已清空</div>';
+        }
+        
+        // 下载日志
+        function downloadLogs() {
+            const logFile = document.getElementById('logFile').value;
+            if (!logFile) return;
+            
+            window.open(`/api/logs/download?file=${encodeURIComponent(logFile)}`);
+        }
+        
+        // 监听级别和搜索变化
+        document.getElementById('levelFilter').addEventListener('change', loadLogs);
+        document.getElementById('searchText').addEventListener('input', debounce(loadLogs, 500));
+        document.getElementById('logFile').addEventListener('change', loadLogs);
+        
+        // 防抖函数
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>

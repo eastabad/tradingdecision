@@ -1427,6 +1427,106 @@ async def sync_stock_pool_admin():
         )
 
 
+@app.get("/logs")
+async def logs_viewer_page(request: Request):
+    """日志查看器页面"""
+    return templates.TemplateResponse("logs_viewer.html", {"request": request})
+
+
+@app.get("/api/logs/files")
+async def get_log_files():
+    """获取所有日志文件列表"""
+    import glob
+    
+    log_files = []
+    log_dir = "/tmp/logs/"
+    
+    if os.path.exists(log_dir):
+        for filepath in sorted(glob.glob(f"{log_dir}*.log"), reverse=True):
+            stat = os.stat(filepath)
+            size_kb = stat.st_size / 1024
+            
+            log_files.append({
+                "name": os.path.basename(filepath),
+                "path": filepath,
+                "size": f"{size_kb:.1f} KB",
+                "modified": datetime.fromtimestamp(stat.st_mtime).strftime("%Y-%m-%d %H:%M:%S")
+            })
+    
+    return {"files": log_files}
+
+
+@app.get("/api/logs/content")
+async def get_log_content(
+    file: str,
+    level: str = "ALL",
+    search: str = "",
+    lines: int = 500
+):
+    """
+    获取日志文件内容
+    
+    参数:
+    - file: 日志文件路径
+    - level: 过滤级别 (ALL/ERROR/WARNING/INFO)
+    - search: 搜索关键词
+    - lines: 返回最后N行
+    """
+    try:
+        if not os.path.exists(file):
+            return {"logs": [], "stats": {"total": 0, "errors": 0, "warnings": 0, "file_size": "0 KB"}}
+        
+        # 读取文件
+        with open(file, 'r', encoding='utf-8') as f:
+            all_lines = f.readlines()
+        
+        # 获取最后N行
+        recent_lines = all_lines[-lines:] if len(all_lines) > lines else all_lines
+        
+        # 过滤级别
+        if level != "ALL":
+            recent_lines = [line for line in recent_lines if level in line]
+        
+        # 搜索关键词
+        if search:
+            recent_lines = [line for line in recent_lines if search.lower() in line.lower()]
+        
+        # 统计
+        error_count = sum(1 for line in recent_lines if 'ERROR' in line)
+        warning_count = sum(1 for line in recent_lines if 'WARNING' in line)
+        
+        file_size_kb = os.path.getsize(file) / 1024
+        
+        return {
+            "logs": [line.rstrip() for line in recent_lines],
+            "stats": {
+                "total": len(recent_lines),
+                "errors": error_count,
+                "warnings": warning_count,
+                "file_size": f"{file_size_kb:.1f} KB"
+            }
+        }
+        
+    except Exception as e:
+        logger.error(f"读取日志失败: {e}")
+        return {"logs": [], "stats": {"total": 0, "errors": 0, "warnings": 0, "file_size": "0 KB"}}
+
+
+@app.get("/api/logs/download")
+async def download_log_file(file: str):
+    """下载日志文件"""
+    from fastapi.responses import FileResponse
+    
+    if not os.path.exists(file):
+        raise HTTPException(status_code=404, detail="日志文件不存在")
+    
+    return FileResponse(
+        path=file,
+        filename=os.path.basename(file),
+        media_type='text/plain'
+    )
+
+
 @app.get("/health")
 async def health_check():
     """健康检查"""
