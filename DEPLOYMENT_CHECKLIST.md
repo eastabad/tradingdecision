@@ -2,6 +2,15 @@
 
 ## ✅ **所有测试通过 - 可以部署！**
 
+### 🔧 **生产环境错误已修复** (2025-11-13 14:01)
+
+**问题**: `Error: Cannot find module '@mathieuc/tradingview'`  
+**原因**: Vendored库存在但引用路径错误  
+**修复**: 更新 `tradingview_scraper.js` 和 `tradingview_service.js` 的require路径  
+**状态**: ✅ 已修复并验证
+
+详见：`PRODUCTION_FIX_REPORT.md`
+
 ---
 
 ## 🔍 **部署前测试结果**

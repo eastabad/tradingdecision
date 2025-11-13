@@ -1,0 +1,149 @@
+2025-11-13 08:57:34.98
+61f39713
+User
+Error: Cannot find module '@mathieuc/tradingview'
+2025-11-13 08:57:34.98
+61f39713
+User
+Require stack:
+2025-11-13 08:57:34.98
+61f39713
+User
+- /home/runner/workspace/tradingview_scraper.js
+2025-11-13 08:57:34.98
+61f39713
+User
+at Module._resolveFilename (node:internal/modules/cjs/loader:1212:15)
+2025-11-13 08:57:34.98
+61f39713
+User
+at Module._load (node:internal/modules/cjs/loader:1043:27)
+2025-11-13 08:57:34.98
+61f39713
+User
+at Module.require (node:internal/modules/cjs/loader:1298:19)
+2025-11-13 08:57:34.98
+61f39713
+User
+at require (node:internal/modules/helpers:182:18)
+2025-11-13 08:57:34.98
+61f39713
+User
+at Object. (/home/runner/workspace/tradingview_scraper.js:11
+2025-11-13 08:57:34.98
+61f39713
+User
+WARNING:signal_processor:🔄 切换到下一个URL重试...
+2025-11-13 08:57:35.98
+61f39713
+User
+INFO:signal_processor:📡 尝试使用微服务模式采集数据
+2025-11-13 08:57:35.98
+61f39713
+User
+INFO:signal_processor:🔄 [线程安全] 选择URL [3]: https://www.tradingview.com/chart/VpDgMxod/... (使用次数: 5)
+2025-11-13 08:57:35.98
+61f39713
+User
+INFO:signal_processor:🌐 使用微服务模式采集数据: NASDAQ:AMD 60
+2025-11-13 08:57:35.98
+61f39713
+User
+INFO:signal_processor:🔄 第1次尝试（共3次）
+2025-11-13 08:57:36.00
+61f39713
+User
+[REQUEST] 📊 采集请求: NASDAQ:AMD 60分钟
+2025-11-13 08:57:36.00
+61f39713
+User
+[THROTTLE] ✅ 获得执行权限，开始500ms预检延迟
+
+2025-11-13 08:57:36.50
+61f39713
+User
+[THROTTLE] ✅ 预检延迟完成，开始创建Chart
+2025-11-13 08:57:36.50
+61f39713
+User
+[INFO] 🚀 为当前Chart创建独立的indicator instance
+2025-11-13 08:57:36.50
+61f39713
+User
+[INFO] 使用指标: @TDindicator ABAD
+2025-11-13 08:57:36.58
+61f39713
+User
+[INFO] 市场 "Advanced Micro Devices, Inc." 加载成功
+2025-11-13 08:57:36.77
+61f39713
+User
+[INFO] ✅ 独立indicator instance创建成功
+2025-11-13 08:57:36.77
+61f39713
+User
+[INFO] 等待符号加载完成...
+2025-11-13 08:57:36.77
+61f39713
+User
+[INFO] ✅ 符号已加载，开始创建Study
+2025-11-13 08:57:36.77
+61f39713
+User
+[INFO] ✅ Study实例已创建 (总创建: 36, Session泄漏: 1)
+2025-11-13 08:57:36.88
+61f39713
+User
+The maximum number of studies per chart has been reached for current subscription cnc1-charts-free-6-tvbs-dmk72-3@cnc1-charts-free-6-tvbs-dmk72-3
+2025-11-13 08:57:39.55
+61f39713
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-13 08:57:44.55
+61f39713
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-13 08:57:44.55
+61f39713
+User
+INFO: 35.191.81.11:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-13 08:57:49.83
+61f39713
+User
+INFO: 35.191.81.11:0 - "GET /webhook-logs HTTP/1.1" 200 OK
+2025-11-13 08:57:49.84
+61f39713
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-13 08:57:49.84
+61f39713
+User
+INFO: 35.191.81.12:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-13 08:57:50.12
+61f39713
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-13 08:57:50.12
+61f39713
+User
+INFO: 35.191.81.10:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-13 08:57:55.55
+61f39713
+User
+INFO:httpx:HTTP Request: GET http://localhost:3001/health "HTTP/1.1 200 OK"
+2025-11-13 08:57:55.55
+61f39713
+User
+INFO: 35.191.81.9:0 - "GET /api/microservice/health HTTP/1.1" 200 OK
+2025-11-13 08:57:56.77
+61f39713
+User
+[WARN] ⚠️ 等待20秒后未收集到数据！
+2025-11-13 08:57:56.77
+61f39713
+User
+[WARN] onUpdate()触发次数: 0
+2025-11-13 08:57:56.77
+61f39713
+User
+[WARN] study.periods长度: 0

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  * TradingView Data Scraper - 支持 invite-only 指标
- * 使用 @mathieuc/tradingview 库
+ * 使用 vendored @mathieuc/tradingview 库
  * 
  * 参考官方示例：
  * - https://github.com/Mathieu2301/TradingView-API/blob/main/examples/AllPrivateIndicators.js
  * - https://github.com/Mathieu2301/TradingView-API/issues/15
  */
 
-const TradingView = require('@mathieuc/tradingview');
+const TradingView = require('./vendor/tradingview');
 
 // 从命令行参数获取配置
 const args = process.argv.slice(2);
