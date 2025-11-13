@@ -154,8 +154,14 @@ async def receive_signal(request: Request):
         # TradingView可能发送这些JavaScript特有的值，但JSON标准不支持
         import re
         
+        # 🔧 Step 1: 修复 TradingView Alert Message 中的 price{number} 格式
+        # 例如: "stopPrice": price436 → "stopPrice": 436
+        # 例如: "limitPrice": price373 → "limitPrice": 373
+        body_str_cleaned = re.sub(r':\s*price(\d+)', r': \1', body_str)
+        
+        # 🔧 Step 2: 清理JavaScript特有的非法JSON值
         # 使用正则表达式全面清理所有变体（包括有无空格的情况）
-        body_str_cleaned = re.sub(r':\s*NaN\b', ': null', body_str)  # : NaN 或 :NaN
+        body_str_cleaned = re.sub(r':\s*NaN\b', ': null', body_str_cleaned)  # : NaN 或 :NaN
         body_str_cleaned = re.sub(r':\s*Infinity\b', ': null', body_str_cleaned)  # : Infinity
         body_str_cleaned = re.sub(r':\s*-Infinity\b', ': null', body_str_cleaned)  # : -Infinity
         
