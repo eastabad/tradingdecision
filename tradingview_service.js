@@ -17,6 +17,55 @@ const app = express();
 app.use(express.json());
 app.use(require('cors')());
 
+// 🔥 生产环境内存日志系统
+const MAX_LOG_ENTRIES = 1000;  // 保留最近1000条日志
+const memoryLogs = [];  // 内存日志缓冲区
+const isProduction = !!process.env.REPL_DEPLOYMENT;  // 检测生产环境
+
+// 重写console方法以捕获所有日志
+const originalConsoleLog = console.log;
+const originalConsoleError = console.error;
+const originalConsoleWarn = console.warn;
+
+function captureLog(level, args) {
+  const timestamp = new Date().toISOString();
+  const message = args.map(arg => 
+    typeof arg === 'object' ? JSON.stringify(arg) : String(arg)
+  ).join(' ');
+  
+  // 添加到内存缓冲区
+  memoryLogs.push({
+    timestamp,
+    level,
+    message
+  });
+  
+  // 保持缓冲区大小
+  if (memoryLogs.length > MAX_LOG_ENTRIES) {
+    memoryLogs.shift();
+  }
+}
+
+// 只在生产环境拦截console输出
+if (isProduction) {
+  console.log = function(...args) {
+    captureLog('INFO', args);
+    originalConsoleLog.apply(console, args);
+  };
+  
+  console.error = function(...args) {
+    captureLog('ERROR', args);
+    originalConsoleError.apply(console, args);
+  };
+  
+  console.warn = function(...args) {
+    captureLog('WARN', args);
+    originalConsoleWarn.apply(console, args);
+  };
+  
+  originalConsoleLog('✅ 生产环境内存日志系统已启用（缓冲区：1000条）');
+}
+
 const PORT = process.env.TRADINGVIEW_SERVICE_PORT || 3001;
 
 // 全局TradingView客户端（复用session）
@@ -1158,6 +1207,37 @@ app.post('/reset', async (req, res) => {
 /**
  * GET /health - 健康检查端点
  */
+// 🔥 生产环境日志查询端点
+app.get('/logs', (req, res) => {
+  const { level = 'ALL', search = '', lines = '500' } = req.query;
+  const maxLines = Math.min(parseInt(lines) || 500, 1000);
+  
+  let filteredLogs = [...memoryLogs];
+  
+  // 过滤级别
+  if (level !== 'ALL') {
+    filteredLogs = filteredLogs.filter(log => log.level === level);
+  }
+  
+  // 搜索关键词
+  if (search) {
+    const searchLower = search.toLowerCase();
+    filteredLogs = filteredLogs.filter(log => 
+      log.message.toLowerCase().includes(searchLower)
+    );
+  }
+  
+  // 限制数量（返回最新的N条）
+  const result = filteredLogs.slice(-maxLines);
+  
+  res.json({
+    total: memoryLogs.length,
+    filtered: filteredLogs.length,
+    returned: result.length,
+    logs: result
+  });
+});
+
 app.get('/health', (req, res) => {
   const uptime = Math.floor((new Date() - stats.startTime) / 1000);
   const successRate = stats.totalRequests > 0 

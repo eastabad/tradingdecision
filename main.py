@@ -1451,17 +1451,37 @@ async def get_log_files():
     is_production = os.getenv('REPL_DEPLOYMENT', '') != ''
     
     if is_production:
-        # 生产环境：返回内存日志选项
+        # 生产环境：返回两个服务的内存日志选项
         from log_collector import get_log_stats
         stats = get_log_stats()
         
+        # 获取TradingView Service的日志统计
+        microservice_url = os.getenv('TRADINGVIEW_SERVICE_URL', 'http://localhost:3001')
+        tv_log_count = 0
+        try:
+            async with httpx.AsyncClient(timeout=2.0) as client:
+                resp = await client.get(f"{microservice_url}/logs?lines=1")
+                if resp.status_code == 200:
+                    tv_stats = resp.json()
+                    tv_log_count = tv_stats.get('total', 0)
+        except:
+            pass
+        
         return {
-            "files": [{
-                "name": "生产环境实时日志 (stdout/stderr)",
-                "path": "memory",
-                "size": f"~{stats['total']} 条日志",
-                "modified": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            }],
+            "files": [
+                {
+                    "name": "FastAPI Server - 生产日志",
+                    "path": "memory:fastapi",
+                    "size": f"~{stats['total']} 条日志",
+                    "modified": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                },
+                {
+                    "name": "TradingView Service - 生产日志",
+                    "path": "memory:tradingview",
+                    "size": f"~{tv_log_count} 条日志",
+                    "modified": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                }
+            ],
             "environment": "production"
         }
     else:
@@ -1511,22 +1531,68 @@ async def get_log_content(
         is_production = os.getenv('REPL_DEPLOYMENT', '') != ''
         
         if is_production:
-            # 生产环境：从内存读取
-            from log_collector import get_logs, get_log_stats
-            
-            logs = get_logs(level=level, search=search, lines=lines)
-            stats = get_log_stats()
-            
-            return {
-                "logs": [log['raw'] for log in logs],
-                "stats": {
-                    "total": stats['total'],
-                    "errors": stats['errors'],
-                    "warnings": stats['warnings'],
-                    "file_size": "N/A (内存)",
-                    "source": "生产环境 (stdout/stderr)"
+            # 生产环境：根据file参数选择日志源
+            if file == "memory:tradingview":
+                # 从TradingView Service获取日志
+                microservice_url = os.getenv('TRADINGVIEW_SERVICE_URL', 'http://localhost:3001')
+                try:
+                    async with httpx.AsyncClient(timeout=10.0) as client:
+                        resp = await client.get(
+                            f"{microservice_url}/logs",
+                            params={"level": level, "search": search, "lines": lines}
+                        )
+                        if resp.status_code == 200:
+                            tv_data = resp.json()
+                            logs = tv_data.get('logs', [])
+                            
+                            # 转换格式为统一的日志格式
+                            formatted_logs = []
+                            for log in logs:
+                                formatted_logs.append(f"{log['timestamp']} - {log['level']} - {log['message']}")
+                            
+                            # 计算错误和警告数量
+                            errors = sum(1 for log in logs if log['level'] == 'ERROR')
+                            warnings = sum(1 for log in logs if log['level'] == 'WARN')
+                            
+                            return {
+                                "logs": formatted_logs,
+                                "stats": {
+                                    "total": tv_data.get('total', 0),
+                                    "errors": errors,
+                                    "warnings": warnings,
+                                    "file_size": "N/A (内存)",
+                                    "source": "TradingView Service (生产环境)"
+                                }
+                            }
+                except Exception as e:
+                    logger.error(f"无法获取TradingView Service日志: {e}")
+                    return {
+                        "logs": [f"❌ 无法获取TradingView Service日志: {str(e)}"],
+                        "stats": {
+                            "total": 0,
+                            "errors": 0,
+                            "warnings": 0,
+                            "file_size": "N/A",
+                            "source": "TradingView Service (错误)"
+                        }
+                    }
+            else:
+                # 默认从FastAPI Server内存读取
+                from log_collector import get_logs, get_log_stats
+                
+                logs = get_logs(level=level, search=search, lines=lines)
+                stats = get_log_stats()
+                
+                return {
+                    "logs": [log['raw'] for log in logs],
+                    "stats": {
+                        "total": stats['total'],
+                        "errors": stats['errors'],
+                        "warnings": stats['warnings'],
+                        "file_size": "N/A (内存)",
+                        "source": "FastAPI Server (生产环境)"
+                    }
                 }
-            }
         else:
             # 开发环境：从文件读取
             if not file or not os.path.exists(file):
